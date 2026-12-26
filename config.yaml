@@ -1,1 +1,4 @@
 subnet: auto
+ports:
+interval_seconds: 360
+database: 
