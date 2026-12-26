@@ -1,4 +1,5 @@
 import yaml
+from urllib.parse import urlparse, parse_qs
 
 def load_config(filename):
     try:
