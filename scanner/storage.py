@@ -1,5 +1,4 @@
 import sqlite3
-import sys
 
 def initialize_database(db_name):
     connection = sqlite3.connect(db_name)
@@ -16,9 +15,11 @@ def initialize_database(db_name):
             CREATE TABLE IF NOT EXISTS hosts (
                 id INTEGER PRIMARY KEY,
                 scan_run_id INTEGER NOT NULL REFERENCES scan_runs(id),
-                ip_address TEXT NOT NULL,
+                ip TEXT NOT NULL,
+                mac TEXT,
                 hostname TEXT,
-                UNIQUE (scan_run_id, ip_address)
+                status TEXT,
+                UNIQUE (scan_run_id, ip)
             );                                  
 
             CREATE TABLE IF NOT EXISTS ports (
@@ -29,21 +30,18 @@ def initialize_database(db_name):
                 state TEXT NOT NULL,
                 service TEXT,
                 banner TEXT,
-                risk_level,
-                risk_reason,
+                risk_level TEXT,
+                risk_reason TEXT,
                 UNIQUE (host_id, port, protocol)
             );                                
 
             CREATE TABLE IF NOT EXISTS changes (
                 id INTEGER PRIMARY KEY,
                 scan_run_id INTEGER NOT NULL REFERENCES scan_runs(id),
-                host_id INTEGER REFERENCES hosts(id),
                 change_type TEXT NOT NULL,
-                old_value TEXT,
-                new_value TEXT,
-                detected_at TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP         
-                );                     
-         """);
+                details TEXT
+            );
+        """)
         connection.commit()
         print("Database and tables created successfully")
     finally:
