@@ -1,11 +1,8 @@
 import sqlite3
 import sys
 
-database_name = "netsentry.db"
-connection = None
-
-def initialize_database(db_path):
-    connection = sqlite3.connect(db_path)
+def initialize_database(db_name):
+    connection = sqlite3.connect(db_name)
     
     try:
         connection.executescript("""
@@ -49,5 +46,7 @@ def initialize_database(db_path):
         connection.commit()
     finally:
         connection.close()
-        
+
+db_name = "netsentry.db"
+initialize_database(db_name)
     
