@@ -1,5 +1,7 @@
 import yaml
 from urllib.parse import urlparse
+import argparse
+from scanner.storage import initialize_database
 
 def load_config(filename):
     try:
