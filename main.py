@@ -20,4 +20,6 @@ def load_config(filename):
     
     return config
 
-filename = "config.yaml"
+
+if __name__ == "__main__":
+    config = load_config("config.yaml")
