@@ -9,7 +9,7 @@ try:
     print("Database created and opened successfully")
 except sqlite3.Error as error:
     print("Database Error:", error)
-    sys.exit(0)
+    sys.exit(1)
 
 
 cursor = connection.cursor()
