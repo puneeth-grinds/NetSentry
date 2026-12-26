@@ -47,6 +47,3 @@ def initialize_database(db_name):
     finally:
         connection.close()
 
-db_name = "netsentry.db"
-initialize_database(db_name)
-    
