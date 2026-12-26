@@ -1,9 +1,9 @@
 import yaml
 from pathlib import path 
 
-def load_config(path):
+def load_config(filename):
     try:
-        with open(path) as file:
+        with open(filename) as file:
             config = yaml.safe_load(file)
     
     except FileNotFoundError:
@@ -15,5 +15,5 @@ def load_config(path):
         if key not in config:
             raise ValueError(f"Missing config key: {key}")
         
-             
-             
+
+filename = "config.yaml"
