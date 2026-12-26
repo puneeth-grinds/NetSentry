@@ -10,4 +10,10 @@ def load_config(path):
         raise ValueError(f"Can't find config file: {path}")
     except yaml.YAMLError as error:
         raise ValueError(f"Config has invalid YAML: {error}")
+    
+    for key in ("database","ports","subnet"):
+        if key not in config:
+            raise ValueError(f"Missing config key: {key}")
+        
+             
              
