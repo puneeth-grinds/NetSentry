@@ -19,16 +19,16 @@ def load_config(filename):
         if not isinstance(port, int) or not 1 <= port <= 65535:
             raise ValueError(f"Invalid Port: {port}")
     
-    database_url = config["database"]
-    parsed = urlparse(database_url)
-    
-    print(parsed)
-    print(parsed.path)
-    print(parsed.path.lstrip("/"))
-    
-
-     
     return config
+
+
+def get_db_path(url):
+    """Turn 'sqlite:///file.db' into 'file.db' (or '/abs/file.db' for four slashes)."""
+    parsed = urlparse(url)
+    if parsed.scheme != "sqlite":
+        raise ValueError(f"Unsupported database type: {parsed.scheme!r}")
+    # urlparse keeps one leading '/' that belongs to the URL syntax, not the path.
+    return parsed.path.removeprefix("/")
 
 if __name__ == "__main__":
     config = load_config("config.yaml")
