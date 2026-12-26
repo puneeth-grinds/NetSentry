@@ -42,7 +42,7 @@ def initialize_database(db_name):
                 old_value TEXT,
                 new_value TEXT,
                 detected_at TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP                                
-         """)
+         """);
         connection.commit()
     finally:
         connection.close()
