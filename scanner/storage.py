@@ -36,5 +36,13 @@ def initialize_database(db_path):
                 risk_reason,
                 UNIQUE (host_id, port, protocol)
             );                                
-                                 
+
+            CREATE TABLE IF NOT EXISTS changes (
+                id INTEGER PRIMARY KEY,
+                scan_run_id INTEGER NOT NULL REFERENCES scan_runs(id),
+                host_id INTEGER REFERENCES hosts(id),
+                change_type TEXT NOT NULL,
+                old_value TEXT,
+                new_value TEXT,
+                detected_at TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP                                
                                  """)
