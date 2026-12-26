@@ -4,6 +4,9 @@ import argparse
 from scanner.storage import initialize_database
 
 def load_config(filename):
+    
+    parser = argparse.ArgumentParser()
+    
     try:
         with open(filename) as file:
             config = yaml.safe_load(file)
