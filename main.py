@@ -18,9 +18,16 @@ def load_config(filename):
     for port in config["ports"]:
         if not isinstance(port, int) or not 1 <= port <= 65535:
             raise ValueError(f"Invalid Port: {port}")
+    
+    database_url = config["database"]
+    parsed = urlparse(database_url)
+    
+    print(parsed)
+    print(parsed.path)
+    
+
      
     return config
-
 
 if __name__ == "__main__":
     config = load_config("config.yaml")
