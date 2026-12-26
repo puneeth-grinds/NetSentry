@@ -1,6 +1,13 @@
 import yaml
+from pathlib import path 
 
-with open("config.yaml", "r") as f:
-    config = yaml.load(f)
-
-print(config)
+def load_config(path):
+    try:
+        with open(path) as file:
+            config = yaml.safe_load(file)
+    
+    except FileNotFoundError:
+        raise ValueError(f"Can't find config file: {path}")
+    except yaml.YAMLError as error:
+        raise ValueError(f"Config has invalid YAML: {error}")
+             
