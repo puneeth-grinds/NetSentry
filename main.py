@@ -34,3 +34,4 @@ def get_db_path(url):
 
 if __name__ == "__main__":
     config = load_config("config.yaml")
+    initialize_database(get_db_path(config["database"]))
