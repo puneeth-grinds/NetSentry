@@ -1,5 +1,4 @@
 import yaml
-from pathlib import path 
 
 def load_config(filename):
     try:
@@ -7,13 +6,18 @@ def load_config(filename):
             config = yaml.safe_load(file)
     
     except FileNotFoundError:
-        raise ValueError(f"Can't find config file: {path}")
+        raise ValueError(f"Can't find config file: {filename}")
     except yaml.YAMLError as error:
         raise ValueError(f"Config has invalid YAML: {error}")
     
     for key in ("database","ports","subnet"):
         if key not in config:
             raise ValueError(f"Missing config key: {key}")
-        
+    
+    for port in config["ports"]:
+        if not isinstance(port, int) or not 1 <= port <= 65535:
+            raise ValueError(f"Invalid Port: {port}")
+    
+    return config
 
 filename = "config.yaml"
