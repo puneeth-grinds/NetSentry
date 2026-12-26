@@ -1,5 +1,5 @@
 import yaml
-from urllib.parse import urlparse, parse_qs
+from urllib.parse import urlparse
 
 def load_config(filename):
     try:
@@ -18,7 +18,7 @@ def load_config(filename):
     for port in config["ports"]:
         if not isinstance(port, int) or not 1 <= port <= 65535:
             raise ValueError(f"Invalid Port: {port}")
-    
+     
     return config
 
 
