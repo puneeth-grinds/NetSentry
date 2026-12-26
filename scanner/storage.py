@@ -8,6 +8,8 @@ try:
     print("Database created and opened successfully")
 except sqlite3.Error as error:
     print("Database Error:", error)
+    connection.close()
+
 
 cursor = connection.cursor()
 
