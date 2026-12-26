@@ -24,6 +24,7 @@ def load_config(filename):
     
     print(parsed)
     print(parsed.path)
+    print(parsed.path.lstrip("/"))
     
 
      
