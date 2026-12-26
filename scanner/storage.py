@@ -12,3 +12,14 @@ finally:
     if connection is None:
         connection.close()
         print("database connection closed")
+
+cursor = connection.cursor()
+
+cursor.execute("""
+    CREATE TABLE IF NOT EXISTS scan_runs (
+        id INTEGER PRIMARY KEY,
+        started_at TEXT NOT NULL,
+        finished_at TEXT NOT NULL,
+        finished_at TEXT NOT NULL
+    )
+""")
