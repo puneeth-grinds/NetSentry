@@ -1,4 +1,5 @@
 import sqlite3
+import sys
 
 database_name = "netsentry.db"
 connection = None
@@ -8,7 +9,7 @@ try:
     print("Database created and opened successfully")
 except sqlite3.Error as error:
     print("Database Error:", error)
-    connection.close()
+    sys.exit(0)
 
 
 cursor = connection.cursor()
