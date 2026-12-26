@@ -11,7 +11,7 @@ def initialize_database(db_name):
                 started_at TEXT NOT NULL,
                 finished_at TEXT,
                 subnet TEXT  NOT NULL
-            )
+            );
             
             CREATE TABLE IF NOT EXISTS hosts (
                 id INTEGER PRIMARY KEY,
@@ -42,9 +42,10 @@ def initialize_database(db_name):
                 old_value TEXT,
                 new_value TEXT,
                 detected_at TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP         
-                )                       
+                );                     
          """);
         connection.commit()
+        print("Database and tables created successfully")
     finally:
         connection.close()
 
