@@ -23,6 +23,18 @@ def initialize_database(db_path):
                 hostname TEXT,
                 UNIQUE (scan_run_id, ip_address)
             );                                  
-                                 
+
+            CREATE TABLE IF NOT EXISTS ports (
+                id INTEGER PRIMARY KEY,
+                host_id INTEGER NOT NULL REFERENCES hosts(id),
+                port INTEGER NOT NULL,
+                protocol TEXT NOT NULL DEFAULT 'tcp',
+                state TEXT NOT NULL,
+                service TEXT,
+                banner TEXT,
+                risk_level,
+                risk_reason,
+                UNIQUE (host_id, port, protocol)
+            );                                
                                  
                                  """)
