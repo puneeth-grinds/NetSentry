@@ -41,7 +41,8 @@ def initialize_database(db_name):
                 change_type TEXT NOT NULL,
                 old_value TEXT,
                 new_value TEXT,
-                detected_at TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP                                
+                detected_at TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP         
+                )                       
          """);
         connection.commit()
     finally:
