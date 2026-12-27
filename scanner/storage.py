@@ -42,10 +42,10 @@ def save_host(connection, run_id, device):
     return cursor.lastrowid
 
 
-def save_port(connection, host_id, port):
+def save_port(connection, host_id, port, service, banner):
     """Insert one open TCP port for a host. Caller commits."""
     connection.execute(
-        "INSERT INTO ports (host_id, port, protocol, state) VALUES (?, ?, 'tcp', 'open')",
+        "INSERT INTO ports (host_id, port, protocol, state, service, banner) VALUES (?, ?, 'tcp', 'open')",
         (host_id, port),
     )
 
