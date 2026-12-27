@@ -51,10 +51,13 @@ def get_db_path(url):
 
 def setup_logging():
     logging.basicConfig(
-        filename="netsentry.log",
         level=logging.INFO,
         format="%(asctime)s - %(levelname)s - %(message)s",
         datefmt="%Y-%m-%d %H:%M:%S"
+        handlers=[
+            logging.FileHandler("netsentry.log"),
+            logging.streamHandler
+        ]
     )
 
     logging.info("scan started")
