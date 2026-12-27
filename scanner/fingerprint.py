@@ -1,4 +1,5 @@
 import socket
+HTTP_PORTS = {80, 8000, 8080}
 
 def probe_port(ip,port, timeout=2.0):
     try:
@@ -10,3 +11,16 @@ def probe_port(ip,port, timeout=2.0):
                 data = s.recv(1024)
             except:
                 data = None
+            
+            if data is None and port in HTTP_PORTS:
+                s.sendall(b"HEAD / HTTP/1.0\r\n\r\n")
+                
+                try:
+                    data = s.recv(1024)
+                except socket.timeout:
+                    data = b""
+            
+            if not data:
+                return None
+            
+            return data.decode("utf-8", errors="ignore").strip()
