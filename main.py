@@ -4,7 +4,7 @@ import argparse
 import ipaddress
 import sys
 from scanner.storage import (initialize_database, connect,
-                             create_scan_run, finish_scan_run)
+                             create_scan_run, finish_scan_run, save_host)
 from scanner.discovery import detect_subnet
 from scanner.discovery import arp_scan, add_hostname
 import logging
@@ -98,8 +98,11 @@ def main():
         logging.info("scan started (run %d, subnet %s)", run_id, config["subnet"])
 
         # ... the scan work goes here ...
-        ip_range = arp_scan(config["subnet"])
-        add_hostname(ip_range)
+        devices = add_hostname(arp_scan(config["subnet"]))
+        logging.info("found %d host(s)", len(devices))
+        for device in devices:
+            save_host(connection, run_id, device)
+        connection.commit()
 
         finish_scan_run(connection, run_id)   # skipped if the work above raises: finished_at stays NULL
         logging.info("scan finished (run %d)", run_id)

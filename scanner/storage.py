@@ -33,6 +33,14 @@ def finish_scan_run(connection, run_id):
     connection.commit()
 
 
+def save_host(connection, run_id, device):
+    """Insert one live host found in a run. device = {'ip', 'mac', 'hostname'}."""
+    connection.execute(
+        "INSERT INTO hosts (scan_run_id, ip, mac, hostname, status) VALUES (?, ?, ?, ?, ?)",
+        (run_id, device["ip"], device.get("mac"), device.get("hostname"), "up"),
+    )
+
+
 def initialize_database(db_name):
     connection = sqlite3.connect(db_name)
     
