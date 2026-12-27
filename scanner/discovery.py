@@ -25,7 +25,7 @@ def detect_subnet():
         for addr in addrs:
             if addr.family == socket.AF_INET and addr.address == local_ip:
                 return str(
-                    ipaddress.IPv4Interface(f"{local_ip}/{addr.netmask}").network
+                    sorted(ipaddress.IPv4Interface(f"{local_ip}/{addr.netmask}").network)
                 )
 
     raise RuntimeError(f"No network interface found with IP {local_ip}")
