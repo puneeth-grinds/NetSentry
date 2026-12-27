@@ -1,5 +1,5 @@
 import socket
-HTTP_PORTS = {80, 8000, 8080, 6689}
+HTTP_PORTS = PROBES = {80: b"HEAD / HTTP/1.0\r\n\r\n", 8000: ..., 6379: b"PING\r\n"}
 
 def probe_port(ip,port, timeout=2.0):
     try:
