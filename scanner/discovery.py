@@ -49,7 +49,7 @@ def arp_scan(subnet: str, iface: str = None) -> list[dict]:
 def get_device_info(ip_address):
     try:
         hostname, _, _ = socket.gethostbyaddr(ip_address)
-    except socket.heerror:
+    except socket.herror:
         hostname = "unknown (No Reverse DNS Record)"
     except socket.gaierror:
         hostname = "Invalid IP address format"
