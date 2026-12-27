@@ -60,5 +60,7 @@ def get_device_info(ip_address):
 if __name__ == "__main__":
     subnet = detect_subnet()
     arp = arp_scan(subnet)
+    device_name = get_device_info(arp)
     print("subnet/ip range:", subnet)
     print("devices on the network:", arp)
+    print("host names:", device_name)
