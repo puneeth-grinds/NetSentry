@@ -52,17 +52,13 @@ def arp_scan(subnet: str, iface: str = None) -> list[dict]:
     return devices
 
 
-def get_device_info(ip_address: str) -> str:
+def get_hostname(ip_address: str) -> str:
     """Look up a hostname using reverse DNS."""
     try:
         hostname, _, _ = socket.gethostbyaddr(ip_address)
         return hostname
-    except socket.herror:
-        return "unknown (no reverse DNS record)"
-    except socket.gaierror:
-        return "hostname lookup failed"
-    except socket.timeout:
-        return "lookup timed out"
+    except (socket.herror, socket.gaierror, socket.timeout):
+        return None
 
 
 if __name__ == "__main__":
@@ -75,7 +71,7 @@ if __name__ == "__main__":
         print("No devices responded to ARP requests.")
     else:
         for device in devices:
-            device["hostname"] = get_device_info(device["ip"])
+            device["hostname"] = get_hostname(device["ip"])
             print(
                 f'IP: {device["ip"]} | '
                 f'MAC: {device["mac"]} | '
