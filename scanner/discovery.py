@@ -2,6 +2,7 @@ import ipaddress
 import socket
 
 import psutil
+from scapy.all import ARP, Ether, srp
 
 
 def get_local_ip():
@@ -16,12 +17,16 @@ def detect_subnet():
     try:
         local_ip = get_local_ip()
     except OSError as error:
-        raise RuntimeError(f"Could not detect the local network (is it connected?): {error}")
+        raise RuntimeError(
+            f"Could not detect the local network (is it connected?): {error}"
+        )
 
     for addrs in psutil.net_if_addrs().values():
         for addr in addrs:
             if addr.family == socket.AF_INET and addr.address == local_ip:
-                return str(ipaddress.IPv4Interface(f"{local_ip}/{addr.netmask}").network)
+                return str(
+                    ipaddress.IPv4Interface(f"{local_ip}/{addr.netmask}").network
+                )
 
     raise RuntimeError(f"No network interface found with IP {local_ip}")
 
