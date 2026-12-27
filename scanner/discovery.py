@@ -46,6 +46,16 @@ def arp_scan(subnet: str, iface: str = None) -> list[dict]:
     devices.sort(key=lambda d: ipaddress.ip_address(d["ip"]))
     return devices
     
+def get_device_info(ip_address):
+    try:
+        hostname, _, _ = socket.gethostbyaddr(ip_address)
+    except socket.heerror:
+        hostname = "unknown (No Reverse DNS Record)"
+    except socket.gaierror:
+        hostname = "Invalid IP address format"
+    except socket.timeout:
+        hostname = "Lookup timeout" 
+    return hostname
 
 if __name__ == "__main__":
     subnet = detect_subnet()
