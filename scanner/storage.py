@@ -1,4 +1,37 @@
 import sqlite3
+from datetime import datetime, timezone
+
+
+def utc_now():
+    """UTC timestamp in ISO 8601, e.g. 2026-12-27T08:26:43Z (sorts correctly)."""
+    return datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
+
+
+def connect(db_path):
+    """Open a connection with foreign keys enforced."""
+    connection = sqlite3.connect(db_path)
+    connection.execute("PRAGMA foreign_keys = ON")
+    return connection
+
+
+def create_scan_run(connection, subnet):
+    """Insert a new run (finished_at stays NULL) and return its id."""
+    cursor = connection.execute(
+        "INSERT INTO scan_runs (started_at, subnet) VALUES (?, ?)",
+        (utc_now(), subnet),
+    )
+    connection.commit()
+    return cursor.lastrowid
+
+
+def finish_scan_run(connection, run_id):
+    """Set finished_at on a run."""
+    connection.execute(
+        "UPDATE scan_runs SET finished_at = ? WHERE id = ?",
+        (utc_now(), run_id),
+    )
+    connection.commit()
+
 
 def initialize_database(db_name):
     connection = sqlite3.connect(db_name)

@@ -1,7 +1,8 @@
 import yaml
 from urllib.parse import urlparse
 import argparse
-from scanner.storage import initialize_database
+from scanner.storage import (initialize_database, connect,
+                             create_scan_run, finish_scan_run)
 import logging
 
 def build_parser():
@@ -75,11 +76,20 @@ def main():
     if args.ports is not None:
         config["ports"] = args.ports
 
-    initialize_database(get_db_path(config["database"]))
+    db_path = get_db_path(config["database"])
+    initialize_database(db_path)
 
-    logging.info("scan started")
-    # ... the scan work goes here (next step: the scan_runs row) ...
-    logging.info("scan finished")
+    connection = connect(db_path)
+    try:
+        run_id = create_scan_run(connection, config["subnet"])
+        logging.info("scan started (run %d, subnet %s)", run_id, config["subnet"])
+
+        # ... the scan work goes here ...
+
+        finish_scan_run(connection, run_id)   # skipped if the work above raises: finished_at stays NULL
+        logging.info("scan finished (run %d)", run_id)
+    finally:
+        connection.close()
 
 
 if __name__ == "__main__":
