@@ -49,7 +49,7 @@ def probe_port(ip, port, timeout=2.0):
     except OSError:
         return None
 
-def identity_service(banner):
+def identify_service(banner):
     if not banner:
         return None 
     
