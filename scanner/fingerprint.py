@@ -30,3 +30,7 @@ def probe_port(ip, port, timeout=2.0):
 
     except OSError:
         return None
+
+if __name__ == "__main__":
+    print(probe_port("127.0.0.1", 6379))   # expect +PONG or -NOAUTH
+    print(probe_port("127.0.0.1", 8000))   # needs http.server running
