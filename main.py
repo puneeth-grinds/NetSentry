@@ -56,7 +56,7 @@ def setup_logging():
         datefmt="%Y-%m-%d %H:%M:%S",
         handlers=[
             logging.FileHandler("netsentry.log"),
-            logging.streamHandler
+            logging.StreamHandler()
         ]
     )
 
