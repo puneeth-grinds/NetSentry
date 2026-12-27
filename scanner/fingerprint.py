@@ -49,9 +49,17 @@ def probe_port(ip, port, timeout=2.0):
     except OSError:
         return None
 
-def identity_service(banners):
-    if not banners:
+def identity_service(banner):
+    if not banner:
         return None 
+    
+    banner = banner.lower
+    
+    for text, services in SERVICE_MARKERS:
+        if text in banner:
+            return services
+    
+    return None
     
 if __name__ == "__main__":
     print(probe_port("127.0.0.1", 6379))  # expect +PONG or -NOAUTH
