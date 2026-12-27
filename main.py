@@ -60,14 +60,11 @@ def setup_logging():
         ]
     )
 
-    logging.info("scan started")
-    logging.info("scan finished")
-
 
 def main():
     args = build_parser().parse_args()
     config = load_config(args.config)
-    initialize_database(get_db_path(config["database"]))
+    setup_logging()
 
     if args.subnet is not None:
         config["subnet"] = args.subnet
@@ -78,7 +75,11 @@ def main():
     if args.ports is not None:
         config["ports"] = args.ports
 
-    setup_logging()
+    initialize_database(get_db_path(config["database"]))
+
+    logging.info("scan started")
+    # ... the scan work goes here (next step: the scan_runs row) ...
+    logging.info("scan finished")
 
 
 if __name__ == "__main__":
