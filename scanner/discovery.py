@@ -69,6 +69,7 @@ def add_hostname(devices):
             f'MAC: {device["mac"]} | '
             f'Hostname: {device["hostname"]}'
         )
+    return devices
 
 
 if __name__ == "__main__":
@@ -76,3 +77,4 @@ if __name__ == "__main__":
     devices = add_hostname(arp_scan(subnet))
 
     print("Subnet/IP range:", subnet)
+    print(devices)
