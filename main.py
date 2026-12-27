@@ -7,10 +7,10 @@ def build_parser():
             
     parser = argparse.ArgumentParser()
     parser.add_argument("--config", default="config.yaml", help="Path to yaml config")
-    parser.add_argument("--interval", type=int, default=None, help="scan time")
+    group.add_argument("--subnet", default=None, help="subnet overwrite")
     parser.add_argument("--ports", type=int, nargs="+", help="Server port")
     group = parser.add_mutually_exclusive_group(required=False)
-    group.add_argument("--subnet", default=None, help="subnet overwrite")
+    group.add_argument("--interval", type=int, default=None, help="scan time")
     group.add_argument("--once", action="store_true", help="run scan once and exit")
     return parser
 
