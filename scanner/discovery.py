@@ -30,7 +30,11 @@ def detect_subnet():
 
     raise RuntimeError(f"No network interface found with IP {local_ip}")
 
-
+def arp_scan(subnet: str) -> list[dict]:
+    # Create an ARP request packet for the IP range/subnet
+    arp_request = ARP(pdst=subnet)
+    
+    
 
 if __name__ == "__main__":
     subnet = detect_subnet()
