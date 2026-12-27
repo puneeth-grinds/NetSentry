@@ -31,6 +31,24 @@ def probe_port(ip, port, timeout=2.0):
     except OSError:
         return None
 
+SERVICE_MARKERS = [
+    ("openssh", "ssh"),
+    ("dropbear", "ssh"),
+    ("vsftpd", "ftp"),
+    ("proftpd", "ftp"),
+    ("nginx", "http"),
+    ("apache", "http"),
+    ("microsoft-iis", "http"),
+    ("lighttpd", "http"),
+    ("redis", "redis"),
+    ("mysql", "mysql"),
+    ("postgresql", "postgres"),
+    ("ssh-", "ssh"),
+    ("http/", "http"),
+    ("smtp", "smtp"),
+    ("+pong", "redis"),
+]
+
 if __name__ == "__main__":
     print(probe_port("127.0.0.1", 6379))   # expect +PONG or -NOAUTH
     print(probe_port("127.0.0.1", 8000))   # needs http.server running
