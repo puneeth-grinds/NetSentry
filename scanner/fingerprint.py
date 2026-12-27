@@ -24,3 +24,6 @@ def probe_port(ip,port, timeout=2.0):
                 return None
             
             return data.decode("utf-8", errors="ignore").strip()
+    
+    except OSError:
+        return None
