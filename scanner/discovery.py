@@ -37,6 +37,9 @@ def arp_scan(subnet: str) -> list[dict]:
     broadcast = Ether(dst="ff:ff:ff:ff:ff:ff")
     packet = broadcast / arp_request
     
+    # send the packet for layer 2 and record the response
+    answered, _ = srp(packet, timeout=2, iface=iface, verbose=False)
+    
     
 
 if __name__ == "__main__":
