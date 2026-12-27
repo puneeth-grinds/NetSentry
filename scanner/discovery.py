@@ -1,4 +1,5 @@
 import ipaddress
+import os
 import socket
 
 import psutil
@@ -36,13 +37,19 @@ def detect_subnet():
     raise RuntimeError(f"No network interface found with IP {local_ip}")
 
 
-def arp_scan(subnet: str, iface: str = None) -> list[dict]:
+def is_root() -> bool:
+    """True if running with root privileges (needed to send raw ARP packets)."""
+    return hasattr(os, "geteuid") and os.geteuid() == 0
+
+
+def arp_scan(subnet: str, iface: str = None, timeout: int = 3, retry: int = 2) -> list[dict]:
     """Find devices responding to ARP requests on an authorized local subnet."""
     arp_request = ARP(pdst=subnet)
     broadcast = Ether(dst="ff:ff:ff:ff:ff:ff")
     packet = broadcast / arp_request
 
-    answered, _ = srp(packet, timeout=2, iface=iface, verbose=False)
+    # retry: unanswered requests are re-sent, so one dropped packet doesn't hide a device
+    answered, _ = srp(packet, timeout=timeout, retry=retry, iface=iface, verbose=False)
 
     devices = []
     for _, received in answered:

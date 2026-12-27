@@ -6,7 +6,7 @@ import sys
 from scanner.storage import (initialize_database, connect,
                              create_scan_run, finish_scan_run, save_host)
 from scanner.discovery import detect_subnet
-from scanner.discovery import arp_scan, add_hostname
+from scanner.discovery import arp_scan, add_hostname, is_root
 import logging
 
 def build_parser():
@@ -70,6 +70,10 @@ def main():
     args = build_parser().parse_args()
     config = load_config(args.config)
     setup_logging()
+
+    if not is_root():
+        sys.exit("Error: ARP discovery needs root. Run with sudo, "
+                 "e.g. sudo .venv/bin/python main.py")
 
     if args.subnet is not None:
         config["subnet"] = args.subnet
