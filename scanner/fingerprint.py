@@ -49,20 +49,22 @@ def probe_port(ip, port, timeout=2.0):
     except OSError:
         return None
 
+
 def identify_service(banner):
     if not banner:
-        return None 
-    
+        return None
+
     banner = banner.lower()
-    
+
     for text, services in SERVICE_MARKERS:
         if text in banner:
             return services
-    
+
     return None
-    
+
+
 if __name__ == "__main__":
-    print(identify_service("SSH-2.0-OpenSSH_8.9"))    # ssh
-    print(identify_service("+PONG"))                   # redis
+    print(identify_service("SSH-2.0-OpenSSH_8.9"))  # ssh
+    print(identify_service("+PONG"))  # redis
     print(identify_service("HTTP/1.0 200 OK\r\nServer: nginx"))  # http
-    print(identify_service(None))                      # None
+    print(identify_service(None))  # None
