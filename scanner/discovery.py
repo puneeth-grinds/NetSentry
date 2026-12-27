@@ -40,6 +40,10 @@ def arp_scan(subnet: str) -> list[dict]:
     # send the packet for layer 2 and record the response
     answered, _ = srp(packet, timeout=2, iface=iface, verbose=False)
     
+    devices = []
+    for sent, recieved in answered:
+        devices.append({"ip": received.psrc, "mac": received.hwsrc})
+    return devices
     
 
 if __name__ == "__main__":
