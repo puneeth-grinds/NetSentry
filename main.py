@@ -5,7 +5,7 @@ from scanner.storage import initialize_database
 
 def build_parser():
             
-    parser = argparse.ArgumentParser()
+    parser = argparse.ArgumentParser(description="only scan networks you own or have permission to scan")
     parser.add_argument("--config", default="config.yaml", help="Path to yaml config")
     parser.add_argument("--subnet", default=None, help="subnet overwrite")
     parser.add_argument("--ports", type=int, nargs="+", help="Server port")
