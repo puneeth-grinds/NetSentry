@@ -1,5 +1,5 @@
 import socket
-HTTP_PORTS = {80, 8000, 8080}
+HTTP_PORTS = {80, 8000, 8080, 6689}
 
 def probe_port(ip,port, timeout=2.0):
     try:
@@ -9,7 +9,7 @@ def probe_port(ip,port, timeout=2.0):
             
             try:
                 data = s.recv(1024)
-            except:
+            except OSError:
                 data = None
             
             if data is None and port in HTTP_PORTS:
