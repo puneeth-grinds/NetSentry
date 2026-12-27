@@ -1,6 +1,6 @@
 import socket
-PROBES = {80: b"HEAD / HTTP/1.0\r\n\r\n", 8000: ..., 6379: b"PING\r\n"}
-
+HTTP_PROBE = b"HEAD / HTTP/1.0\r\n\r\n"
+PROBES = {80: HTTP_PROBE, 8000: HTTP_PROBE, 8080: HTTP_PROBE, 6379: b"PING\r\n"}
 def probe_port(ip,port, timeout=2.0):
     try:
         with socket.socket(socket.AF_INET, socket.SOCK_STREAM) as s:
