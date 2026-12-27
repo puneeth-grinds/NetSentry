@@ -14,3 +14,11 @@ def probe_port(ip,port, timeout=2.0):
                 s.sendall(probe)
                 
                 banner = s.recv(1024).decode('utf-8', errors='ignore').strip()
+            
+            else:
+                print(f"[-] Port {port} is CLOSED or FILTERED")
+    
+    except socket.timeout:
+        print(f"[!] Port {port} timed out (likely filtered by a firewall)")
+    except socket.error as e:
+        print(f"[!] Error probing port {port}: {e}")
