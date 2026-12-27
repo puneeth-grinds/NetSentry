@@ -1,5 +1,5 @@
 import socket
-HTTP_PORTS = PROBES = {80: b"HEAD / HTTP/1.0\r\n\r\n", 8000: ..., 6379: b"PING\r\n"}
+PROBES = {80: b"HEAD / HTTP/1.0\r\n\r\n", 8000: ..., 6379: b"PING\r\n"}
 
 def probe_port(ip,port, timeout=2.0):
     try:
@@ -12,7 +12,7 @@ def probe_port(ip,port, timeout=2.0):
             except OSError:
                 data = None
             
-            if data is None and port in HTTP_PORTS:
+            if data is None and port in PROBES:
                 s.sendall(b"HEAD / HTTP/1.0\r\n\r\n")
                 
                 try:
