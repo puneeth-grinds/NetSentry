@@ -13,3 +13,4 @@ def probe_port(ip,port, timeout=2.0):
                 probe = b"HEAD / HTTP/1.0\r\n\r\n"
                 s.sendall(probe)
                 
+                banner = s.recv(1024).decode('utf-8', errors='ignore').strip()
