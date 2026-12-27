@@ -31,5 +31,6 @@ def detect_subnet():
     raise RuntimeError(f"No network interface found with IP {local_ip}")
 
 
+
 if __name__ == "__main__":
-    print(detect_subnet())
+    subnet = detect_subnet()
