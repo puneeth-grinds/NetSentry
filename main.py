@@ -110,7 +110,9 @@ def main():
             host_id = save_host(connection, run_id, device)
             open_ports = scan_host_ports(device["ip"], config["ports"])
             for port in open_ports:
-                save_port(connection, host_id, port, banner)
+                banner = probe_port(device["ip"], port)
+                service = identify_service(banner)
+                save_port(connection, host_id, port, service, banner)
             logging.info("%s: %d open port(s) %s", device["ip"], len(open_ports), open_ports)
         connection.commit()
 
