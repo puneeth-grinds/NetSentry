@@ -1,5 +1,5 @@
 subnet: auto
 ports: [21,22,23,25,80,443,445,3306,6379, 3389]
 interval: 360
-database: sqlite:///netsentry.db
+database: sqlite:////Users/puneethm/netsentry.db
 
