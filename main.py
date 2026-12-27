@@ -2,6 +2,7 @@ import yaml
 from urllib.parse import urlparse
 import argparse
 from scanner.storage import initialize_database
+import logging 
 
 def build_parser():
             
@@ -43,6 +44,9 @@ def get_db_path(url):
         raise ValueError(f"Unsupported database type: {parsed.scheme!r}")
     # urlparse keeps one leading '/' that belongs to the URL syntax, not the path.
     return parsed.path.removeprefix("/")
+
+def setup_logging():
+    logging.basicConfig(filename='netsentry.log', level=logging.INFO)
 
 def main():
     args = build_parser().parse_args()
