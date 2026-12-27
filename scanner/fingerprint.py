@@ -62,5 +62,7 @@ def identify_service(banner):
     return None
     
 if __name__ == "__main__":
-    print(probe_port("127.0.0.1", 6379))  # expect +PONG or -NOAUTH
-    print(probe_port("127.0.0.1", 8000))  # needs http.server running
+    print(identify_service("SSH-2.0-OpenSSH_8.9"))    # ssh
+    print(identify_service("+PONG"))                   # redis
+    print(identify_service("HTTP/1.0 200 OK\r\nServer: nginx"))  # http
+    print(identify_service(None))                      # None
