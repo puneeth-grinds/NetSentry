@@ -61,19 +61,18 @@ def get_hostname(ip_address: str) -> str:
         return None
 
 
+def add_hostname(devices):
+    for device in devices:
+        device["hostname"] = get_hostname(device["ip"])
+        print(
+            f'IP: {device["ip"]} | '
+            f'MAC: {device["mac"]} | '
+            f'Hostname: {device["hostname"]}'
+        )
+
+
 if __name__ == "__main__":
     subnet = detect_subnet()
     devices = arp_scan(subnet)
 
     print("Subnet/IP range:", subnet)
-
-    if not devices:
-        print("No devices responded to ARP requests.")
-    else:
-        for device in devices:
-            device["hostname"] = get_hostname(device["ip"])
-            print(
-                f'IP: {device["ip"]} | '
-                f'MAC: {device["mac"]} | '
-                f'Hostname: {device["hostname"]}'
-            )
