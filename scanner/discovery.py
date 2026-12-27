@@ -48,3 +48,4 @@ def arp_scan(subnet: str) -> list[dict]:
 
 if __name__ == "__main__":
     subnet = detect_subnet()
+    arp = arp_scan(subnet)
