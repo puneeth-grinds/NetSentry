@@ -34,6 +34,9 @@ def arp_scan(subnet: str) -> list[dict]:
     # Create an ARP request packet for the IP range/subnet
     arp_request = ARP(pdst=subnet)
     
+    broadcast = Ether(dst="ff:ff:ff:ff:ff:ff")
+    packet = broadcast / arp_request
+    
     
 
 if __name__ == "__main__":
