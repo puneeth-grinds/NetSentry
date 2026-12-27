@@ -41,9 +41,12 @@ def get_db_path(url):
     # urlparse keeps one leading '/' that belongs to the URL syntax, not the path.
     return parsed.path.removeprefix("/")
 
-if __name__ == "__main__":
-    config = load_config("config.yaml")
+def main():
+    args = build_parser()
+    config = load_config(args.config)
     initialize_database(get_db_path(config["database"]))
     
-def main():
-    args
+
+if __name__ == "__main__":
+    main()
+    
