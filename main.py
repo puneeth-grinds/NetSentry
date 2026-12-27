@@ -7,7 +7,7 @@ def build_parser():
             
     parser = argparse.ArgumentParser()
     parser.add_argument("--config", default="config.yaml", help="Path to yaml config")
-    parser.add_argument("--interval_seconds", type=int, default=None, help="scan time")
+    parser.add_argument("--interval", type=int, default=None, help="scan time")
     parser.add_argument("--ports", type=int, nargs="+", help="Server port")
     return parser
 
