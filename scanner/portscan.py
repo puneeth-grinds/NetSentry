@@ -7,13 +7,16 @@ def check_port(ip, port, timeout=1.0):
         return s.connect_ex((ip, port)) == 0
 
 def scan_host_ports(ip, ports):
+    open_ports = []
     with ThreadPoolExecutor(max_workers=50) as executor:
         futures = [executor.submit(check_port, ip, port) for port in ports]
         for future in futures:
             result = future.result()
             if result:
                 ports, banner = result
-                print(f"  [+] Port {port} is OPEN | Info: {banner}")
+                open_ports.append(ports)
+                print(f"  [+] Port {ports} is OPEN | Info: {banner}")
+    return open_ports
 
 if __name__ == "__main__":
     print(check_port("192.168.1.1", 80))
