@@ -3,7 +3,9 @@ from urllib.parse import urlparse
 import argparse
 from scanner.storage import initialize_database
 import logging 
+import mylib
 
+logger = logging.getLogger(__name__)
 def build_parser():
             
     parser = argparse.ArgumentParser(description="only scan networks you own or have permission to scan")
@@ -47,6 +49,8 @@ def get_db_path(url):
 
 def setup_logging():
     logging.basicConfig(filename='netsentry.log', level=logging.INFO)
+    logger.info("scan started")
+    logger.info("scan finished")
 
 def main():
     args = build_parser().parse_args()
@@ -61,6 +65,8 @@ def main():
 
     if args.ports is not None:
         config["ports"] = args.ports
+    
+    setup_logging()
     
 
 if __name__ == "__main__":
