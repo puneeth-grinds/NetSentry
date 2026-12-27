@@ -45,14 +45,14 @@ def save_host(connection, run_id, device):
 def save_port(connection, host_id, port, service, banner):
     """Insert one open TCP port for a host. Caller commits."""
     connection.execute(
-        "INSERT INTO ports (host_id, port, protocol, state, service, banner) VALUES (?, ?, 'tcp', 'open')",
-        (host_id, port),
+        "INSERT INTO ports (host_id, port, protocol, state, service, banner) VALUES (?, ?, 'tcp', 'open',?, ?)",
+        (host_id, port, service, banner),
     )
 
 
 def initialize_database(db_name):
     connection = sqlite3.connect(db_name)
-    
+
     try:
         connection.executescript("""
             CREATE TABLE IF NOT EXISTS scan_runs(
@@ -96,4 +96,3 @@ def initialize_database(db_name):
         print("Database and tables created successfully")
     finally:
         connection.close()
-
