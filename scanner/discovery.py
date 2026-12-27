@@ -1,19 +1,30 @@
+import ipaddress
+import socket
 
-import ipaddress, socket, psutil
+import psutil
 
-def get_subnets():
-    for interface, addrs in psutil.net_if_addrs().items():
+
+def get_local_ip():
+    """IP address of the interface used to reach the network (sends no packets)."""
+    with socket.socket(socket.AF_INET, socket.SOCK_DGRAM) as s:
+        s.connect(("8.8.8.8", 80))
+        return s.getsockname()[0]
+
+
+def detect_subnet():
+    """Return the local subnet as a string, e.g. '192.168.1.0/24'."""
+    try:
+        local_ip = get_local_ip()
+    except OSError as error:
+        raise RuntimeError(f"Could not detect the local network (is it connected?): {error}")
+
+    for addrs in psutil.net_if_addrs().values():
         for addr in addrs:
-            if addr.family == socket.AF_INET and not addr.address.startswith("127."):
-                ip  = addr.address
-                netmask = addr.netmask
-                
-                network = ipaddress.IPv4Interface(f"{ip}/{netmask}")
+            if addr.family == socket.AF_INET and addr.address == local_ip:
+                return str(ipaddress.IPv4Interface(f"{local_ip}/{addr.netmask}").network)
 
-                print(f"Interface: {interface}")
-                print(f"  IP Address:  {ip}")
-                print(f"  Subnet Mask: {netmask}")
-                print(f"  CIDR:        {network.with_prefixlen}")
-                print(f"  Network ID:  {network.network}\n")
-            
-get_subnets()
+    raise RuntimeError(f"No network interface found with IP {local_ip}")
+
+
+if __name__ == "__main__":
+    print(detect_subnet())

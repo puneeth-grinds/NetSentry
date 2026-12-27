@@ -1,8 +1,11 @@
 import yaml
 from urllib.parse import urlparse
 import argparse
+import ipaddress
+import sys
 from scanner.storage import (initialize_database, connect,
                              create_scan_run, finish_scan_run)
+from scanner.discovery import detect_subnet
 import logging
 
 def build_parser():
@@ -75,6 +78,15 @@ def main():
 
     if args.ports is not None:
         config["ports"] = args.ports
+
+    # Subnet: flag > config > auto-detect. "auto" is resolved to a real subnet here.
+    try:
+        if str(config["subnet"]).lower() == "auto":
+            config["subnet"] = detect_subnet()
+        else:
+            config["subnet"] = str(ipaddress.ip_network(config["subnet"], strict=False))
+    except (RuntimeError, ValueError) as error:
+        sys.exit(f"Error: {error}")
 
     db_path = get_db_path(config["database"])
     initialize_database(db_path)
