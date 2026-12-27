@@ -55,8 +55,8 @@ def main():
     if args.interval is not None:
         config["interval"] = args.interval 
 
-    if args.subnet is not None:
-        config["subnet"] = args.subnet
+    if args.ports is not None:
+        config["ports"] = args.ports
     
 
 if __name__ == "__main__":
