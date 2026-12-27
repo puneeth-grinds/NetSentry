@@ -49,6 +49,15 @@ def main():
     config = load_config(args.config)
     initialize_database(get_db_path(config["database"]))
     
+    if args.subnet is not None:
+        config["subnet"] = args.subnet
+
+    if args.interval is not None:
+        config["interval"] = args.interval 
+
+    if args.subnet is not None:
+        config["subnet"] = args.subnet
+    
 
 if __name__ == "__main__":
     main()
