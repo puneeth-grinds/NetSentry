@@ -3,6 +3,24 @@ import socket
 HTTP_PROBE = b"HEAD / HTTP/1.0\r\n\r\n"
 PROBES = {80: HTTP_PROBE, 8000: HTTP_PROBE, 8080: HTTP_PROBE, 6379: b"PING\r\n"}
 
+SERVICE_MARKERS = [
+    ("openssh", "ssh"),
+    ("dropbear", "ssh"),
+    ("vsftpd", "ftp"),
+    ("proftpd", "ftp"),
+    ("nginx", "http"),
+    ("apache", "http"),
+    ("microsoft-iis", "http"),
+    ("lighttpd", "http"),
+    ("redis", "redis"),
+    ("mysql", "mysql"),
+    ("postgresql", "postgres"),
+    ("ssh-", "ssh"),
+    ("http/", "http"),
+    ("smtp", "smtp"),
+    ("+pong", "redis"),
+]
+
 
 def probe_port(ip, port, timeout=2.0):
     try:
@@ -31,24 +49,7 @@ def probe_port(ip, port, timeout=2.0):
     except OSError:
         return None
 
-SERVICE_MARKERS = [
-    ("openssh", "ssh"),
-    ("dropbear", "ssh"),
-    ("vsftpd", "ftp"),
-    ("proftpd", "ftp"),
-    ("nginx", "http"),
-    ("apache", "http"),
-    ("microsoft-iis", "http"),
-    ("lighttpd", "http"),
-    ("redis", "redis"),
-    ("mysql", "mysql"),
-    ("postgresql", "postgres"),
-    ("ssh-", "ssh"),
-    ("http/", "http"),
-    ("smtp", "smtp"),
-    ("+pong", "redis"),
-]
 
 if __name__ == "__main__":
-    print(probe_port("127.0.0.1", 6379))   # expect +PONG or -NOAUTH
-    print(probe_port("127.0.0.1", 8000))   # needs http.server running
+    print(probe_port("127.0.0.1", 6379))  # expect +PONG or -NOAUTH
+    print(probe_port("127.0.0.1", 8000))  # needs http.server running
