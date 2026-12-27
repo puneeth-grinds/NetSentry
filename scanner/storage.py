@@ -34,10 +34,19 @@ def finish_scan_run(connection, run_id):
 
 
 def save_host(connection, run_id, device):
-    """Insert one live host found in a run. device = {'ip', 'mac', 'hostname'}."""
-    connection.execute(
+    """Insert one live host found in a run and return its id. device = {'ip', 'mac', 'hostname'}."""
+    cursor = connection.execute(
         "INSERT INTO hosts (scan_run_id, ip, mac, hostname, status) VALUES (?, ?, ?, ?, ?)",
         (run_id, device["ip"], device.get("mac"), device.get("hostname"), "up"),
+    )
+    return cursor.lastrowid
+
+
+def save_port(connection, host_id, port):
+    """Insert one open TCP port for a host. Caller commits."""
+    connection.execute(
+        "INSERT INTO ports (host_id, port, protocol, state) VALUES (?, ?, 'tcp', 'open')",
+        (host_id, port),
     )
 
 

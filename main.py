@@ -4,9 +4,10 @@ import argparse
 import ipaddress
 import sys
 from scanner.storage import (initialize_database, connect,
-                             create_scan_run, finish_scan_run, save_host)
+                             create_scan_run, finish_scan_run, save_host, save_port)
 from scanner.discovery import detect_subnet
 from scanner.discovery import arp_scan, add_hostname, is_root
+from scanner.portscan import scan_host_ports
 import logging
 
 def build_parser():
@@ -105,7 +106,11 @@ def main():
         devices = add_hostname(arp_scan(config["subnet"]))
         logging.info("found %d host(s)", len(devices))
         for device in devices:
-            save_host(connection, run_id, device)
+            host_id = save_host(connection, run_id, device)
+            open_ports = scan_host_ports(device["ip"], config["ports"])
+            for port in open_ports:
+                save_port(connection, host_id, port)
+            logging.info("%s: %d open port(s) %s", device["ip"], len(open_ports), open_ports)
         connection.commit()
 
         finish_scan_run(connection, run_id)   # skipped if the work above raises: finished_at stays NULL
