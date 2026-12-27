@@ -4,9 +4,6 @@ import argparse
 from scanner.storage import initialize_database
 import logging
 
-logger = logging.getLogger(__name__)
-
-
 def build_parser():
 
     parser = argparse.ArgumentParser(
@@ -56,11 +53,12 @@ def setup_logging():
     logging.basicConfig(
         filename="netsentry.log",
         level=logging.INFO,
-        
+        format="%(asctime)s - %(levelname)s - %(message)s",
+        datefmt="%Y-%m-%d %H:%M:%S"
     )
 
-    logger.info("scan started")
-    logger.info("scan finished")
+    logging.info("scan started")
+    logging.info("scan finished")
 
 
 def main():
