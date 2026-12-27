@@ -53,7 +53,7 @@ def identity_service(banner):
     if not banner:
         return None 
     
-    banner = banner.lower
+    banner = banner.lower()
     
     for text, services in SERVICE_MARKERS:
         if text in banner:
