@@ -9,8 +9,7 @@ def build_parser():
     parser.add_argument("--config", default="config.yaml", help="Path to yaml config")
     parser.add_argument("--interval_seconds", type=int, default=360, help="scan time")
     parser.add_argument("--ports", type=int, default=None, help="Server port")
-    
-    args = parser.parse_args()
+    return parser.build_parser()
 
 def load_config(filename):
 
@@ -45,3 +44,6 @@ def get_db_path(url):
 if __name__ == "__main__":
     config = load_config("config.yaml")
     initialize_database(get_db_path(config["database"]))
+    
+def main():
+    args
