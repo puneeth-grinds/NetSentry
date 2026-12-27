@@ -7,8 +7,8 @@ def load_config(filename):
     
     parser = argparse.ArgumentParser()
     parser.add_argument("--config", default="config.yaml", help="Path to yaml config")
-    parser.add_argument("--host", type=str, default=None, help="Server host")
-    
+    parser.add_argument("--interval_seconds", type=int, default=360, help="scan time")
+    parser.add_argument("--ports", type=int, default=None, help="Server port")
     try:
         with open(filename) as file:
             config = yaml.safe_load(file)
