@@ -6,6 +6,8 @@ from scanner.storage import initialize_database
 def load_config(filename):
     
     parser = argparse.ArgumentParser()
+    parser.add_argument("--config", default="config.yaml", help="Path to yaml config")
+    parser.add_argument("--host", type=str, default=None, help="Server host")
     
     try:
         with open(filename) as file:
