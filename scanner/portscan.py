@@ -22,7 +22,4 @@ def scan_host_ports(ip, ports):
     return open_ports
 
 if __name__ == "__main__":
-    print(check_port("192.168.1.1", 80))
-    print(check_port("192.168.1.1", 23))
-    print(check_port("127.0.0.1", 8000))
-    
+    print(scan_host_ports("127.0.0.1", [22, 80, 8000, 6379]))
