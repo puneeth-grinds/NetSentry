@@ -73,6 +73,6 @@ def add_hostname(devices):
 
 if __name__ == "__main__":
     subnet = detect_subnet()
-    devices = arp_scan(subnet)
+    devices = add_hostname(arp_scan(subnet))
 
     print("Subnet/IP range:", subnet)
