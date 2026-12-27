@@ -25,7 +25,7 @@ def detect_subnet():
         for addr in addrs:
             if addr.family == socket.AF_INET and addr.address == local_ip:
                 return str(
-                    sorted(ipaddress.IPv4Interface(f"{local_ip}/{addr.netmask}").network)
+                    ipaddress.IPv4Interface(f"{local_ip}/{addr.netmask}").network
                 )
 
     raise RuntimeError(f"No network interface found with IP {local_ip}")
@@ -43,6 +43,7 @@ def arp_scan(subnet: str, iface: str = None) -> list[dict]:
     devices = []
     for sent, recieved in answered:
         devices.append({"ip": recieved.psrc, "mac": recieved.hwsrc})
+    devices.sort(key=lambda d: ipaddress.ip_address(d["ip"]))
     return devices
     
 
