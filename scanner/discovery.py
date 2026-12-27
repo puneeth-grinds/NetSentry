@@ -30,7 +30,7 @@ def detect_subnet():
 
     raise RuntimeError(f"No network interface found with IP {local_ip}")
 
-def arp_scan(subnet: str) -> list[dict]:
+def arp_scan(subnet: str, iface: str = None) -> list[dict]:
     # Create an ARP request packet for the IP range/subnet
     arp_request = ARP(pdst=subnet)
     
@@ -42,10 +42,12 @@ def arp_scan(subnet: str) -> list[dict]:
     
     devices = []
     for sent, recieved in answered:
-        devices.append({"ip": received.psrc, "mac": received.hwsrc})
+        devices.append({"ip": recieved.psrc, "mac": recieved.hwsrc})
     return devices
     
 
 if __name__ == "__main__":
     subnet = detect_subnet()
     arp = arp_scan(subnet)
+    print("subnet/ip range:", subnet)
+    print("devices on the network:", arp)
