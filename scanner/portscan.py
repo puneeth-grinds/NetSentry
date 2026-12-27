@@ -6,4 +6,6 @@ def check_port(ip, port, timeout=1.0):
         s.settimeout(timeout)
         return s.connect_ex((ip, port)) == 0
 
-
+if __name__ == "__main__":
+    print(check_port("192.168.1.1", 80))
+    print(check_port("192.168.1.1", 23))
