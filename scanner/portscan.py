@@ -8,14 +8,17 @@ def check_port(ip, port, timeout=1.0):
 
 def scan_host_ports(ip, ports):
     open_ports = []
+
     with ThreadPoolExecutor(max_workers=50) as executor:
-        futures = [executor.submit(check_port, ip, port) for port in ports]
-        for future in futures:
-            result = future.result()
-            if result:
-                ports, banner = result
-                open_ports.append(ports)
-                print(f"  [+] Port {ports} is OPEN | Info: {banner}")
+        futures = [
+            executor.submit(check_port, ip, port)
+            for port in ports
+        ]
+
+        for port, future in zip(ports, futures):
+            if future.result():
+                open_ports.append(port)
+
     return open_ports
 
 if __name__ == "__main__":
