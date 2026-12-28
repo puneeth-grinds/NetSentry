@@ -63,6 +63,8 @@ def get_previous_run_id(connection, run_id, subnet):
         (run_id, subnet),    
     ).fetchone()
 
+    return row[0] if row else None
+
 def initialize_database(db_name):
     connection = sqlite3.connect(db_name)
 
