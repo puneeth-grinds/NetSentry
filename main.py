@@ -11,7 +11,8 @@ from scanner.storage import (
     save_host,
     save_port,
     get_previous_run_id,
-    get_host_ips, get_open_ports
+    get_host_ips,
+    get_open_ports,
 )
 from scanner.discovery import detect_subnet
 from scanner.discovery import arp_scan, add_hostname, is_root
@@ -123,7 +124,9 @@ def main():
                 banner = probe_port(device["ip"], port)
                 service = identify_service(banner)
                 risk_level, risk_reason = assess_risk(port, service, banner)
-                save_port(connection, host_id, port, service, banner, risk_level, risk_reason)
+                save_port(
+                    connection, host_id, port, service, banner, risk_level, risk_reason
+                )
             logging.info(
                 "%s: %d open port(s) %s", device["ip"], len(open_ports), open_ports
             )
