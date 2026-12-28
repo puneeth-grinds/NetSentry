@@ -11,3 +11,10 @@ RISK_RULES = {
     3389: ("high", "RDP is heavily targeted for brute-force and credential stuffing"),
     6379: ("high", "Redis is a database that should not be exposed; often runs with no password"),
 }
+
+def assess_risk(port, service, banner):
+    level, reason = RISK_RULES.get(port, ("info", "no known risk"))
+    
+    if banner and "+pong" in banner.lower():
+        service_name = service or "Redis"
+        
