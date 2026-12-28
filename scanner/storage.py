@@ -54,9 +54,9 @@ def get_previous_run_id(connection, run_id, subnet):
         """
         SELECT id
         FROM scan_runs
-        WHERE finished IS NOT NULL
+        WHERE finished_at IS NOT NULL
             AND id < ?
-            AND subent = ?
+            AND subnet = ?
         ORDER BY id DESC
         LIMIT 1
         """,
