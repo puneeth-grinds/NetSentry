@@ -85,6 +85,8 @@ def get_open_ports(connection, run_id):
         (run_id),
     ).fetchall()
     
+    return {(ip, port) for ip, port in rows}
+
 def initialize_database(db_name):
     connection = sqlite3.connect(db_name)
 
