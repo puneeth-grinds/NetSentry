@@ -65,7 +65,7 @@ def get_previous_run_id(connection, run_id, subnet):
 
     return row[0] if row else None
 
-def get_host_ips(get_host_ips, run_id):
+def get_host_ips(connection, run_id):
     rows = connection.execute(
         "SELECT ip FROM hosts WHERE scan_run_id = ?",
         (run_id,),
