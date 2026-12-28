@@ -9,6 +9,7 @@ from scanner.discovery import detect_subnet
 from scanner.discovery import arp_scan, add_hostname, is_root
 from scanner.portscan import scan_host_ports
 from scanner.fingerprint import probe_port, identify_service
+from scanner.risk_rules import assess_risk
 import logging
 
 def build_parser():
