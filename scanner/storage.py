@@ -49,6 +49,10 @@ def save_port(connection, host_id, port, service, banner, risk_level, risk_reaso
         (host_id, port, service, banner, risk_level, risk_reason),
     )
 
+def get_previous_run_id(connection, run_id, subnet):
+    row = connection.execute(
+        
+    )
 
 def initialize_database(db_name):
     connection = sqlite3.connect(db_name)
