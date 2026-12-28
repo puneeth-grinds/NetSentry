@@ -5,5 +5,5 @@ RISK_RULES = {
     23: ("critical", "Telnet sends passwords in plain text"),
     25: ("high", "SMTP can be abused as an open relay for spam or phishing"),
     80: ("high", "HTTP transmits web traffic and session cookies in plain text"),
-    
+    443: ("medium", "HTTPS encrypts traffic, but may still host vulnerable web apps"),
 }
