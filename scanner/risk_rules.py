@@ -4,6 +4,6 @@ RISK_RULES = {
     22: ("medium", "SSH is secure if configured properly, but targeted by brute-force"),
     23: ("critical", "Telnet sends passwords in plain text"),
     25: ("high", "SMTP can be abused as an open relay for spam or phishing"),
-    
+    80: ("high", "HTTP transmits web traffic and session cookies in plain text"),
     
 }
