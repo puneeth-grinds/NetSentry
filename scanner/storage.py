@@ -49,6 +49,7 @@ def save_port(connection, host_id, port, service, banner, risk_level, risk_reaso
         (host_id, port, service, banner, risk_level, risk_reason),
     )
 
+
 def get_previous_run_id(connection, run_id, subnet):
     row = connection.execute(
         """
@@ -60,10 +61,11 @@ def get_previous_run_id(connection, run_id, subnet):
         ORDER BY id DESC
         LIMIT 1
         """,
-        (run_id, subnet),    
+        (run_id, subnet),
     ).fetchone()
 
     return row[0] if row else None
+
 
 def get_host_ips(connection, run_id):
     rows = connection.execute(
@@ -72,6 +74,7 @@ def get_host_ips(connection, run_id):
     ).fetchall()
 
     return {ip for (ip,) in rows}
+
 
 def get_open_ports(connection, run_id):
     rows = connection.execute(
@@ -84,8 +87,9 @@ def get_open_ports(connection, run_id):
         """,
         (run_id,),
     ).fetchall()
-    
+
     return {(ip, port) for ip, port in rows}
+
 
 def save_changes(connection, run_id, change_type, details):
     connection.execute(
@@ -95,6 +99,8 @@ def save_changes(connection, run_id, change_type, details):
         """,
         (run_id, change_type, details),
     )
+
+
 def initialize_database(db_name):
     connection = sqlite3.connect(db_name)
 
@@ -141,4 +147,3 @@ def initialize_database(db_name):
         print("Database and tables created successfully")
     finally:
         connection.close()
-
