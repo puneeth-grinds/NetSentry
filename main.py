@@ -119,7 +119,7 @@ def main():
             for port in open_ports:
                 banner = probe_port(device["ip"], port)
                 service = identify_service(banner)
-                risk_level, risk_reason = assess_risk(port, service, bannern)
+                risk_level, risk_reason = assess_risk(port, service, banner)
                 save_port(connection, host_id, port, service, banner, risk_level, risk_reason)
             logging.info(
                 "%s: %d open port(s) %s", device["ip"], len(open_ports), open_ports
