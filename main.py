@@ -3,14 +3,21 @@ from urllib.parse import urlparse
 import argparse
 import ipaddress
 import sys
-from scanner.storage import (initialize_database, connect,
-                             create_scan_run, finish_scan_run, save_host, save_port)
+from scanner.storage import (
+    initialize_database,
+    connect,
+    create_scan_run,
+    finish_scan_run,
+    save_host,
+    save_port,
+)
 from scanner.discovery import detect_subnet
 from scanner.discovery import arp_scan, add_hostname, is_root
 from scanner.portscan import scan_host_ports
 from scanner.fingerprint import probe_port, identify_service
 from scanner.risk_rules import assess_risk
 import logging
+
 
 def build_parser():
 
@@ -62,10 +69,7 @@ def setup_logging():
         level=logging.INFO,
         format="%(asctime)s - %(levelname)s - %(message)s",
         datefmt="%Y-%m-%d %H:%M:%S",
-        handlers=[
-            logging.FileHandler("netsentry.log"),
-            logging.StreamHandler()
-        ]
+        handlers=[logging.FileHandler("netsentry.log"), logging.StreamHandler()],
     )
 
 
@@ -75,8 +79,10 @@ def main():
     setup_logging()
 
     if not is_root():
-        sys.exit("Error: ARP discovery needs root. Run with sudo, "
-                 "e.g. sudo .venv/bin/python main.py")
+        sys.exit(
+            "Error: ARP discovery needs root. Run with sudo, "
+            "e.g. sudo .venv/bin/python main.py"
+        )
 
     if args.subnet is not None:
         config["subnet"] = args.subnet
@@ -114,10 +120,14 @@ def main():
                 banner = probe_port(device["ip"], port)
                 service = identify_service(banner)
                 save_port(connection, host_id, port, service, banner)
-            logging.info("%s: %d open port(s) %s", device["ip"], len(open_ports), open_ports)
+            logging.info(
+                "%s: %d open port(s) %s", device["ip"], len(open_ports), open_ports
+            )
         connection.commit()
 
-        finish_scan_run(connection, run_id)   # skipped if the work above raises: finished_at stays NULL
+        finish_scan_run(
+            connection, run_id
+        )  # skipped if the work above raises: finished_at stays NULL
         logging.info("scan finished (run %d)", run_id)
     finally:
         connection.close()
