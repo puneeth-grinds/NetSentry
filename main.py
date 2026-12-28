@@ -10,12 +10,15 @@ from scanner.storage import (
     finish_scan_run,
     save_host,
     save_port,
+    get_previous_run_id,
+    get_host_ips, get_open_ports
 )
 from scanner.discovery import detect_subnet
 from scanner.discovery import arp_scan, add_hostname, is_root
 from scanner.portscan import scan_host_ports
 from scanner.fingerprint import probe_port, identify_service
 from scanner.risk_rules import assess_risk
+from scanner.diff import diff_scans
 import logging
 
 
