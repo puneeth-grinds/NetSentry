@@ -17,4 +17,4 @@ def assess_risk(port, service, banner):
     
     if banner and "+pong" in banner.lower():
         service_name = service or "Redis"
-        
+        return "critical", f"{service_name} responded with +PONG"
