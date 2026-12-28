@@ -71,7 +71,20 @@ def get_host_ips(connection, run_id):
         (run_id,),
     ).fetchall()
 
+    return {ip for (ip,) in rows}
 
+def get_open_ports(connection, run_id):
+    rows = connection.execute(
+        """
+        SELECT hosts.ip, ports.port
+        FROM ports
+        JOIN hosts ON hosts.id = ports.host_id
+        WHERE hosts.scan_run_id = ?
+          AND ports.state = 'open'
+        """,
+        (run_id),
+    ).fetchall()
+    
 def initialize_database(db_name):
     connection = sqlite3.connect(db_name)
 
