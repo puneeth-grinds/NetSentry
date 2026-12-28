@@ -130,6 +130,34 @@ def main():
             logging.info(
                 "%s: %d open port(s) %s", device["ip"], len(open_ports), open_ports
             )
+            previous_id = get_previous_run_id(connection, run_id, config["subnet"])
+        
+            if previous_id is None:
+            logging.info("First scan of this subnet; nothing to compare")
+        else:
+    changes = diff_scans(
+        get_host_ips(connection, previous_id),       # old hosts
+        get_host_ips(connection, run_id),            # current hosts
+        get_open_ports(connection, previous_id),     # old ports
+        get_open_ports(connection, run_id),          # current ports
+    )
+
+    for change in changes:
+        save_change(
+            connection,
+            run_id,
+            change["change_type"],
+            change["details"],
+        )
+        logging.info(
+            "Change detected: %s — %s",
+            change["change_type"],
+            change["details"],
+        )
+
+    connection.commit()
+
+finish_scan_run(connection, run_id)
         connection.commit()
 
         finish_scan_run(
