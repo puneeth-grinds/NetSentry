@@ -7,7 +7,7 @@ RISK_RULES = {
     80: ("high", "HTTP transmits web traffic and session cookies in plain text"),
     443: ("medium", "HTTPS encrypts traffic, but may still host vulnerable web apps"),
     445: ("critical", "SMB is a primary target for ransomware and lateral movement"),
-    3306: ("critical", "MySQL/MariaDB exposed to brute-force and SQL injection"),
-    3389: ("critical", "RDP is heavily targeted for brute-force and credential stuffing"),
+    3306: ("high", "MySQL/MariaDB exposed to brute-force and SQL injection"),
+    3389: ("high", "RDP is heavily targeted for brute-force and credential stuffing"),
     6379: ("high", "Redis lacks authentication by default and allows RCE"),
 }
