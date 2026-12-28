@@ -87,6 +87,14 @@ def get_open_ports(connection, run_id):
     
     return {(ip, port) for ip, port in rows}
 
+def save_changes(connection, run_id, change_type, details):
+    connection.execute(
+        """
+        INSERT INTO changes (scan_run_id, change_type, details)
+        VALUES (?, ?, ?)
+        """,
+        (run_id, change_type, details),
+    )
 def initialize_database(db_name):
     connection = sqlite3.connect(db_name)
 
