@@ -82,7 +82,7 @@ def get_open_ports(connection, run_id):
         WHERE hosts.scan_run_id = ?
           AND ports.state = 'open'
         """,
-        (run_id),
+        (run_id,),
     ).fetchall()
     
     return {(ip, port) for ip, port in rows}
