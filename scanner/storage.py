@@ -46,7 +46,7 @@ def save_port(connection, host_id, port, service, banner, risk_level, risk_reaso
     """Insert one open TCP port for a host. Caller commits."""
     connection.execute(
         "INSERT INTO ports (host_id, port, protocol, state, service, banner, risk_level, risk_reason ) VALUES (?, ?, 'tcp', 'open',?, ?, ?, ?)",
-        (host_id, port, service, banner),
+        (host_id, port, service, banner, risk_level, risk_reason),
     )
 
 
