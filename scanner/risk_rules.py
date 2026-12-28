@@ -9,5 +9,5 @@ RISK_RULES = {
     445: ("critical", "SMB is a primary target for ransomware and lateral movement"),
     3306: ("critical", "MySQL/MariaDB exposed to brute-force and SQL injection"),
     3389: ("critical", "RDP is heavily targeted for brute-force and credential stuffing"),
-    6379: ("critical", "Redis lacks authentication by default and allows RCE"),
+    6379: ("high", "Redis lacks authentication by default and allows RCE"),
 }
