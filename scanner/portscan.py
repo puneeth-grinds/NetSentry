@@ -16,10 +16,7 @@ def scan_host_ports(ip, ports):
     open_ports = []
 
     with ThreadPoolExecutor(max_workers=50) as executor:
-        futures = [
-            executor.submit(check_port, ip, port)
-            for port in ports
-        ]
+        futures = [executor.submit(check_port, ip, port) for port in ports]
 
         for port, future in zip(ports, futures):
             if future.result():
