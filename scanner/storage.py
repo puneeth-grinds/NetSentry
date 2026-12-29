@@ -51,6 +51,7 @@ def save_port(connection, host_id, port, service, banner, risk_level, risk_reaso
 
 
 def get_previous_run_id(connection, run_id, subnet):
+    """Return the id of the latest finished run before run_id on the same subnet, or None."""
     row = connection.execute(
         """
         SELECT id
@@ -68,6 +69,7 @@ def get_previous_run_id(connection, run_id, subnet):
 
 
 def get_host_ips(connection, run_id):
+    """Return the set of host IPs found in a run."""
     rows = connection.execute(
         "SELECT ip FROM hosts WHERE scan_run_id = ?",
         (run_id,),
@@ -77,6 +79,7 @@ def get_host_ips(connection, run_id):
 
 
 def get_open_ports(connection, run_id):
+    """Return the set of (ip, port) pairs that were open in a run."""
     rows = connection.execute(
         """
         SELECT hosts.ip, ports.port
@@ -92,6 +95,7 @@ def get_open_ports(connection, run_id):
 
 
 def save_changes(connection, run_id, change_type, details):
+    """Insert one change (e.g. new_host, port_opened) for a run. Caller commits."""
     connection.execute(
         """
         INSERT INTO changes (scan_run_id, change_type, details)
@@ -102,6 +106,7 @@ def save_changes(connection, run_id, change_type, details):
 
 
 def initialize_database(db_name):
+    """Create the four tables if they don't exist yet (safe to call on every start)."""
     connection = sqlite3.connect(db_name)
 
     try:
@@ -112,7 +117,7 @@ def initialize_database(db_name):
                 finished_at TEXT,
                 subnet TEXT  NOT NULL
             );
-            
+
             CREATE TABLE IF NOT EXISTS hosts (
                 id INTEGER PRIMARY KEY,
                 scan_run_id INTEGER NOT NULL REFERENCES scan_runs(id),
@@ -121,7 +126,7 @@ def initialize_database(db_name):
                 hostname TEXT,
                 status TEXT,
                 UNIQUE (scan_run_id, ip)
-            );                                  
+            );
 
             CREATE TABLE IF NOT EXISTS ports (
                 id INTEGER PRIMARY KEY,
@@ -134,7 +139,7 @@ def initialize_database(db_name):
                 risk_level TEXT,
                 risk_reason TEXT,
                 UNIQUE (host_id, port, protocol)
-            );                                
+            );
 
             CREATE TABLE IF NOT EXISTS changes (
                 id INTEGER PRIMARY KEY,
