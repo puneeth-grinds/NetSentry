@@ -24,7 +24,6 @@ from scanner.risk_rules import assess_risk
 from scanner.diff import diff_scans
 
 
-
 def build_parser():
 
     parser = argparse.ArgumentParser(
