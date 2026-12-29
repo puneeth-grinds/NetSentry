@@ -1,3 +1,5 @@
+"""NetSentry: scan a network you own, record hosts and open ports, flag risks, track changes."""
+
 import yaml
 import argparse
 import ipaddress
@@ -26,7 +28,7 @@ from scanner.diff import diff_scans
 
 
 def build_parser():
-
+    """Build the command-line parser. Flags override config.yaml; --interval and --once are mutually exclusive."""
     parser = argparse.ArgumentParser(
         description="only scan networks you own or have permission to scan"
     )
@@ -40,7 +42,10 @@ def build_parser():
 
 
 def load_config(filename):
+    """Read the YAML config and check the required keys and port numbers.
 
+    Raises ValueError with a readable message if the file or a value is bad.
+    """
     try:
         with open(filename) as file:
             config = yaml.safe_load(file)
@@ -71,6 +76,7 @@ def get_db_path(url):
 
 
 def setup_logging():
+    """Log to the console and to netsentry.log."""
     logging.basicConfig(
         level=logging.INFO,
         format="%(asctime)s - %(levelname)s - %(message)s",
@@ -80,6 +86,10 @@ def setup_logging():
 
 
 def main():
+    """Set things up once, then scan once (--once) or repeat every `interval` seconds.
+
+    Precedence for every setting: command-line flag > config.yaml > default.
+    """
     args = build_parser().parse_args()
     config = load_config(args.config)
     setup_logging()
@@ -134,13 +144,17 @@ def main():
         
 
 def run_scan(config, db_path):
+    """Run one full scan and store it.
 
+    Discover hosts, scan ports, fingerprint services, rate risk, then diff
+    against the previous run. Opens its own DB connection. If anything raises,
+    finished_at stays NULL, so later diffs skip this run.
+    """
     connection = connect(db_path)
     try:
         run_id = create_scan_run(connection, config["subnet"])
         logging.info("scan started (run %d, subnet %s)", run_id, config["subnet"])
 
-        # ... the scan work goes here ...
         devices = add_hostname(arp_scan(config["subnet"]))
         logging.info("found %d host(s)", len(devices))
         for device in devices:
