@@ -42,7 +42,9 @@ def is_root() -> bool:
     return hasattr(os, "geteuid") and os.geteuid() == 0
 
 
-def arp_scan(subnet: str, iface: str = None, timeout: int = 3, retry: int = 2) -> list[dict]:
+def arp_scan(
+    subnet: str, iface: str = None, timeout: int = 3, retry: int = 2
+) -> list[dict]:
     """Find devices responding to ARP requests on an authorized local subnet."""
     arp_request = ARP(pdst=subnet)
     broadcast = Ether(dst="ff:ff:ff:ff:ff:ff")
@@ -81,4 +83,6 @@ if __name__ == "__main__":
 
     print("Subnet/IP range:", subnet)
     for device in devices:
-        print(f'IP: {device["ip"]} | MAC: {device["mac"]} | Hostname: {device["hostname"]}')
+        print(
+            f'IP: {device["ip"]} | MAC: {device["mac"]} | Hostname: {device["hostname"]}'
+        )
