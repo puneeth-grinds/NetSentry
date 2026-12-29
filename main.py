@@ -2,6 +2,7 @@ import yaml
 import argparse
 import ipaddress
 import sys
+import logging
 from urllib.parse import urlparse
 from scanner.storage import (
     initialize_database,
@@ -21,7 +22,7 @@ from scanner.portscan import scan_host_ports
 from scanner.fingerprint import probe_port, identify_service
 from scanner.risk_rules import assess_risk
 from scanner.diff import diff_scans
-import logging
+
 
 
 def build_parser():
