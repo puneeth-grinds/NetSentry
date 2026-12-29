@@ -117,9 +117,12 @@ def main():
     db_path = get_db_path(config["database"])
     initialize_database(db_path)
 
-    if args.once:
-        scan = run_scan(config, db_path)
-        return
+    try:
+        if args.once:
+            scan = run_scan(config, db_path)
+            return
+    except Exception:
+        logging.exception("scan failed, retrying in %d s", interval)
     else:
         while True:
             run_scan(config, db_path)
