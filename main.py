@@ -124,7 +124,7 @@ def main():
         while True:
             run_scan(config, db_path)
             logging.info("next scan in %s seconds", config["interval"])
-            time.sleep()
+            time.sleep(config["interval"])
 
 def run_scan(config, db_path):
 
