@@ -5,5 +5,5 @@ datasources:
     type: frser-sqlite-datasource
     access: proxy # for grafana servers to make queries and not our browsers
     isDefault: true
-    jsondata:
+    jsonData:
       path: /data/netsentry.db
