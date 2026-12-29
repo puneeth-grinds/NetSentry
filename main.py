@@ -92,8 +92,10 @@ def main():
     if args.subnet is not None:
         config["subnet"] = args.subnet
 
-    if args.interval is not None:
+    if args.interval is not None and args.interval < 0:
         config["interval"] = args.interval
+    else:
+        sys.exit("Error: interval must be a positive number of seconds")
 
     if args.ports is not None:
         config["ports"] = args.ports
