@@ -3,4 +3,5 @@ apiversion: 1
 datasources:
   - name: NetSentry
     type: rser-sqlite-datasource
-    access: proxy
+    access: proxy # for grafana servers to make queries and not our browsers
+    
