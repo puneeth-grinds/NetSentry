@@ -3,6 +3,7 @@ import argparse
 import ipaddress
 import sys
 import logging
+import time
 from urllib.parse import urlparse
 from scanner.storage import (
     initialize_database,
