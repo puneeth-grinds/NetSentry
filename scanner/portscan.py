@@ -1,14 +1,28 @@
 """TCP connect port scanning (no root needed)."""
 
+import errno
 import socket
 from concurrent.futures import ThreadPoolExecutor
 
 
-def check_port(ip, port, timeout=1.0):
-    """Return True if the port accepts a TCP connection within `timeout` seconds."""
-    with socket.socket(socket.AF_INET, socket.SOCK_STREAM) as s:
-        s.settimeout(timeout)
-        return s.connect_ex((ip, port)) == 0
+def check_port(ip, port, timeout=1.0, attempts=2):
+    """Return True if the port accepts a TCP connection within `timeout` seconds.
+
+    A refused connection means the port is closed for sure, so stop at once.
+    Anything else (usually a timeout) may be a busy device dropping the
+    connection, so try again; this avoids false port_closed changes.
+    """
+    for _ in range(attempts):
+        with socket.socket(socket.AF_INET, socket.SOCK_STREAM) as s:
+            s.settimeout(timeout)
+            result = s.connect_ex((ip, port))
+
+        if result == 0:
+            return True
+        if result == errno.ECONNREFUSED:
+            return False
+
+    return False
 
 
 def scan_host_ports(ip, ports):
