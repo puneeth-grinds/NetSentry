@@ -15,7 +15,6 @@ services:
       - grafana-data:/var/lib/grafana                          # Grafana's own data
       - ./grafana/provisioning:/etc/grafana/provisioning:ro    # data source config (next step)
 
-volumes:
-  grafana-data:
+
 volumes:
   grafana_storage: {}
