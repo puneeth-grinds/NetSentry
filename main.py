@@ -118,7 +118,7 @@ def main():
     initialize_database(db_path)
 
     if args.once:
-        scan = run_scan(config, db_path)
+        run_scan(config, db_path)
         return
     try:
         while True:
