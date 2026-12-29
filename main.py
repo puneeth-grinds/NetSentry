@@ -92,15 +92,15 @@ def main():
     if args.subnet is not None:
         config["subnet"] = args.subnet
 
-    if args.interval is not None :
+    if args.interval is not None:
         config["interval"] = args.interval
 
     interval = config.get("interval", 300)
-    
+
     if type(interval) is not int or interval <= 0:
         sys.exit("Error: interval must be a positive number of seconds")
     config["interval"] = interval
-        
+
     if args.ports is not None:
         config["ports"] = args.ports
 
@@ -115,7 +115,7 @@ def main():
 
     db_path = get_db_path(config["database"])
     initialize_database(db_path)
-    
+
     run_scan(config, db_path)
 
 
@@ -149,10 +149,10 @@ def run_scan(config, db_path):
             logging.info("first scan of this subnet; nothing to compare")
         else:
             changes = diff_scans(
-                get_host_ips(connection, previous_id),    # old hosts
-                get_host_ips(connection, run_id),         # current hosts
+                get_host_ips(connection, previous_id),  # old hosts
+                get_host_ips(connection, run_id),  # current hosts
                 get_open_ports(connection, previous_id),  # old ports
-                get_open_ports(connection, run_id),       # current ports
+                get_open_ports(connection, run_id),  # current ports
             )
             for change in changes:
                 save_changes(
@@ -171,7 +171,6 @@ def run_scan(config, db_path):
     finally:
         connection.close()
 
-    
 
 if __name__ == "__main__":
     main()
