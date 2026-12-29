@@ -43,19 +43,29 @@ def is_root() -> bool:
 
 
 def arp_scan(
-    subnet: str, iface: str = None, timeout: int = 3, retry: int = 2
+    subnet: str, iface: str = None, timeout: int = 3, retry: int = 2, passes: int = 2
 ) -> list[dict]:
-    """Find devices responding to ARP requests on an authorized local subnet."""
+    """Find devices responding to ARP requests on an authorized local subnet.
+
+    The sweep runs `passes` times and the answers are merged (one entry per IP),
+    because a sleeping device can miss one sweep and look like a host_gone change.
+    """
     arp_request = ARP(pdst=subnet)
     broadcast = Ether(dst="ff:ff:ff:ff:ff:ff")
     packet = broadcast / arp_request
 
-    # retry: unanswered requests are re-sent, so one dropped packet doesn't hide a device
-    answered, _ = srp(packet, timeout=timeout, retry=retry, iface=iface, verbose=False)
-
     devices = []
-    for _, received in answered:
-        devices.append({"ip": received.psrc, "mac": received.hwsrc})
+    seen_ips = set()
+    for _pass in range(passes):
+        # retry: unanswered requests are re-sent, so one dropped packet doesn't hide a device
+        answered, _ = srp(
+            packet, timeout=timeout, retry=retry, iface=iface, verbose=False
+        )
+
+        for _, received in answered:
+            if received.psrc not in seen_ips:
+                seen_ips.add(received.psrc)
+                devices.append({"ip": received.psrc, "mac": received.hwsrc})
 
     devices.sort(key=lambda device: ipaddress.ip_address(device["ip"]))
     return devices
