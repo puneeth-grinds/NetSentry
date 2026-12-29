@@ -136,12 +136,12 @@ def main():
                 run_scan(config, db_path)
             except Exception:
                 logging.exception("scan failed, retrying in %d s", interval)
-            
+
             logging.info("next scan in %d s", interval)
             time.sleep(interval)
     except KeyboardInterrupt:
         logging.info("scan stopped by user")
-        
+
 
 def run_scan(config, db_path):
     """Run one full scan and store it.
