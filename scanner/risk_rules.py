@@ -1,3 +1,6 @@
+"""Risk rating for open ports."""
+
+# port -> (risk level, reason). Levels: critical, high, medium, low, info (always lowercase).
 RISK_RULES = {
     21: ("critical", "FTP transfers credentials and files in plain text"),
     22: ("medium", "SSH is secure if configured properly, but targeted by brute-force"),
@@ -16,6 +19,11 @@ RISK_RULES = {
 
 
 def assess_risk(port, service, banner):
+    """Return (risk_level, risk_reason) for one open port.
+
+    Starts from the port's baseline in RISK_RULES (unknown ports are 'info'),
+    and raises it to critical if the banner shows Redis answering without a password.
+    """
     level, reason = RISK_RULES.get(port, ("info", "no known risk"))
 
     if banner and "+pong" in banner.lower():
