@@ -119,13 +119,12 @@ def main():
 
     if args.once:
         scan = run_scan(config, db_path)
-        
-        if scan:
-            sys.exit(0)
-        else:
-            sys.exit(1)
-        
-
+        return
+    else:
+        while True:
+            run_scan(config, db_path)
+            logging.info("next scan in %s seconds", config["interval"])
+            time.sleep()
 
 def run_scan(config, db_path):
 
