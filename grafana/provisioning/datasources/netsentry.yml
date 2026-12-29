@@ -3,3 +3,4 @@ apiversion: 1
 datasources:
   - name: NetSentry
     type: rser-sqlite-datasource
+    access: proxy
