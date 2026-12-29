@@ -110,6 +110,9 @@ def main():
     db_path = get_db_path(config["database"])
     initialize_database(db_path)
 
+
+def run_scan(config, db_path):
+
     connection = connect(db_path)
     try:
         run_id = create_scan_run(connection, config["subnet"])
@@ -160,6 +163,7 @@ def main():
     finally:
         connection.close()
 
+    
 
 if __name__ == "__main__":
     main()
