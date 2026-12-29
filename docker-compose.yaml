@@ -10,7 +10,11 @@ services:
       - GF_SECURITY_ADMIN_PASSWORD=${GF_SECURITY_ADMIN_PASSWORD}
       - GF_USERS_ALLOW_SIGN_UP: "false"
     volumes:
-      - grafana_storage: 
+      - ${NETSENTRY_DB}:/data/netsentry.db:ro                  # your scan DB, read-only
+      - grafana-data:/var/lib/grafana                          # Grafana's own data
+      - ./grafana/provisioning:/etc/grafana/provisioning:ro    # data source config (next step)
 
+volumes:
+  grafana-data:
 volumes:
   grafana_storage: {}
