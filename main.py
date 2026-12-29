@@ -1,8 +1,8 @@
 import yaml
-from urllib.parse import urlparse
 import argparse
 import ipaddress
 import sys
+from urllib.parse import urlparse
 from scanner.storage import (
     initialize_database,
     connect,
