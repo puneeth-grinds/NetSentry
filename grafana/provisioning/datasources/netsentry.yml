@@ -4,4 +4,6 @@ datasources:
   - name: NetSentry
     type: rser-sqlite-datasource
     access: proxy # for grafana servers to make queries and not our browsers
-    
+    isdefault: true
+    jsondata:
+      path: /data/netsentry.db
