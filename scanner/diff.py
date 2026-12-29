@@ -17,16 +17,20 @@ def diff_scans(old_hosts, new_hosts, old_ports, new_ports):
 
     for ip, port in sorted(new_ports - old_ports):
         if ip in common_hosts:
-            changes.append({
-                "change_type": "port_opened",
-                "details": f"{ip}:{port}",
-            })
+            changes.append(
+                {
+                    "change_type": "port_opened",
+                    "details": f"{ip}:{port}",
+                }
+            )
 
     for ip, port in sorted(old_ports - new_ports):
         if ip in common_hosts:
-            changes.append({
-                "change_type": "port_closed",
-                "details": f"{ip}:{port}",
-            })
+            changes.append(
+                {
+                    "change_type": "port_closed",
+                    "details": f"{ip}:{port}",
+                }
+            )
 
     return changes
