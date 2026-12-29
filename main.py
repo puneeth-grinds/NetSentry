@@ -117,7 +117,14 @@ def main():
     db_path = get_db_path(config["database"])
     initialize_database(db_path)
 
-    run_scan(config, db_path)
+    if args.once:
+        scan = run_scan(config, db_path)
+        
+        if scan:
+            sys.exit(0)
+        else:
+            sys.exit(1)
+        
 
 
 def run_scan(config, db_path):
