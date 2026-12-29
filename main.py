@@ -109,6 +109,8 @@ def main():
 
     db_path = get_db_path(config["database"])
     initialize_database(db_path)
+    
+    run_scan(config, db_path)
 
 
 def run_scan(config, db_path):
