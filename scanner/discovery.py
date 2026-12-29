@@ -69,6 +69,7 @@ def get_hostname(ip_address: str) -> str:
 
 
 def add_hostname(devices):
+    """Add a 'hostname' key (reverse DNS name, or None) to each device and return the list."""
     for device in devices:
         device["hostname"] = get_hostname(device["ip"])
     return devices
