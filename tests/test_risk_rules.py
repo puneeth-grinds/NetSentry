@@ -29,7 +29,7 @@ def test_redis_without_banner_stays_high():
 
 
 def test_all_rule_levels_are_valid_lowercase():
-    # the Grafana dashboard matches on these exact strings
+    # the UI matches on these exact strings
     for port, (level, reason) in RISK_RULES.items():
         assert level in LEVELS, f"port {port} has bad level {level!r}"
         assert reason, f"port {port} has no reason"
