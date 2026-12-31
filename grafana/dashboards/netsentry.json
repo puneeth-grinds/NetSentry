@@ -1,0 +1,698 @@
+{
+  "annotations": {
+    "list": [
+      {
+        "builtIn": 1,
+        "datasource": {
+          "type": "grafana",
+          "uid": "-- Grafana --"
+        },
+        "enable": true,
+        "hide": true,
+        "iconColor": "rgba(0, 211, 255, 1)",
+        "name": "Annotations & Alerts",
+        "type": "dashboard"
+      }
+    ]
+  },
+  "description": "Network Security Monitor",
+  "editable": true,
+  "fiscalYearStartMonth": 0,
+  "graphTooltip": 0,
+  "liveNow": false,
+  "panels": [
+    {
+      "datasource": {
+        "type": "frser-sqlite-datasource",
+        "uid": "PCF469B3DFA26D27E"
+      },
+      "description": "Number of devices that answered the ARP sweep in the latest finished scan.\n\n",
+      "fieldConfig": {
+        "defaults": {
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              {
+                "color": "green",
+                "value": 0
+              },
+              {
+                "color": "red",
+                "value": 80
+              }
+            ]
+          }
+        }
+      },
+      "gridPos": {
+        "h": 7,
+        "w": 8,
+        "x": 0,
+        "y": 0
+      },
+      "id": 1,
+      "options": {
+        "colorMode": "value",
+        "graphMode": "area",
+        "justifyMode": "center",
+        "orientation": "auto",
+        "percentChangeColorMode": "standard",
+        "reduceOptions": {
+          "calcs": [
+            "lastNotNull"
+          ],
+          "fields": "",
+          "values": false
+        },
+        "showPercentChange": false,
+        "text": {
+          "valueSize": 200
+        },
+        "textMode": "auto",
+        "wideLayout": true
+      },
+      "pluginVersion": "13.0.2",
+      "targets": [
+        {
+          "datasource": {
+            "type": "frser-sqlite-datasource",
+            "uid": "PCF469B3DFA26D27E"
+          },
+          "queryText": "SELECT COUNT(*) AS hosts_up\nFROM hosts\nWHERE scan_run_id = (SELECT MAX(id) FROM scan_runs WHERE finished_at IS NOT NULL)",
+          "queryType": "table",
+          "rawQueryText": "SELECT COUNT(*) AS hosts_up\nFROM hosts\nWHERE scan_run_id = (SELECT MAX(id) FROM scan_runs WHERE finished_at IS NOT NULL)",
+          "refId": "A",
+          "timeColumns": [
+            "time",
+            "ts"
+          ]
+        }
+      ],
+      "title": "Hosts up",
+      "transparent": true,
+      "type": "stat"
+    },
+    {
+      "datasource": {
+        "type": "frser-sqlite-datasource",
+        "uid": "PCF469B3DFA26D27E"
+      },
+      "description": "Open ports rated critical or high in the latest finished scan. Should be 0.\n\n",
+      "fieldConfig": {
+        "defaults": {
+          "color": {
+            "mode": "thresholds"
+          },
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              {
+                "color": "green",
+                "value": 0
+              },
+              {
+                "color": "red",
+                "value": 1
+              }
+            ]
+          }
+        }
+      },
+      "gridPos": {
+        "h": 7,
+        "w": 8,
+        "x": 8,
+        "y": 0
+      },
+      "id": 6,
+      "options": {
+        "colorMode": "value",
+        "graphMode": "area",
+        "justifyMode": "auto",
+        "orientation": "auto",
+        "percentChangeColorMode": "standard",
+        "reduceOptions": {
+          "calcs": [
+            "lastNotNull"
+          ],
+          "fields": "",
+          "values": false
+        },
+        "showPercentChange": false,
+        "textMode": "auto",
+        "wideLayout": true
+      },
+      "pluginVersion": "13.0.2",
+      "targets": [
+        {
+          "datasource": {
+            "type": "frser-sqlite-datasource",
+            "uid": "PCF469B3DFA26D27E"
+          },
+          "queryText": "SELECT COUNT(*) AS high_risk_ports\nFROM ports p\nJOIN hosts h ON h.id = p.host_id\nWHERE h.scan_run_id = (SELECT MAX(id) FROM scan_runs WHERE finished_at IS NOT NULL)\n  AND p.risk_level IN ('critical', 'high')",
+          "queryType": "table",
+          "rawQueryText": "SELECT COUNT(*) AS high_risk_ports\nFROM ports p\nJOIN hosts h ON h.id = p.host_id\nWHERE h.scan_run_id = (SELECT MAX(id) FROM scan_runs WHERE finished_at IS NOT NULL)\n  AND p.risk_level IN ('critical', 'high')",
+          "refId": "A",
+          "timeColumns": [
+            "time",
+            "ts"
+          ]
+        }
+      ],
+      "title": "Critical and high-risk ports",
+      "transparent": true,
+      "type": "stat"
+    },
+    {
+      "datasource": {
+        "type": "frser-sqlite-datasource",
+        "uid": "PCF469B3DFA26D27E"
+      },
+      "description": "Back on the dashboard in edit mode, drag the bottom edge of the tile upward until it's about the same height as the Hosts up tile. We'll move it into the top row in the next step.\n",
+      "fieldConfig": {
+        "defaults": {
+          "color": {
+            "mode": "thresholds"
+          },
+          "thresholds": {
+            "mode": "percentage",
+            "steps": [
+              {
+                "color": "green",
+                "value": 0
+              }
+            ]
+          },
+          "unit": "dateTimeFromNow"
+        }
+      },
+      "gridPos": {
+        "h": 7,
+        "w": 8,
+        "x": 16,
+        "y": 0
+      },
+      "id": 7,
+      "options": {
+        "colorMode": "value",
+        "graphMode": "area",
+        "justifyMode": "auto",
+        "orientation": "auto",
+        "percentChangeColorMode": "standard",
+        "reduceOptions": {
+          "calcs": [
+            "lastNotNull"
+          ],
+          "fields": "",
+          "values": false
+        },
+        "showPercentChange": false,
+        "text": {
+          "valueSize": 80
+        },
+        "textMode": "auto",
+        "wideLayout": true
+      },
+      "pluginVersion": "13.0.2",
+      "targets": [
+        {
+          "datasource": {
+            "type": "frser-sqlite-datasource",
+            "uid": "PCF469B3DFA26D27E"
+          },
+          "queryText": "SELECT CAST(strftime('%s', finished_at) AS INTEGER) * 1000 AS last_scan\nFROM scan_runs\nWHERE finished_at IS NOT NULL\nORDER BY id DESC\nLIMIT 1",
+          "queryType": "table",
+          "rawQueryText": "SELECT CAST(strftime('%s', finished_at) AS INTEGER) * 1000 AS last_scan\nFROM scan_runs\nWHERE finished_at IS NOT NULL\nORDER BY id DESC\nLIMIT 1",
+          "refId": "A",
+          "timeColumns": [
+            "time",
+            "ts"
+          ]
+        }
+      ],
+      "title": "Last scan",
+      "transparent": true,
+      "type": "stat"
+    },
+    {
+      "datasource": {
+        "type": "frser-sqlite-datasource",
+        "uid": "PCF469B3DFA26D27E"
+      },
+      "description": "Open TCP ports found in the latest finished scan, most severe first.\n\n",
+      "fieldConfig": {
+        "defaults": {
+          "color": {
+            "mode": "palette-classic"
+          },
+          "custom": {
+            "align": "auto",
+            "cellOptions": {
+              "type": "auto"
+            },
+            "footer": {
+              "reducers": []
+            },
+            "inspect": false
+          },
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              {
+                "color": "green",
+                "value": 0
+              },
+              {
+                "color": "red",
+                "value": 80
+              }
+            ]
+          }
+        },
+        "overrides": [
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "risk_level",
+              "scope": "series"
+            },
+            "properties": [
+              {
+                "id": "custom.cellOptions",
+                "value": {
+                  "type": "color-text"
+                }
+              },
+              {
+                "id": "mappings",
+                "value": [
+                  {
+                    "options": {
+                      "critical": {
+                        "color": "red",
+                        "index": 0
+                      },
+                      "high": {
+                        "color": "orange",
+                        "index": 1
+                      },
+                      "info": {
+                        "color": "blue",
+                        "index": 4
+                      },
+                      "low": {
+                        "color": "green",
+                        "index": 3
+                      },
+                      "medium": {
+                        "color": "yellow",
+                        "index": 2
+                      }
+                    },
+                    "type": "value"
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "gridPos": {
+        "h": 7,
+        "w": 24,
+        "x": 0,
+        "y": 7
+      },
+      "id": 2,
+      "options": {
+        "cellHeight": "sm",
+        "showHeader": true
+      },
+      "pluginVersion": "13.0.2",
+      "targets": [
+        {
+          "datasource": {
+            "type": "frser-sqlite-datasource",
+            "uid": "PCF469B3DFA26D27E"
+          },
+          "queryText": "SELECT\n  h.ip,\n  p.port,\n  COALESCE(p.service, 'unknown') AS service,\n  p.risk_level,\n  p.risk_reason\nFROM ports p\nJOIN hosts h ON h.id = p.host_id\nWHERE h.scan_run_id = (SELECT MAX(id) FROM scan_runs WHERE finished_at IS NOT NULL)\nORDER BY\n  CASE p.risk_level\n    WHEN 'critical' THEN 1\n    WHEN 'high' THEN 2\n    WHEN 'medium' THEN 3\n    WHEN 'low' THEN 4\n    ELSE 5\n  END,\n  h.ip,\n  p.port",
+          "queryType": "table",
+          "rawQueryText": "SELECT\n  h.ip,\n  p.port,\n  COALESCE(p.service, 'unknown') AS service,\n  p.risk_level,\n  p.risk_reason\nFROM ports p\nJOIN hosts h ON h.id = p.host_id\nWHERE h.scan_run_id = (SELECT MAX(id) FROM scan_runs WHERE finished_at IS NOT NULL)\nORDER BY\n  CASE p.risk_level\n    WHEN 'critical' THEN 1\n    WHEN 'high' THEN 2\n    WHEN 'medium' THEN 3\n    WHEN 'low' THEN 4\n    ELSE 5\n  END,\n  h.ip,\n  p.port",
+          "refId": "A",
+          "timeColumns": [
+            "time",
+            "ts"
+          ]
+        }
+      ],
+      "title": "Open ports",
+      "transparent": true,
+      "type": "table"
+    },
+    {
+      "datasource": {
+        "type": "frser-sqlite-datasource",
+        "uid": "PCF469B3DFA26D27E"
+      },
+      "description": "Number of devices and open ports found in each finished scan. Sudden dips in hosts are often devices sleeping through the ARP sweep.\n\n",
+      "fieldConfig": {
+        "defaults": {
+          "color": {
+            "mode": "palette-classic"
+          },
+          "custom": {
+            "axisBorderShow": true,
+            "axisCenteredZero": false,
+            "axisColorMode": "text",
+            "axisLabel": "",
+            "axisPlacement": "auto",
+            "barAlignment": 1,
+            "barWidthFactor": 0.6,
+            "drawStyle": "line",
+            "fillOpacity": 2,
+            "gradientMode": "hue",
+            "hideFrom": {
+              "legend": false,
+              "tooltip": false,
+              "viz": false
+            },
+            "insertNulls": false,
+            "lineInterpolation": "linear",
+            "lineStyle": {
+              "fill": "solid"
+            },
+            "lineWidth": 1,
+            "pointSize": 5,
+            "scaleDistribution": {
+              "type": "linear"
+            },
+            "showPoints": "auto",
+            "showValues": false,
+            "spanNulls": false,
+            "stacking": {
+              "group": "A",
+              "mode": "none"
+            },
+            "thresholdsStyle": {
+              "mode": "off"
+            }
+          },
+          "min": 0,
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              {
+                "color": "green",
+                "value": 0
+              },
+              {
+                "color": "red",
+                "value": 80
+              }
+            ]
+          }
+        }
+      },
+      "gridPos": {
+        "h": 9,
+        "w": 17,
+        "x": 0,
+        "y": 14
+      },
+      "id": 5,
+      "options": {
+        "annotations": {
+          "clustering": -1,
+          "multiLane": false
+        },
+        "legend": {
+          "calcs": [],
+          "displayMode": "list",
+          "placement": "bottom",
+          "showLegend": true
+        },
+        "tooltip": {
+          "hideZeros": false,
+          "mode": "single",
+          "sort": "none"
+        }
+      },
+      "pluginVersion": "13.0.2",
+      "targets": [
+        {
+          "datasource": {
+            "type": "frser-sqlite-datasource",
+            "uid": "PCF469B3DFA26D27E"
+          },
+          "queryText": "SELECT\n  CAST(strftime('%s', r.started_at) AS INTEGER) AS time,\n  (SELECT COUNT(*) FROM hosts h\n    WHERE h.scan_run_id = r.id) AS hosts_up,\n  (SELECT COUNT(*) FROM ports p\n    JOIN hosts h ON h.id = p.host_id\n    WHERE h.scan_run_id = r.id) AS open_ports\nFROM scan_runs r\nWHERE r.finished_at IS NOT NULL\nORDER BY r.started_at",
+          "queryType": "table",
+          "rawQueryText": "SELECT\n  CAST(strftime('%s', r.started_at) AS INTEGER) AS time,\n  (SELECT COUNT(*) FROM hosts h\n    WHERE h.scan_run_id = r.id) AS hosts_up,\n  (SELECT COUNT(*) FROM ports p\n    JOIN hosts h ON h.id = p.host_id\n    WHERE h.scan_run_id = r.id) AS open_ports\nFROM scan_runs r\nWHERE r.finished_at IS NOT NULL\nORDER BY r.started_at",
+          "refId": "A",
+          "timeColumns": [
+            "time",
+            "ts"
+          ]
+        }
+      ],
+      "title": "Hosts and open ports over time",
+      "transparent": true,
+      "type": "timeseries"
+    },
+    {
+      "datasource": {
+        "type": "frser-sqlite-datasource",
+        "uid": "PCF469B3DFA26D27E"
+      },
+      "description": "Number of open ports per risk level in the latest finished scan.\n\n",
+      "fieldConfig": {
+        "defaults": {
+          "color": {
+            "mode": "palette-classic"
+          },
+          "custom": {
+            "axisBorderShow": true,
+            "axisCenteredZero": false,
+            "axisColorMode": "text",
+            "axisGridShow": false,
+            "axisLabel": "",
+            "axisPlacement": "auto",
+            "fillOpacity": 80,
+            "gradientMode": "none",
+            "hideFrom": {
+              "legend": false,
+              "tooltip": false,
+              "viz": false
+            },
+            "lineWidth": 1,
+            "scaleDistribution": {
+              "type": "linear"
+            },
+            "thresholdsStyle": {
+              "mode": "off"
+            }
+          },
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              {
+                "color": "green",
+                "value": 0
+              },
+              {
+                "color": "red",
+                "value": 80
+              }
+            ]
+          }
+        }
+      },
+      "gridPos": {
+        "h": 9,
+        "w": 7,
+        "x": 17,
+        "y": 14
+      },
+      "id": 3,
+      "options": {
+        "barRadius": 0,
+        "barWidth": 0.97,
+        "fullHighlight": true,
+        "groupWidth": 0.7,
+        "legend": {
+          "calcs": [],
+          "displayMode": "list",
+          "placement": "bottom",
+          "showLegend": true
+        },
+        "orientation": "auto",
+        "showValue": "auto",
+        "stacking": "none",
+        "tooltip": {
+          "hideZeros": false,
+          "mode": "single",
+          "sort": "none"
+        },
+        "xField": "risk_level",
+        "xTickLabelRotation": 0,
+        "xTickLabelSpacing": 0
+      },
+      "pluginVersion": "13.0.2",
+      "targets": [
+        {
+          "datasource": {
+            "type": "frser-sqlite-datasource",
+            "uid": "PCF469B3DFA26D27E"
+          },
+          "queryText": "SELECT\n  p.risk_level,\n  COUNT(*) AS ports\nFROM ports p\nJOIN hosts h ON h.id = p.host_id\nWHERE h.scan_run_id = (SELECT MAX(id) FROM scan_runs WHERE finished_at IS NOT NULL)\nGROUP BY p.risk_level\nORDER BY\n  CASE p.risk_level\n    WHEN 'critical' THEN 1\n    WHEN 'high' THEN 2\n    WHEN 'medium' THEN 3\n    WHEN 'low' THEN 4\n    ELSE 5\n  END",
+          "queryType": "table",
+          "rawQueryText": "SELECT\n  p.risk_level,\n  COUNT(*) AS ports\nFROM ports p\nJOIN hosts h ON h.id = p.host_id\nWHERE h.scan_run_id = (SELECT MAX(id) FROM scan_runs WHERE finished_at IS NOT NULL)\nGROUP BY p.risk_level\nORDER BY\n  CASE p.risk_level\n    WHEN 'critical' THEN 1\n    WHEN 'high' THEN 2\n    WHEN 'medium' THEN 3\n    WHEN 'low' THEN 4\n    ELSE 5\n  END",
+          "refId": "A",
+          "timeColumns": [
+            "time",
+            "ts"
+          ]
+        }
+      ],
+      "title": "Ports by risk level",
+      "transparent": true,
+      "type": "barchart"
+    },
+    {
+      "datasource": {
+        "type": "frser-sqlite-datasource",
+        "uid": "PCF469B3DFA26D27E"
+      },
+      "description": "What changed between consecutive scans: new or missing hosts, and ports that opened or closed. A host that sleeps through the sweep can show up here as a false change.\n\n",
+      "fieldConfig": {
+        "defaults": {
+          "color": {
+            "mode": "thresholds"
+          },
+          "custom": {
+            "align": "auto",
+            "cellOptions": {
+              "type": "auto"
+            },
+            "footer": {
+              "reducers": []
+            },
+            "inspect": false
+          },
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              {
+                "color": "green",
+                "value": 0
+              },
+              {
+                "color": "red",
+                "value": 80
+              }
+            ]
+          }
+        },
+        "overrides": [
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "change_type",
+              "scope": "series"
+            },
+            "properties": [
+              {
+                "id": "custom.cellOptions",
+                "value": {
+                  "type": "color-text"
+                }
+              },
+              {
+                "id": "mappings",
+                "value": [
+                  {
+                    "options": {
+                      "host_gone": {
+                        "color": "blue",
+                        "index": 2
+                      },
+                      "new_host": {
+                        "color": "red",
+                        "index": 0
+                      },
+                      "port_closed": {
+                        "color": "green",
+                        "index": 3
+                      },
+                      "port_opened": {
+                        "color": "orange",
+                        "index": 1
+                      }
+                    },
+                    "type": "value"
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "gridPos": {
+        "h": 10,
+        "w": 24,
+        "x": 0,
+        "y": 23
+      },
+      "id": 4,
+      "options": {
+        "cellHeight": "sm",
+        "showHeader": true
+      },
+      "pluginVersion": "13.0.2",
+      "targets": [
+        {
+          "datasource": {
+            "type": "frser-sqlite-datasource",
+            "uid": "PCF469B3DFA26D27E"
+          },
+          "queryText": "SELECT\n  r.started_at AS scan_time,\n  c.change_type,\n  c.details\nFROM changes c\nJOIN scan_runs r ON r.id = c.scan_run_id\nWHERE r.finished_at IS NOT NULL\nORDER BY c.id DESC\nLIMIT 50",
+          "queryType": "table",
+          "rawQueryText": "SELECT\n  r.started_at AS scan_time,\n  c.change_type,\n  c.details\nFROM changes c\nJOIN scan_runs r ON r.id = c.scan_run_id\nWHERE r.finished_at IS NOT NULL\nORDER BY c.id DESC\nLIMIT 50",
+          "refId": "A",
+          "timeColumns": [
+            "time",
+            "ts"
+          ]
+        }
+      ],
+      "title": "Recent changes",
+      "transparent": true,
+      "type": "table"
+    }
+  ],
+  "preload": false,
+  "refresh": "",
+  "schemaVersion": 42,
+  "time": {
+    "from": "2026-12-27T09:55:11.000Z",
+    "to": "2026-12-29T04:47:29.000Z"
+  },
+  "timepicker": {
+    "refresh_intervals": [
+      "5s",
+      "10s",
+      "30s",
+      "1m",
+      "5m",
+      "15m",
+      "30m",
+      "1h",
+      "2h",
+      "1d"
+    ]
+  },
+  "timezone": "browser",
+  "title": "NetSentry",
+  "version": 19,
+  "uid": "adq98nx",
+  "id": 3206294158823424
+}
