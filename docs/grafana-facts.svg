@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="330" viewBox="0 0 1200 330" role="img" aria-label="Grafana: panels, access, network, database and scans">
+  <rect width="1200" height="330" rx="14" fill="#0a0e17"/>
+  <rect x="0.5" y="0.5" width="1199" height="329" rx="13.5" fill="none" stroke="#4da3ff" stroke-opacity="0.2"/>
+  <g font-family="Menlo, Consolas, monospace" font-size="12" letter-spacing="2" fill="#8b98ab"><text x="40" y="36">TOPIC</text><text x="180" y="36">DETAIL</text></g>
+  <line x1="24" y1="56" x2="1176" y2="56" stroke="#4da3ff" stroke-opacity="0.12"/>
+  <text x="40" y="84" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="16" fill="#e6edf7">Panels</text>
+  <text x="180" y="84" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="16" fill="#8b98ab">Hosts up, risky ports, last scan, open ports, trends over time, ports by risk, recent changes</text>
+  <line x1="24" y1="100" x2="1176" y2="100" stroke="#4da3ff" stroke-opacity="0.12"/>
+  <text x="40" y="128" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="16" fill="#e6edf7">Access</text>
+  <text x="180" y="128" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="16" fill="#8b98ab">http://localhost:3000, user admin, password from your .env file</text>
+  <line x1="24" y1="144" x2="1176" y2="144" stroke="#4da3ff" stroke-opacity="0.12"/>
+  <text x="40" y="172" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="16" fill="#e6edf7">Network</text>
+  <text x="180" y="172" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="16" fill="#8b98ab">Listens on 127.0.0.1 only, so it isn't reachable from your Wi-Fi</text>
+  <line x1="24" y1="188" x2="1176" y2="188" stroke="#4da3ff" stroke-opacity="0.12"/>
+  <text x="40" y="216" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="16" fill="#e6edf7">Database</text>
+  <text x="180" y="216" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="16" fill="#8b98ab">Opened read-only. Only the scanner writes to it.</text>
+  <line x1="24" y1="232" x2="1176" y2="232" stroke="#4da3ff" stroke-opacity="0.12"/>
+  <text x="40" y="260" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="16" fill="#e6edf7">Scans</text>
+  <text x="180" y="260" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="16" fill="#8b98ab">Panels use finished scans only, so an interrupted scan never shows up half-complete</text>
+  <line x1="24" y1="276" x2="1176" y2="276" stroke="#4da3ff" stroke-opacity="0.12"/>
+  <text x="40" y="304" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="16" fill="#e6edf7">Edits</text>
+  <text x="180" y="304" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="16" fill="#8b98ab">Browser edits aren't saved. Export as code (Classic) into grafana/dashboards/netsentry.json</text>
+</svg>
