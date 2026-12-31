@@ -1,0 +1,73 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="528" viewBox="0 0 1200 528" role="img" aria-label="Risk levels by port: 23, 21 and 445 critical; 25, 3306, 3389 and 6379 high; 80, 443 and 22 medium; everything else info">
+  <rect width="1200" height="528" rx="14" fill="#0b0d10"/>
+  <rect x="0.5" y="0.5" width="1199" height="527" rx="13.5" fill="none" stroke="#ffffff" stroke-opacity="0.12"/>
+  <g font-family="Menlo, Consolas, monospace" font-size="12" letter-spacing="2" fill="#8b9097">
+    <text x="40" y="36">PORT</text><text x="150" y="36">SERVICE</text><text x="300" y="36">LEVEL</text><text x="450" y="36">WHY</text>
+  </g>
+  <line x1="24" y1="56" x2="1176" y2="56" stroke="#ffffff" stroke-opacity="0.08"/>
+  <text x="40" y="83" font-family="Menlo, Consolas, monospace" font-size="16" fill="#f4f1ea">23</text>
+  <text x="150" y="83" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="16" fill="#f4f1ea">Telnet</text>
+  <rect x="298" y="65" width="92" height="24" rx="12" fill="#ff4d4d" fill-opacity="0.16" stroke="#ff4d4d" stroke-opacity="0.7"/>
+  <text x="344" y="82" text-anchor="middle" font-family="Menlo, Consolas, monospace" font-size="12" fill="#ff4d4d">critical</text>
+  <text x="450" y="83" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="16" fill="#8b9097">Sends passwords in plain text</text>
+  <line x1="24" y1="98" x2="1176" y2="98" stroke="#ffffff" stroke-opacity="0.08"/>
+  <text x="40" y="125" font-family="Menlo, Consolas, monospace" font-size="16" fill="#f4f1ea">21</text>
+  <text x="150" y="125" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="16" fill="#f4f1ea">FTP</text>
+  <rect x="298" y="107" width="92" height="24" rx="12" fill="#ff4d4d" fill-opacity="0.16" stroke="#ff4d4d" stroke-opacity="0.7"/>
+  <text x="344" y="124" text-anchor="middle" font-family="Menlo, Consolas, monospace" font-size="12" fill="#ff4d4d">critical</text>
+  <text x="450" y="125" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="16" fill="#8b9097">Sends credentials and files in plain text</text>
+  <line x1="24" y1="140" x2="1176" y2="140" stroke="#ffffff" stroke-opacity="0.08"/>
+  <text x="40" y="167" font-family="Menlo, Consolas, monospace" font-size="16" fill="#f4f1ea">445</text>
+  <text x="150" y="167" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="16" fill="#f4f1ea">SMB</text>
+  <rect x="298" y="149" width="92" height="24" rx="12" fill="#ff4d4d" fill-opacity="0.16" stroke="#ff4d4d" stroke-opacity="0.7"/>
+  <text x="344" y="166" text-anchor="middle" font-family="Menlo, Consolas, monospace" font-size="12" fill="#ff4d4d">critical</text>
+  <text x="450" y="167" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="16" fill="#8b9097">Primary target for ransomware and lateral movement</text>
+  <line x1="24" y1="182" x2="1176" y2="182" stroke="#ffffff" stroke-opacity="0.08"/>
+  <text x="40" y="209" font-family="Menlo, Consolas, monospace" font-size="16" fill="#f4f1ea">25</text>
+  <text x="150" y="209" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="16" fill="#f4f1ea">SMTP</text>
+  <rect x="298" y="191" width="92" height="24" rx="12" fill="#ff9f43" fill-opacity="0.16" stroke="#ff9f43" stroke-opacity="0.7"/>
+  <text x="344" y="208" text-anchor="middle" font-family="Menlo, Consolas, monospace" font-size="12" fill="#ff9f43">high</text>
+  <text x="450" y="209" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="16" fill="#8b9097">Can be abused as an open relay</text>
+  <line x1="24" y1="224" x2="1176" y2="224" stroke="#ffffff" stroke-opacity="0.08"/>
+  <text x="40" y="251" font-family="Menlo, Consolas, monospace" font-size="16" fill="#f4f1ea">3306</text>
+  <text x="150" y="251" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="16" fill="#f4f1ea">MySQL</text>
+  <rect x="298" y="233" width="92" height="24" rx="12" fill="#ff9f43" fill-opacity="0.16" stroke="#ff9f43" stroke-opacity="0.7"/>
+  <text x="344" y="250" text-anchor="middle" font-family="Menlo, Consolas, monospace" font-size="12" fill="#ff9f43">high</text>
+  <text x="450" y="251" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="16" fill="#8b9097">A database exposed to the network</text>
+  <line x1="24" y1="266" x2="1176" y2="266" stroke="#ffffff" stroke-opacity="0.08"/>
+  <text x="40" y="293" font-family="Menlo, Consolas, monospace" font-size="16" fill="#f4f1ea">3389</text>
+  <text x="150" y="293" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="16" fill="#f4f1ea">RDP</text>
+  <rect x="298" y="275" width="92" height="24" rx="12" fill="#ff9f43" fill-opacity="0.16" stroke="#ff9f43" stroke-opacity="0.7"/>
+  <text x="344" y="292" text-anchor="middle" font-family="Menlo, Consolas, monospace" font-size="12" fill="#ff9f43">high</text>
+  <text x="450" y="293" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="16" fill="#8b9097">Constant brute-force target</text>
+  <line x1="24" y1="308" x2="1176" y2="308" stroke="#ffffff" stroke-opacity="0.08"/>
+  <text x="40" y="335" font-family="Menlo, Consolas, monospace" font-size="16" fill="#f4f1ea">6379</text>
+  <text x="150" y="335" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="16" fill="#f4f1ea">Redis</text>
+  <rect x="298" y="317" width="92" height="24" rx="12" fill="#ff9f43" fill-opacity="0.16" stroke="#ff9f43" stroke-opacity="0.7"/>
+  <text x="344" y="334" text-anchor="middle" font-family="Menlo, Consolas, monospace" font-size="12" fill="#ff9f43">high</text>
+  <text x="450" y="335" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="16" fill="#8b9097">Often no password. Critical if it answers PING</text>
+  <line x1="24" y1="350" x2="1176" y2="350" stroke="#ffffff" stroke-opacity="0.08"/>
+  <text x="40" y="377" font-family="Menlo, Consolas, monospace" font-size="16" fill="#f4f1ea">80</text>
+  <text x="150" y="377" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="16" fill="#f4f1ea">HTTP</text>
+  <rect x="298" y="359" width="92" height="24" rx="12" fill="#f5d142" fill-opacity="0.16" stroke="#f5d142" stroke-opacity="0.7"/>
+  <text x="344" y="376" text-anchor="middle" font-family="Menlo, Consolas, monospace" font-size="12" fill="#f5d142">medium</text>
+  <text x="450" y="377" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="16" fill="#8b9097">Traffic is not encrypted</text>
+  <line x1="24" y1="392" x2="1176" y2="392" stroke="#ffffff" stroke-opacity="0.08"/>
+  <text x="40" y="419" font-family="Menlo, Consolas, monospace" font-size="16" fill="#f4f1ea">443</text>
+  <text x="150" y="419" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="16" fill="#f4f1ea">HTTPS</text>
+  <rect x="298" y="401" width="92" height="24" rx="12" fill="#f5d142" fill-opacity="0.16" stroke="#f5d142" stroke-opacity="0.7"/>
+  <text x="344" y="418" text-anchor="middle" font-family="Menlo, Consolas, monospace" font-size="12" fill="#f5d142">medium</text>
+  <text x="450" y="419" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="16" fill="#8b9097">Encrypted, but the web app may still be vulnerable</text>
+  <line x1="24" y1="434" x2="1176" y2="434" stroke="#ffffff" stroke-opacity="0.08"/>
+  <text x="40" y="461" font-family="Menlo, Consolas, monospace" font-size="16" fill="#f4f1ea">22</text>
+  <text x="150" y="461" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="16" fill="#f4f1ea">SSH</text>
+  <rect x="298" y="443" width="92" height="24" rx="12" fill="#f5d142" fill-opacity="0.16" stroke="#f5d142" stroke-opacity="0.7"/>
+  <text x="344" y="460" text-anchor="middle" font-family="Menlo, Consolas, monospace" font-size="12" fill="#f5d142">medium</text>
+  <text x="450" y="461" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="16" fill="#8b9097">Secure when configured well, brute-forced often</text>
+  <line x1="24" y1="476" x2="1176" y2="476" stroke="#ffffff" stroke-opacity="0.08"/>
+  <text x="40" y="503" font-family="Menlo, Consolas, monospace" font-size="16" fill="#f4f1ea">other</text>
+  <text x="150" y="503" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="16" fill="#f4f1ea">anything else</text>
+  <rect x="298" y="485" width="92" height="24" rx="12" fill="#6b7280" fill-opacity="0.16" stroke="#6b7280" stroke-opacity="0.7"/>
+  <text x="344" y="502" text-anchor="middle" font-family="Menlo, Consolas, monospace" font-size="12" fill="#6b7280">info</text>
+  <text x="450" y="503" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="16" fill="#8b9097">No known risk</text>
+</svg>
