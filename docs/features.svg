@@ -1,0 +1,65 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="352" viewBox="0 0 1200 352" role="img" aria-label="What NetSentry does: discover devices, scan ports, identify services, rate risk, track changes, run on a schedule, show it in Grafana, stay local">
+  <style>
+    .card { fill: #0b0d10; stroke: #ffffff; stroke-opacity: 0.12; }
+    .num { font: 13px Menlo, Consolas, monospace; letter-spacing: 2px; fill: #ff4d4d; }
+    .title { font: 600 22px 'Helvetica Neue', Helvetica, Arial, sans-serif; fill: #f4f1ea; }
+    .body { font: 15px 'Helvetica Neue', Helvetica, Arial, sans-serif; fill: #8b9097; }
+  </style>
+
+  <!-- row 1 -->
+  <rect class="card" x="0.5" y="0.5" width="275" height="165" rx="12"/>
+  <text class="num" x="24" y="34">01</text>
+  <text class="title" x="24" y="68">Discover devices</text>
+  <text class="body" x="24" y="100">ARP sweep of your subnet,</text>
+  <text class="body" x="24" y="122">with MAC address and hostname.</text>
+
+  <rect class="card" x="308.5" y="0.5" width="275" height="165" rx="12"/>
+  <text class="num" x="332" y="34">02</text>
+  <text class="title" x="332" y="68">Scan ports</text>
+  <text class="body" x="332" y="100">Fast multi-threaded TCP</text>
+  <text class="body" x="332" y="122">connect scan of the ports</text>
+  <text class="body" x="332" y="144">you choose.</text>
+
+  <rect class="card" x="616.5" y="0.5" width="275" height="165" rx="12"/>
+  <text class="num" x="640" y="34">03</text>
+  <text class="title" x="640" y="68">Identify services</text>
+  <text class="body" x="640" y="100">Reads banners and matches</text>
+  <text class="body" x="640" y="122">15 signatures: SSH, HTTP,</text>
+  <text class="body" x="640" y="144">FTP, Redis, MySQL and more.</text>
+
+  <rect class="card" x="924.5" y="0.5" width="275" height="165" rx="12"/>
+  <text class="num" x="948" y="34">04</text>
+  <text class="title" x="948" y="68">Rate the risk</text>
+  <text class="body" x="948" y="100">Every open port gets a level,</text>
+  <text class="body" x="948" y="122">critical to info, with a</text>
+  <text class="body" x="948" y="144">plain-English reason.</text>
+
+  <!-- row 2 -->
+  <rect class="card" x="0.5" y="186.5" width="275" height="165" rx="12"/>
+  <text class="num" x="24" y="220">05</text>
+  <text class="title" x="24" y="254">Track changes</text>
+  <text class="body" x="24" y="286">New device, device gone,</text>
+  <text class="body" x="24" y="308">port opened or closed,</text>
+  <text class="body" x="24" y="330">recorded on every scan.</text>
+
+  <rect class="card" x="308.5" y="186.5" width="275" height="165" rx="12"/>
+  <text class="num" x="332" y="220">06</text>
+  <text class="title" x="332" y="254">Run on a schedule</text>
+  <text class="body" x="332" y="286">Scan once and exit, or loop</text>
+  <text class="body" x="332" y="308">every N seconds until you</text>
+  <text class="body" x="332" y="330">press Ctrl+C.</text>
+
+  <rect class="card" x="616.5" y="186.5" width="275" height="165" rx="12"/>
+  <text class="num" x="640" y="220">07</text>
+  <text class="title" x="640" y="254">See it in Grafana</text>
+  <text class="body" x="640" y="286">A ready-made dashboard that</text>
+  <text class="body" x="640" y="308">loads by itself from</text>
+  <text class="body" x="640" y="330">provisioned files.</text>
+
+  <rect class="card" x="924.5" y="186.5" width="275" height="165" rx="12"/>
+  <text class="num" x="948" y="220">08</text>
+  <text class="title" x="948" y="254">Stay local</text>
+  <text class="body" x="948" y="286">Grafana listens on 127.0.0.1</text>
+  <text class="body" x="948" y="308">and opens the database</text>
+  <text class="body" x="948" y="330">read-only.</text>
+</svg>
