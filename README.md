@@ -1,8 +1,5 @@
-<h1 align="center">🛡️ NetSentry</h1>
-
 <p align="center">
-  <b>Find every device on your network, see which ports are open, flag the risky ones,<br>
-  and get told what changed since the last scan.</b>
+  <img alt="NetSentry: network change detector" src="docs/hero.svg" width="100%">
 </p>
 
 <p align="center">
@@ -22,14 +19,9 @@
   <a href="#-troubleshooting">Troubleshooting</a>
 </p>
 
-<table align="center">
-  <tr>
-    <td align="center"><b>15</b><br><sub>service signatures</sub></td>
-    <td align="center"><b>4</b><br><sub>change types tracked</sub></td>
-    <td align="center"><b>5</b><br><sub>risk levels</sub></td>
-    <td align="center"><b>50</b><br><sub>tests passing</sub></td>
-  </tr>
-</table>
+<p align="center">
+  <img alt="15 service signatures, 4 change types, 5 risk levels, 50 tests passing" src="docs/stats.svg" width="100%">
+</p>
 
 <p align="center">
   <img alt="NetSentry Grafana dashboard" src="docs/dashboard.png" width="900">
