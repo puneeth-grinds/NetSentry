@@ -39,7 +39,7 @@ The scanner does not produce `manufacturer` or `type` yet (PLAN.md, Phase 2). Un
 
 ## Built with
 
-[Phosphor Icons](https://phosphoricons.com) and [Recharts](https://recharts.org) (both MIT), and the Geist fonts (OFL), all bundled locally.
+[Phosphor Icons](https://phosphoricons.com) and [Recharts](https://recharts.org) (both MIT), and the STIX Two Text and Geist Mono fonts (OFL), all bundled locally.
 
 The intro animation is from [React Bits](https://reactbits.dev), in `src/components/reactbits/`.
 It is licensed MIT with the Commons Clause: free to use in this project, but the component may not be sold.
