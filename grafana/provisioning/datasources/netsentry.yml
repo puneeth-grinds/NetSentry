@@ -1,5 +1,9 @@
 apiVersion: 1
 
+deleteDatasources:
+  - name: NetSentry
+    orgId: 1
+
 datasources:
   - name: NetSentry
     uid: netsentry
