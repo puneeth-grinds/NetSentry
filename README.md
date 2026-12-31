@@ -56,6 +56,13 @@ The code for each step: [`discovery.py`](scanner/discovery.py), [`portscan.py`](
   <img alt="Quick start" src="docs/h-start.svg" width="100%">
 </p>
 
+<p align="center">
+  <img alt="Install commands: git clone, create a venv, pip install, then run with sudo" src="docs/code-install.svg" width="100%">
+</p>
+
+<details>
+<summary>Copy as text</summary>
+
 ```bash
 git clone https://github.com/puneeth-grinds/NetSentry.git
 cd NetSentry
@@ -67,22 +74,31 @@ sudo .venv/bin/python main.py --once      # one scan, then exit
 sudo .venv/bin/python main.py             # keep scanning every `interval` seconds
 ```
 
+</details>
+
+
 <p align="center">
   <img alt="Quick start notes: platform, sudo, flags and rules" src="docs/notes-start.svg" width="100%">
 </p>
 
 The second scan prints what changed:
 
-```
-change detected: new_host 192.168.1.12
-change detected: port_opened 192.168.1.4:8080
-2 change(s) since run 1
-```
+<p align="center">
+  <img alt="Second scan output: two changes detected" src="docs/code-output.svg" width="100%">
+</p>
+
 
 <a name="configuration"></a>
 <p align="center">
   <img alt="Configuration" src="docs/h-config.svg" width="100%">
 </p>
+
+<p align="center">
+  <img alt="config.yaml with subnet, ports, interval and database" src="docs/code-config.svg" width="100%">
+</p>
+
+<details>
+<summary>Copy as text</summary>
 
 ```yaml
 # config.yaml
@@ -91,6 +107,9 @@ ports: [21, 22, 23, 25, 80, 443, 445, 3306, 3389, 6379]
 interval: 360
 database: sqlite:///netsentry.db
 ```
+
+</details>
+
 
 <p align="center">
   <img alt="Configuration keys: subnet, ports, interval and database" src="docs/config-keys.svg" width="100%">
@@ -107,12 +126,22 @@ database: sqlite:///netsentry.db
 
 You need [Podman](https://podman.io) or Docker. The data source and dashboard load from files, so there is nothing to click through.
 
+<p align="center">
+  <img alt="Grafana setup commands" src="docs/code-grafana.svg" width="100%">
+</p>
+
+<details>
+<summary>Copy as text</summary>
+
 ```bash
 cp .env.example .env
 # edit .env: choose a password and set NETSENTRY_DB to the full path of your database
 
 podman compose up -d        # or: docker compose up -d
 ```
+
+</details>
+
 
 <p align="center">
   <img alt="Grafana: panels, access, network, database and scans" src="docs/grafana-facts.svg" width="100%">
@@ -139,10 +168,20 @@ Add your own rules with one line in [`scanner/risk_rules.py`](scanner/risk_rules
 
 <br>
 
+<p align="center">
+  <img alt="Test commands" src="docs/code-tests.svg" width="100%">
+</p>
+
+<details>
+<summary>Copy as text</summary>
+
 ```bash
 .venv/bin/pip install -r requirements-dev.txt
 .venv/bin/python -m pytest
 ```
+
+</details>
+
 
 50 tests use local sockets and a temporary database, so they need no `sudo` and don't touch your network.
 
