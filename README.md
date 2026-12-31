@@ -5,7 +5,6 @@
 <p align="center">
   <img alt="Python" src="https://img.shields.io/badge/python-3.9%2B-4da3ff?logo=python&logoColor=white&labelColor=0a0e17">
   <img alt="SQLite" src="https://img.shields.io/badge/storage-SQLite-4da3ff?logo=sqlite&logoColor=white&labelColor=0a0e17">
-  <img alt="Grafana" src="https://img.shields.io/badge/dashboard-Grafana-4da3ff?logo=grafana&logoColor=white&labelColor=0a0e17">
   <img alt="Tests" src="https://img.shields.io/badge/tests-50%20passing-4da3ff?labelColor=0a0e17">
   <img alt="License" src="https://img.shields.io/badge/license-MIT-4da3ff?labelColor=0a0e17">
 </p>
@@ -13,7 +12,6 @@
 <p align="center">
   <a href="#quick-start">Quick start</a> ·
   <a href="#how-it-works">How it works</a> ·
-  <a href="#grafana">Grafana</a> ·
   <a href="#configuration">Configuration</a> ·
   <a href="#risk-levels">Risk levels</a> ·
   <a href="#more">More</a>
@@ -33,7 +31,7 @@
 </p>
 
 <p align="center">
-  <img alt="Eight features: discover devices, scan ports, identify services, rate the risk, track changes, run on a schedule, see it in Grafana, stay local" src="docs/features.svg" width="100%">
+  <img alt="Eight features: discover devices, scan ports, identify services, rate the risk, track changes, run on a schedule, keep a history, stay local" src="docs/features.svg" width="100%">
 </p>
 
 <a name="how-it-works"></a>
@@ -42,7 +40,7 @@
 </p>
 
 <p align="center">
-  <img alt="Pipeline: discover, probe, identify, rate and compare. Results are saved to SQLite and read by Grafana." src="docs/pipeline.svg" width="100%">
+  <img alt="Pipeline: discover, probe, identify, rate and compare. Results are saved to SQLite." src="docs/pipeline.svg" width="100%">
 </p>
 
 <p align="center">
@@ -117,34 +115,6 @@ database: sqlite:///netsentry.db
 
 <p align="center">
   <img alt="Keep the database out of synced folders. OneDrive, Dropbox and iCloud can lock the file while a scan is writing, which causes disk I/O error. Use an absolute path elsewhere, like sqlite:////Users/you/netsentry.db." src="docs/sync-warning.svg" width="100%">
-</p>
-
-<a name="grafana"></a>
-<p align="center">
-  <img alt="Grafana" src="docs/h-grafana.svg" width="100%">
-</p>
-
-You need [Podman](https://podman.io) or Docker. The data source and dashboard load from files, so there is nothing to click through.
-
-<p align="center">
-  <img alt="Grafana setup commands" src="docs/code-grafana.svg" width="100%">
-</p>
-
-<details>
-<summary>Copy as text</summary>
-
-```bash
-cp .env.example .env
-# edit .env: choose a password and set NETSENTRY_DB to the full path of your database
-
-podman compose up -d        # or: docker compose up -d
-```
-
-</details>
-
-
-<p align="center">
-  <img alt="Grafana: panels, access, network, database and scans" src="docs/grafana-facts.svg" width="100%">
 </p>
 
 <a name="risk-levels"></a>
