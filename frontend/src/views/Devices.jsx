@@ -1,75 +1,72 @@
 import { useState } from 'react';
-import { Search } from 'lucide-react';
-import { DeviceIcon, Level, Panel, Title, time, worstLevel } from '../components/ui';
+import { MagnifyingGlassIcon } from '@phosphor-icons/react';
+import { Card, Empty, Level } from '../components/Card';
+import Filters from '../components/Filters';
+import { countBy, nameOf, timeAgo, worstLevel } from '../lib/data';
+import { deviceIcon, typeLabel } from '../lib/icons';
 
-export default function Devices({ devices, onSelect }) {
+export default function Devices({ devices, filter, setFilter, onSelect }) {
   const [query, setQuery] = useState('');
-  const [type, setType] = useState('all');
-
-  const types = ['all', ...new Set(devices.map((d) => d.type))];
   const text = query.trim().toLowerCase();
   const shown = devices.filter(
-    (d) =>
-      (type === 'all' || d.type === type) &&
-      [d.ip, d.mac, d.hostname, d.manufacturer].some((v) => v?.toLowerCase().includes(text)),
+    (d) => (filter === 'all' || d.type === filter) && [d.ip, d.mac, nameOf(d), d.manufacturer].some((v) => v?.toLowerCase().includes(text)),
   );
+  const types = countBy(devices, (d) => d.type).map(({ name, value }) => [name, typeLabel(name), value]);
 
   return (
     <>
-      <Title kicker="Asset inventory" text="Devices" />
-      <div className="filters">
+      <div className="toolbar">
         <label className="search">
-          <Search size={15} aria-hidden="true" />
-          <input value={query} onChange={(e) => setQuery(e.target.value)} placeholder="Search IP, MAC, name, maker" aria-label="Search devices" />
+          <MagnifyingGlassIcon size={17} />
+          <input type="search" value={query} onChange={(e) => setQuery(e.target.value)} placeholder="Search name, IP, MAC or maker" aria-label="Search devices" />
         </label>
-        <div className="chips">
-          {types.map((t) => (
-            <button key={t} aria-pressed={type === t} onClick={() => setType(t)}>
-              {t}
-            </button>
-          ))}
-        </div>
+        <Filters label="Device type" options={[['all', 'all', devices.length], ...types]} value={filter} onChange={setFilter} />
       </div>
-      <Panel>
-        <div className="table-scroll">
-          <table>
-            <thead>
-              <tr>
-                <th>Device</th>
-                <th>IP</th>
-                <th>MAC</th>
-                <th>Manufacturer</th>
-                <th>Ports</th>
-                <th>Highest risk</th>
-                <th>Last seen</th>
-              </tr>
-            </thead>
-            <tbody>
-              {shown.map((d) => (
-                <tr key={d.id} className={d.status} onClick={() => onSelect(d)}>
+      <Card className="table">
+        <table>
+          <thead>
+            <tr>
+              <th>Device</th>
+              <th>IP</th>
+              <th>MAC</th>
+              <th>Maker</th>
+              <th>Open ports</th>
+              <th>Highest risk</th>
+              <th>Last seen</th>
+            </tr>
+          </thead>
+          <tbody>
+            {shown.map((d) => {
+              const Icon = deviceIcon(d.type);
+              const level = worstLevel(d);
+              return (
+                <tr key={d.id} className={`clickable ${d.status}`} onClick={() => onSelect(d)}>
                   <td>
-                    <button className="device-name" aria-label={`Open ${d.hostname ?? d.ip}`}>
-                      <i className="dot" title={d.status} />
-                      <DeviceIcon type={d.type} />
+                    <button className="device-name">
+                      <span className="chip-icon">
+                        <Icon size={22} weight="duotone" />
+                      </span>
                       <span>
-                        {d.hostname ?? 'Unnamed'}
-                        <small>{d.type}</small>
+                        {nameOf(d)}
+                        <small>
+                          {typeLabel(d.type)}, {d.status === 'up' ? 'online' : 'offline'}
+                        </small>
                       </span>
                     </button>
                   </td>
                   <td className="mono">{d.ip}</td>
-                  <td className="mono muted">{d.mac}</td>
-                  <td>{d.manufacturer}</td>
-                  <td className="mono">{d.ports.map((p) => p.port).join(', ') || '-'}</td>
-                  <td>{d.ports.length ? <Level level={worstLevel(d)} /> : <span className="muted">none</span>}</td>
-                  <td className="mono muted">{time(d.lastSeen)}</td>
+                  <td className="mono">{d.mac ?? '-'}</td>
+                  <td>{d.manufacturer ?? 'Unknown'}</td>
+                  <td className="mono">{d.ports.map((p) => p.port).join(', ') || 'none'}</td>
+                  <td>{level ? <Level level={level} /> : 'none'}</td>
+                  <td>{timeAgo(d.lastSeen)}</td>
                 </tr>
-              ))}
-            </tbody>
-          </table>
-        </div>
-        {shown.length === 0 && <p className="muted">No device matches.</p>}
-      </Panel>
+              );
+            })}
+          </tbody>
+        </table>
+        {shown.length === 0 && <Empty>No devices match.</Empty>}
+      </Card>
     </>
   );
 }

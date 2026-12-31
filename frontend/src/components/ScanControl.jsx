@@ -1,83 +1,79 @@
 import { useEffect, useState } from 'react';
-import { Play, Square } from 'lucide-react';
+import { PlayIcon, StopIcon } from '@phosphor-icons/react';
 import { startScan, stopScan } from '../api/client';
 
-export default function ScanControl({ status }) {
-  const [mode, setMode] = useState('once');
-  const [seconds, setSeconds] = useState('360');
-  const [now, setNow] = useState(Date.now());
+const MIN = 10;
+const MAX = 86_400;
 
+function useNow(active) {
+  const [now, setNow] = useState(Date.now);
   useEffect(() => {
-    if (status.state !== 'waiting') return undefined;
+    if (!active) return undefined;
     setNow(Date.now());
     const timer = setInterval(() => setNow(Date.now()), 500);
     return () => clearInterval(timer);
-  }, [status.state]);
+  }, [active]);
+  return now;
+}
+
+export default function ScanControl({ status, onError }) {
+  const [mode, setMode] = useState('once');
+  const [seconds, setSeconds] = useState('360');
+  const now = useNow(status.state === 'waiting');
 
   const running = status.state !== 'idle';
   const value = Number(seconds);
-  const valid = mode === 'once' || (Number.isInteger(value) && value >= 10 && value <= 86400);
+  const valid = mode === 'once' || (Number.isInteger(value) && value >= MIN && value <= MAX);
+  const wait = status.nextScanAt ? `Next scan in ${Math.max(0, Math.ceil((status.nextScanAt - now) / 1000))} s` : 'Waiting';
+  const label = { idle: 'Idle', scanning: `Scanning ${Math.round(status.progress * 100)}%`, waiting: wait }[status.state];
 
   const submit = (e) => {
     e.preventDefault();
-    if (valid && !running) startScan({ mode, intervalSeconds: value });
+    if (valid) startScan({ mode, intervalSeconds: mode === 'interval' ? value : null }).catch(onError);
   };
 
-  const label = {
-    idle: 'Sensor idle',
-    scanning: `Scanning ${Math.round(status.progress * 100)}%`,
-    waiting: `Next scan in ${Math.max(0, Math.ceil((status.nextScanAt - now) / 1000))} s`,
-  }[status.state];
-
   return (
-    <form className="scan-control" onSubmit={submit}>
-      <span className={`state ${status.state}`} role="status">
+    <form className="scan" onSubmit={submit} noValidate>
+      <p className={`state ${status.state}`}>
         <i />
-        {label}
-      </span>
-      <span className="subnet mono">{status.subnet}</span>
-      <div className="segmented" role="radiogroup" aria-label="Scan mode">
-        {[
-          ['once', 'Scan once'],
-          ['interval', 'Repeat'],
-        ].map(([key, text]) => (
-          <button
-            type="button"
-            role="radio"
-            aria-checked={mode === key}
-            key={key}
-            disabled={running}
-            onClick={() => setMode(key)}
-          >
-            {text}
-          </button>
-        ))}
-      </div>
+        <span>
+          {label}
+          <small className="mono">{status.subnet}</small>
+        </span>
+      </p>
+      <fieldset disabled={running}>
+        <legend>Scan mode</legend>
+        <label>
+          <input type="radio" name="mode" checked={mode === 'once'} onChange={() => setMode('once')} />
+          Once
+        </label>
+        <label>
+          <input type="radio" name="mode" checked={mode === 'interval'} onChange={() => setMode('interval')} />
+          Repeat
+        </label>
+      </fieldset>
       {mode === 'interval' && (
-        <label className={`seconds ${valid ? '' : 'invalid'}`}>
+        <label className="seconds">
           every
-          <input
-            type="number"
-            min="10"
-            max="86400"
-            value={seconds}
-            disabled={running}
-            aria-invalid={!valid}
-            onChange={(e) => setSeconds(e.target.value)}
-          />
+          <input type="number" min={MIN} max={MAX} value={seconds} disabled={running} aria-invalid={!valid} aria-describedby="seconds-help" onChange={(e) => setSeconds(e.target.value)} />
           sec
+          {!valid && (
+            <small id="seconds-help" role="alert">
+              Whole number, {MIN} to {MAX}
+            </small>
+          )}
         </label>
       )}
       {running ? (
-        <button type="button" className="button stop" onClick={stopScan}>
-          <Square size={14} /> Stop
+        <button type="button" className="primary stop" onClick={() => stopScan().catch(onError)}>
+          <StopIcon size={15} weight="fill" /> Stop
         </button>
       ) : (
-        <button type="submit" className="button" disabled={!valid} title={valid ? '' : 'Enter 10 to 86400 seconds'}>
-          <Play size={14} /> Start scan
+        <button type="submit" className="primary" disabled={!valid}>
+          <PlayIcon size={15} weight="fill" /> Start scan
         </button>
       )}
-      <span className="progress" style={{ transform: `scaleX(${status.state === 'scanning' ? status.progress : 0})` }} />
+      {status.state === 'scanning' && <progress value={status.progress} max="1" aria-label="Scan progress" />}
     </form>
   );
 }

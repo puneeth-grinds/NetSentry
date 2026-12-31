@@ -1,105 +1,114 @@
 import { useCallback, useEffect, useState } from 'react';
-import { MotionConfig, motion } from 'motion/react';
-import { Activity, GitCompare, History, MonitorSmartphone, ShieldHalf } from 'lucide-react';
+import { ClockCounterClockwiseIcon, DevicesIcon, GitDiffIcon, GraphIcon, ShieldCheckeredIcon, ShieldWarningIcon, SquaresFourIcon } from '@phosphor-icons/react';
 import { IS_DEMO, getSnapshot, subscribeStatus } from './api/client';
-import DotGrid from './components/reactbits/DotGrid';
 import LetterGlitch from './components/reactbits/LetterGlitch';
-import DeviceDrawer from './components/DeviceDrawer';
+import DeviceCard from './components/DeviceCard';
 import ScanControl from './components/ScanControl';
-import Overview from './views/Overview';
+import Changes from './views/Changes';
 import Devices from './views/Devices';
-import { Changes, Scans } from './views/History';
+import Map from './views/Map';
+import Overview from './views/Overview';
+import Risks from './views/Risks';
+import Scans from './views/Scans';
 
-const VIEWS = {
-  overview: { label: 'Overview', Icon: Activity, View: Overview },
-  devices: { label: 'Devices', Icon: MonitorSmartphone, View: Devices },
-  changes: { label: 'Changes', Icon: GitCompare, View: Changes },
-  scans: { label: 'Scan history', Icon: History, View: Scans },
+const PAGES = {
+  overview: { label: 'Overview', Icon: SquaresFourIcon, View: Overview },
+  map: { label: 'Network map', Icon: GraphIcon, View: Map },
+  devices: { label: 'Devices', Icon: DevicesIcon, View: Devices },
+  risks: { label: 'Risks', Icon: ShieldWarningIcon, View: Risks },
+  changes: { label: 'Changes', Icon: GitDiffIcon, View: Changes },
+  scans: { label: 'Scans', Icon: ClockCounterClockwiseIcon, View: Scans },
 };
 
 const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
+function Intro({ onDone }) {
+  useEffect(() => {
+    const timer = setTimeout(onDone, 1500);
+    return () => clearTimeout(timer);
+  }, [onDone]);
+  return (
+    <button className="intro" onClick={onDone} aria-label="Skip intro">
+      <LetterGlitch glitchColors={['#3a3a3c', '#8e8e93', '#f5f5f7']} />
+      <span>
+        <ShieldCheckeredIcon size={54} weight="duotone" />
+        NetSentry
+      </span>
+    </button>
+  );
+}
+
 export default function App() {
-  const [booting, setBooting] = useState(!reducedMotion);
-  const [view, setView] = useState('overview');
+  const [intro, setIntro] = useState(!reducedMotion);
+  const [page, setPage] = useState('overview');
+  const [filter, setFilter] = useState('all');
   const [data, setData] = useState(null);
   const [status, setStatus] = useState(null);
-  const [selected, setSelected] = useState(null);
+  const [selectedId, setSelectedId] = useState(null);
   const [error, setError] = useState(null);
 
-  const refresh = useCallback(() => {
+  const showError = useCallback((e) => setError(e.message), []);
+  const endIntro = useCallback(() => setIntro(false), []);
+
+  useEffect(() => subscribeStatus(setStatus), []);
+
+  // Load at start, and again each time a scan ends.
+  const scanning = status?.state === 'scanning';
+  useEffect(() => {
+    if (scanning) return;
     getSnapshot()
       .then((snapshot) => {
         setData(snapshot);
         setError(null);
       })
-      .catch((e) => setError(e.message));
-  }, []);
+      .catch(showError);
+  }, [scanning, showError]);
 
-  useEffect(() => subscribeStatus(setStatus), []);
+  const go = (nextPage, nextFilter = 'all') => {
+    setPage(nextPage);
+    setFilter(nextFilter);
+    window.scrollTo(0, 0);
+  };
 
-  // Load once, then reload each time a scan finishes.
-  const finished = status?.state !== 'scanning';
-  useEffect(() => {
-    if (finished) refresh();
-  }, [finished, refresh]);
+  if (intro) return <Intro onDone={endIntro} />;
 
-  useEffect(() => {
-    const timer = setTimeout(() => setBooting(false), 1600);
-    return () => clearTimeout(timer);
-  }, []);
-
-  const closeDrawer = useCallback(() => setSelected(null), []);
-
-  if (booting) {
-    return (
-      <button className="boot" onClick={() => setBooting(false)}>
-        <LetterGlitch glitchColors={['#123a66', '#4da3ff', '#22d3ee']} speed={1.4} />
-        <span>
-          <ShieldHalf size={42} />
-          <b>NETSENTRY</b>
-          <small>initialising sensor console</small>
-        </span>
-      </button>
-    );
-  }
-
-  const { View } = VIEWS[view];
-  const device = selected && data?.devices.find((d) => d.id === selected);
+  const { label, View } = PAGES[page];
+  const selected = data?.devices.find((d) => d.id === selectedId);
 
   return (
-    <MotionConfig reducedMotion="user">
-      <div className="backdrop" aria-hidden="true">
-        <DotGrid dotSize={2} gap={26} baseColor="#13233d" activeColor="#4da3ff" proximity={110} clickShock={false} paused={reducedMotion} />
-      </div>
-      <div className="shell">
-        <nav>
-          <div className="brand">
-            <ShieldHalf size={24} />
-            <span>NetSentry</span>
+    <div className="shell">
+      <nav aria-label="Main">
+        <p className="brand">
+          <ShieldCheckeredIcon size={28} weight="duotone" /> NetSentry
+        </p>
+        {Object.entries(PAGES).map(([key, { label: text, Icon }]) => (
+          <button key={key} aria-current={page === key ? 'page' : undefined} onClick={() => go(key)}>
+            <Icon size={21} weight="duotone" />
+            {text}
+          </button>
+        ))}
+        <p className="notice">Scan only networks you own or have written permission to scan.</p>
+      </nav>
+      <main>
+        <header className="top">
+          <div>
+            <h1>{label}</h1>
+            {IS_DEMO && <span className="demo">Demo data, nothing is being scanned</span>}
           </div>
-          {Object.entries(VIEWS).map(([key, { label, Icon }]) => (
-            <button key={key} aria-current={view === key ? 'page' : undefined} onClick={() => setView(key)}>
-              <Icon size={17} aria-hidden="true" />
-              <span>{label}</span>
-            </button>
-          ))}
-          <p className="scope">Scan only networks you own or have written permission to scan.</p>
-        </nav>
-        <div className="content">
-          {IS_DEMO && <div className="demo">Demo data. Nothing here is from your network and no packets are sent.</div>}
-          {status && <ScanControl status={status} />}
-          {error && (
-            <div className="error" role="alert">
-              Could not load data: {error}
-            </div>
-          )}
-          <motion.main key={view} initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }}>
-            {data && status ? <View {...data} status={status} onSelect={(d) => setSelected(d.id)} /> : <p className="muted">Loading…</p>}
-          </motion.main>
-        </div>
-      </div>
-      {device && <DeviceDrawer device={device} onClose={closeDrawer} />}
-    </MotionConfig>
+          {status && <ScanControl status={status} onError={showError} />}
+        </header>
+        {error && (
+          <p className="error" role="alert">
+            Something went wrong: {error}
+          </p>
+        )}
+        {data && status ? (
+          <View key={page} {...data} status={status} filter={filter} setFilter={setFilter} go={go} onSelect={(d) => setSelectedId(d.id)} />
+        ) : (
+          !error && <p className="empty">Loading…</p>
+        )}
+      </main>
+      {selected && <DeviceCard device={selected} changes={data.changes} onClose={() => setSelectedId(null)} />}
+    </div>
   );
 }
