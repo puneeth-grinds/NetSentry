@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="160" viewBox="0 0 1200 160" role="img" aria-label="Second scan output: new_host 192.168.1.12, port_opened 192.168.1.4:8080, 2 changes since run 1">
+  <rect width="1200" height="160" rx="14" fill="#0a0e17"/>
+  <rect x="0.5" y="0.5" width="1199" height="159" rx="13.5" fill="none" stroke="#4da3ff" stroke-opacity="0.2"/>
+  <line x1="40" y1="34" x2="64" y2="34" stroke="#4da3ff" stroke-width="2"/>
+  <text x="76" y="39" font-family="Menlo, Consolas, monospace" font-size="14" letter-spacing="3" fill="#4da3ff">SECOND SCAN OUTPUT</text>
+  <text x="40" y="78" font-family="Menlo, Consolas, monospace" font-size="16" fill="#e6edf7" xml:space="preserve">change detected: new_host 192.168.1.12</text>
+  <text x="40" y="104" font-family="Menlo, Consolas, monospace" font-size="16" fill="#e6edf7" xml:space="preserve">change detected: port_opened 192.168.1.4:8080</text>
+  <text x="40" y="130" font-family="Menlo, Consolas, monospace" font-size="16" fill="#7ee0a8" xml:space="preserve">2 change(s) since run 1</text>
+</svg>
