@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="286" viewBox="0 0 1200 286" role="img" aria-label="Troubleshooting: common problems and fixes">
+  <rect width="1200" height="286" rx="14" fill="#0a0e17"/>
+  <rect x="0.5" y="0.5" width="1199" height="285" rx="13.5" fill="none" stroke="#4da3ff" stroke-opacity="0.2"/>
+  <g font-family="Menlo, Consolas, monospace" font-size="12" letter-spacing="2" fill="#8b98ab"><text x="40" y="36">PROBLEM</text><text x="400" y="36">FIX</text></g>
+  <line x1="24" y1="56" x2="1176" y2="56" stroke="#4da3ff" stroke-opacity="0.12"/>
+  <text x="40" y="84" font-family="Menlo, Consolas, monospace" font-size="15" fill="#4da3ff">ARP discovery needs root</text>
+  <text x="400" y="84" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="16" fill="#8b98ab">Run with sudo .venv/bin/python main.py</text>
+  <line x1="24" y1="100" x2="1176" y2="100" stroke="#4da3ff" stroke-opacity="0.12"/>
+  <text x="40" y="128" font-family="Menlo, Consolas, monospace" font-size="15" fill="#4da3ff">disk I/O error while saving</text>
+  <text x="400" y="128" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="16" fill="#8b98ab">The database is in a synced folder. Move it, see Configuration.</text>
+  <line x1="24" y1="144" x2="1176" y2="144" stroke="#4da3ff" stroke-opacity="0.12"/>
+  <text x="40" y="172" font-family="Menlo, Consolas, monospace" font-size="15" fill="#4da3ff">Grafana: data source not found</text>
+  <text x="400" y="172" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="16" fill="#8b98ab">Check NETSENTRY_DB in .env points at your database, then podman compose up -d</text>
+  <line x1="24" y1="188" x2="1176" y2="188" stroke="#4da3ff" stroke-opacity="0.12"/>
+  <text x="40" y="216" font-family="Menlo, Consolas, monospace" font-size="15" fill="#4da3ff">podman compose can't connect</text>
+  <text x="400" y="216" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="16" fill="#8b98ab">Run podman machine start</text>
+  <line x1="24" y1="232" x2="1176" y2="232" stroke="#4da3ff" stroke-opacity="0.12"/>
+  <text x="40" y="260" font-family="Menlo, Consolas, monospace" font-size="15" fill="#4da3ff">x509: unknown authority</text>
+  <text x="400" y="260" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="16" fill="#8b98ab">A corporate proxy is intercepting HTTPS. Ask IT for its certificate.</text>
+</svg>
