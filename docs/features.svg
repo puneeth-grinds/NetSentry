@@ -1,9 +1,9 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="1200" height="352" viewBox="0 0 1200 352" role="img" aria-label="What NetSentry does: discover devices, scan ports, identify services, rate risk, track changes, run on a schedule, show it in Grafana, stay local">
   <style>
-    .card { fill: #0b0d10; stroke: #ffffff; stroke-opacity: 0.12; }
-    .num { font: 13px Menlo, Consolas, monospace; letter-spacing: 2px; fill: #ff4d4d; }
-    .title { font: 600 22px 'Helvetica Neue', Helvetica, Arial, sans-serif; fill: #f4f1ea; }
-    .body { font: 15px 'Helvetica Neue', Helvetica, Arial, sans-serif; fill: #8b9097; }
+    .card { fill: #0a0e17; stroke: #4da3ff; stroke-opacity: 0.22; }
+    .num { font: 13px Menlo, Consolas, monospace; letter-spacing: 2px; fill: #4da3ff; }
+    .title { font: 600 22px 'Helvetica Neue', Helvetica, Arial, sans-serif; fill: #e6edf7; }
+    .body { font: 15px 'Helvetica Neue', Helvetica, Arial, sans-serif; fill: #8b98ab; }
   </style>
 
   <!-- row 1 -->
