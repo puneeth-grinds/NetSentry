@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="286" viewBox="0 0 1200 286" role="img" aria-label="Database schema: scan_runs, hosts, ports and changes">
+  <rect width="1200" height="286" rx="14" fill="#0a0e17"/>
+  <rect x="0.5" y="0.5" width="1199" height="285" rx="13.5" fill="none" stroke="#4da3ff" stroke-opacity="0.2"/>
+  <g font-family="Menlo, Consolas, monospace" font-size="12" letter-spacing="2" fill="#8b98ab"><text x="40" y="36">TABLE</text><text x="200" y="36">COLUMNS</text></g>
+  <line x1="24" y1="56" x2="1176" y2="56" stroke="#4da3ff" stroke-opacity="0.12"/>
+  <text x="40" y="84" font-family="Menlo, Consolas, monospace" font-size="16" fill="#4da3ff">scan_runs</text>
+  <text x="200" y="84" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="16" fill="#8b98ab">id, started_at, finished_at, subnet</text>
+  <line x1="24" y1="100" x2="1176" y2="100" stroke="#4da3ff" stroke-opacity="0.12"/>
+  <text x="40" y="128" font-family="Menlo, Consolas, monospace" font-size="16" fill="#4da3ff">hosts</text>
+  <text x="200" y="128" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="16" fill="#8b98ab">id, scan_run_id, ip, mac, hostname, status</text>
+  <line x1="24" y1="144" x2="1176" y2="144" stroke="#4da3ff" stroke-opacity="0.12"/>
+  <text x="40" y="172" font-family="Menlo, Consolas, monospace" font-size="16" fill="#4da3ff">ports</text>
+  <text x="200" y="172" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="16" fill="#8b98ab">id, host_id, port, protocol, state, service, banner, risk_level, risk_reason</text>
+  <line x1="24" y1="188" x2="1176" y2="188" stroke="#4da3ff" stroke-opacity="0.12"/>
+  <text x="40" y="216" font-family="Menlo, Consolas, monospace" font-size="16" fill="#4da3ff">changes</text>
+  <text x="200" y="216" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="16" fill="#8b98ab">id, scan_run_id, change_type, details</text>
+  <line x1="24" y1="232" x2="1176" y2="232" stroke="#4da3ff" stroke-opacity="0.12"/>
+  <text x="40" y="260" font-family="Menlo, Consolas, monospace" font-size="16" fill="#4da3ff">notes</text>
+  <text x="200" y="260" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="16" fill="#8b98ab">Timestamps are UTC, ISO 8601. Plain SQL, so moving to Postgres later is straightforward.</text>
+</svg>
