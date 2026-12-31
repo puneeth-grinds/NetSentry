@@ -14,10 +14,33 @@
 </p>
 
 <p align="center">
+  <a href="#-quick-start">Quick start</a> ·
+  <a href="#-how-it-works">How it works</a> ·
+  <a href="#-grafana-dashboard">Dashboard</a> ·
+  <a href="#%EF%B8%8F-configuration">Configuration</a> ·
+  <a href="#-risk-levels">Risk levels</a> ·
+  <a href="#-troubleshooting">Troubleshooting</a>
+</p>
+
+<table align="center">
+  <tr>
+    <td align="center"><b>15</b><br><sub>service signatures</sub></td>
+    <td align="center"><b>4</b><br><sub>change types tracked</sub></td>
+    <td align="center"><b>5</b><br><sub>risk levels</sub></td>
+    <td align="center"><b>50</b><br><sub>tests passing</sub></td>
+  </tr>
+</table>
+
+<p align="center">
   <img alt="NetSentry Grafana dashboard" src="docs/dashboard.png" width="900">
 </p>
 
 ---
+
+> ### “Another port scanner? Let us guess — it runs nmap and prints a list.”
+> **Not quite.** A scanner tells you what is open *right now*. NetSentry remembers every scan,
+> so it can tell you what **changed**: the new device, the port that opened overnight, the
+> machine that vanished. That is the part that actually matters.
 
 > ## ⚠️ Use it only on networks you own
 > NetSentry sends ARP requests and opens TCP connections to every device it finds.
@@ -48,6 +71,27 @@ flowchart LR
     E --> F["🔁 Diff against the last scan"]
     F --> E
     E --> G["📊 Grafana dashboard"]
+```
+
+Every scan runs the same five steps:
+
+| Step | What happens | Where |
+|---|---|---|
+| **1. Discover** 🛰️ | Broadcasts ARP requests across the subnet, twice, so a device that misses one round is still caught. Collects IP, MAC and hostname. | [`discovery.py`](scanner/discovery.py) |
+| **2. Probe** 🔌 | Opens a TCP connection to each configured port on each device, 50 at a time. A timeout is retried, so a slow reply isn't mistaken for a closed port. | [`portscan.py`](scanner/portscan.py) |
+| **3. Identify** 🏷️ | Reads the banner the service sends, or sends a small probe to HTTP and Redis ports, then matches it against known signatures. | [`fingerprint.py`](scanner/fingerprint.py) |
+| **4. Rate** 🚦 | Looks up the port's risk level, and raises it if the banner shows something worse (for example Redis answering with no password). | [`risk_rules.py`](scanner/risk_rules.py) |
+| **5. Compare** 🔁 | Checks this scan against the previous finished one for the same subnet and records every difference. | [`diff.py`](scanner/diff.py) |
+
+Results go into SQLite as they're found. Grafana only reads that file, so the scanner and the dashboard never get in each other's way.
+
+**Example of what step 5 produces:**
+
+```
+new_host      192.168.1.12          a device joined
+host_gone     192.168.1.8           a device disappeared
+port_opened   192.168.1.4:8080      something started listening
+port_closed   192.168.1.2:80        something stopped listening
 ```
 
 ## 🚀 Quick start
