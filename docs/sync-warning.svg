@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="136" viewBox="0 0 1200 136" role="img" aria-label="KEEP THE DATABASE OUT OF SYNCED FOLDERS. OneDrive, Dropbox and iCloud can lock the file while a scan is writing, which causes disk I/O error. Use an absolute path elsewhere, like sqlite:////Users/you/netsentry.db.">
+  <rect width="1200" height="136" rx="14" fill="#0a0e17"/>
+  <rect x="0.5" y="0.5" width="1199" height="135" rx="13.5" fill="none" stroke="#f5a524" stroke-opacity="0.45"/>
+  <line x1="40" y1="34" x2="64" y2="34" stroke="#f5a524" stroke-width="2"/>
+  <text x="76" y="39" font-family="Menlo, Consolas, monospace" font-size="14" letter-spacing="3" fill="#f5a524">KEEP THE DATABASE OUT OF SYNCED FOLDERS</text>
+  <text x="40" y="76" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="17" fill="#8b98ab">OneDrive, Dropbox and iCloud can lock the file while a scan is writing, which causes disk I/O error.</text>
+  <text x="40" y="102" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="17" fill="#8b98ab">Use an absolute path elsewhere, like sqlite:////Users/you/netsentry.db.</text>
+</svg>
