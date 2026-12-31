@@ -673,8 +673,8 @@
   "refresh": "",
   "schemaVersion": 42,
   "time": {
-    "from": "2026-12-27T09:55:11.000Z",
-    "to": "2026-12-29T04:47:29.000Z"
+    "from": "now-7d",
+    "to": "now"
   },
   "timepicker": {
     "refresh_intervals": [
