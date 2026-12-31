@@ -24,7 +24,7 @@
     {
       "datasource": {
         "type": "frser-sqlite-datasource",
-        "uid": "PCF469B3DFA26D27E"
+        "uid": "netsentry"
       },
       "description": "Number of devices that answered the ARP sweep in the latest finished scan.\n\n",
       "fieldConfig": {
@@ -76,7 +76,7 @@
         {
           "datasource": {
             "type": "frser-sqlite-datasource",
-            "uid": "PCF469B3DFA26D27E"
+            "uid": "netsentry"
           },
           "queryText": "SELECT COUNT(*) AS hosts_up\nFROM hosts\nWHERE scan_run_id = (SELECT MAX(id) FROM scan_runs WHERE finished_at IS NOT NULL)",
           "queryType": "table",
@@ -95,7 +95,7 @@
     {
       "datasource": {
         "type": "frser-sqlite-datasource",
-        "uid": "PCF469B3DFA26D27E"
+        "uid": "netsentry"
       },
       "description": "Open ports rated critical or high in the latest finished scan. Should be 0.\n\n",
       "fieldConfig": {
@@ -147,7 +147,7 @@
         {
           "datasource": {
             "type": "frser-sqlite-datasource",
-            "uid": "PCF469B3DFA26D27E"
+            "uid": "netsentry"
           },
           "queryText": "SELECT COUNT(*) AS high_risk_ports\nFROM ports p\nJOIN hosts h ON h.id = p.host_id\nWHERE h.scan_run_id = (SELECT MAX(id) FROM scan_runs WHERE finished_at IS NOT NULL)\n  AND p.risk_level IN ('critical', 'high')",
           "queryType": "table",
@@ -166,7 +166,7 @@
     {
       "datasource": {
         "type": "frser-sqlite-datasource",
-        "uid": "PCF469B3DFA26D27E"
+        "uid": "netsentry"
       },
       "description": "Back on the dashboard in edit mode, drag the bottom edge of the tile upward until it's about the same height as the Hosts up tile. We'll move it into the top row in the next step.\n",
       "fieldConfig": {
@@ -218,7 +218,7 @@
         {
           "datasource": {
             "type": "frser-sqlite-datasource",
-            "uid": "PCF469B3DFA26D27E"
+            "uid": "netsentry"
           },
           "queryText": "SELECT CAST(strftime('%s', finished_at) AS INTEGER) * 1000 AS last_scan\nFROM scan_runs\nWHERE finished_at IS NOT NULL\nORDER BY id DESC\nLIMIT 1",
           "queryType": "table",
@@ -237,7 +237,7 @@
     {
       "datasource": {
         "type": "frser-sqlite-datasource",
-        "uid": "PCF469B3DFA26D27E"
+        "uid": "netsentry"
       },
       "description": "Open TCP ports found in the latest finished scan, most severe first.\n\n",
       "fieldConfig": {
@@ -333,7 +333,7 @@
         {
           "datasource": {
             "type": "frser-sqlite-datasource",
-            "uid": "PCF469B3DFA26D27E"
+            "uid": "netsentry"
           },
           "queryText": "SELECT\n  h.ip,\n  p.port,\n  COALESCE(p.service, 'unknown') AS service,\n  p.risk_level,\n  p.risk_reason\nFROM ports p\nJOIN hosts h ON h.id = p.host_id\nWHERE h.scan_run_id = (SELECT MAX(id) FROM scan_runs WHERE finished_at IS NOT NULL)\nORDER BY\n  CASE p.risk_level\n    WHEN 'critical' THEN 1\n    WHEN 'high' THEN 2\n    WHEN 'medium' THEN 3\n    WHEN 'low' THEN 4\n    ELSE 5\n  END,\n  h.ip,\n  p.port",
           "queryType": "table",
@@ -352,7 +352,7 @@
     {
       "datasource": {
         "type": "frser-sqlite-datasource",
-        "uid": "PCF469B3DFA26D27E"
+        "uid": "netsentry"
       },
       "description": "Number of devices and open ports found in each finished scan. Sudden dips in hosts are often devices sleeping through the ARP sweep.\n\n",
       "fieldConfig": {
@@ -442,7 +442,7 @@
         {
           "datasource": {
             "type": "frser-sqlite-datasource",
-            "uid": "PCF469B3DFA26D27E"
+            "uid": "netsentry"
           },
           "queryText": "SELECT\n  CAST(strftime('%s', r.started_at) AS INTEGER) AS time,\n  (SELECT COUNT(*) FROM hosts h\n    WHERE h.scan_run_id = r.id) AS hosts_up,\n  (SELECT COUNT(*) FROM ports p\n    JOIN hosts h ON h.id = p.host_id\n    WHERE h.scan_run_id = r.id) AS open_ports\nFROM scan_runs r\nWHERE r.finished_at IS NOT NULL\nORDER BY r.started_at",
           "queryType": "table",
@@ -461,7 +461,7 @@
     {
       "datasource": {
         "type": "frser-sqlite-datasource",
-        "uid": "PCF469B3DFA26D27E"
+        "uid": "netsentry"
       },
       "description": "Number of open ports per risk level in the latest finished scan.\n\n",
       "fieldConfig": {
@@ -541,7 +541,7 @@
         {
           "datasource": {
             "type": "frser-sqlite-datasource",
-            "uid": "PCF469B3DFA26D27E"
+            "uid": "netsentry"
           },
           "queryText": "SELECT\n  p.risk_level,\n  COUNT(*) AS ports\nFROM ports p\nJOIN hosts h ON h.id = p.host_id\nWHERE h.scan_run_id = (SELECT MAX(id) FROM scan_runs WHERE finished_at IS NOT NULL)\nGROUP BY p.risk_level\nORDER BY\n  CASE p.risk_level\n    WHEN 'critical' THEN 1\n    WHEN 'high' THEN 2\n    WHEN 'medium' THEN 3\n    WHEN 'low' THEN 4\n    ELSE 5\n  END",
           "queryType": "table",
@@ -560,7 +560,7 @@
     {
       "datasource": {
         "type": "frser-sqlite-datasource",
-        "uid": "PCF469B3DFA26D27E"
+        "uid": "netsentry"
       },
       "description": "What changed between consecutive scans: new or missing hosts, and ports that opened or closed. A host that sleeps through the sweep can show up here as a false change.\n\n",
       "fieldConfig": {
@@ -652,7 +652,7 @@
         {
           "datasource": {
             "type": "frser-sqlite-datasource",
-            "uid": "PCF469B3DFA26D27E"
+            "uid": "netsentry"
           },
           "queryText": "SELECT\n  r.started_at AS scan_time,\n  c.change_type,\n  c.details\nFROM changes c\nJOIN scan_runs r ON r.id = c.scan_run_id\nWHERE r.finished_at IS NOT NULL\nORDER BY c.id DESC\nLIMIT 50",
           "queryType": "table",
