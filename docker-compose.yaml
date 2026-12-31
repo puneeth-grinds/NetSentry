@@ -14,6 +14,7 @@ services:
       - ${NETSENTRY_DB}:/data/netsentry.db:ro                  # your scan DB, read-only
       - grafana-data:/var/lib/grafana                          # Grafana's own data
       - ./grafana/provisioning:/etc/grafana/provisioning:ro    # data source config (next step)
+      - ./grafana/dashboards:/etc/grafana/dashboards:ro    # dashboard JSON files
 
 
 volumes:
