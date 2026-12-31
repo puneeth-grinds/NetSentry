@@ -1,22 +1,22 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="1200" height="130" viewBox="0 0 1200 130" role="img" aria-label="15 service signatures, 4 change types, 5 risk levels, 50 tests passing">
-  <rect width="1200" height="130" rx="14" fill="#0b0d10"/>
-  <rect x="0.5" y="0.5" width="1199" height="129" rx="13.5" fill="none" stroke="#ffffff" stroke-opacity="0.12"/>
-  <g stroke="#ffffff" stroke-opacity="0.12">
+  <rect width="1200" height="130" rx="14" fill="#0a0e17"/>
+  <rect x="0.5" y="0.5" width="1199" height="129" rx="13.5" fill="none" stroke="#4da3ff" stroke-opacity="0.2"/>
+  <g stroke="#4da3ff" stroke-opacity="0.2">
     <line x1="300" y1="0" x2="300" y2="130"/>
     <line x1="600" y1="0" x2="600" y2="130"/>
     <line x1="900" y1="0" x2="900" y2="130"/>
   </g>
   <g font-family="'Helvetica Neue', Helvetica, Arial, sans-serif">
-    <text x="40" y="70" font-size="52" font-weight="600" fill="#f4f1ea">15</text>
-    <text x="40" y="100" font-size="16" fill="#8b9097">service signatures</text>
+    <text x="40" y="70" font-size="52" font-weight="600" fill="#e6edf7">15</text>
+    <text x="40" y="100" font-size="16" fill="#8b98ab">service signatures</text>
 
-    <text x="340" y="70" font-size="52" font-weight="600" fill="#f4f1ea">4</text>
-    <text x="340" y="100" font-size="16" fill="#8b9097">change types tracked</text>
+    <text x="340" y="70" font-size="52" font-weight="600" fill="#e6edf7">4</text>
+    <text x="340" y="100" font-size="16" fill="#8b98ab">change types tracked</text>
 
-    <text x="640" y="70" font-size="52" font-weight="600" fill="#f4f1ea">5</text>
-    <text x="640" y="100" font-size="16" fill="#8b9097">risk levels, each with a reason</text>
+    <text x="640" y="70" font-size="52" font-weight="600" fill="#e6edf7">5</text>
+    <text x="640" y="100" font-size="16" fill="#8b98ab">risk levels, each with a reason</text>
 
-    <text x="940" y="70" font-size="52" font-weight="600" fill="#f4f1ea">50<tspan font-size="52" fill="#ff4d4d">/50</tspan></text>
-    <text x="940" y="100" font-size="16" fill="#8b9097">tests passing</text>
+    <text x="940" y="70" font-size="52" font-weight="600" fill="#e6edf7">50<tspan font-size="52" fill="#4da3ff">/50</tspan></text>
+    <text x="940" y="100" font-size="16" fill="#8b98ab">tests passing</text>
   </g>
 </svg>
