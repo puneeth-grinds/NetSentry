@@ -1,0 +1,84 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="430" viewBox="0 0 1200 430" role="img" aria-label="Pipeline: discover, probe, identify, rate and compare, all saved to SQLite and read by Grafana">
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#8b9097"/>
+    </marker>
+    <marker id="arrowRed" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#ff4d4d"/>
+    </marker>
+  </defs>
+  <style>
+    .box { fill: #0b0d10; stroke: #ffffff; stroke-opacity: 0.14; }
+    .num { font: 13px Menlo, Consolas, monospace; letter-spacing: 2px; fill: #ff4d4d; }
+    .title { font: 600 22px 'Helvetica Neue', Helvetica, Arial, sans-serif; fill: #f4f1ea; }
+    .body { font: 14px 'Helvetica Neue', Helvetica, Arial, sans-serif; fill: #8b9097; }
+    .mono { font: 13px Menlo, Consolas, monospace; fill: #8b9097; }
+  </style>
+
+  <!-- stages -->
+  <rect class="box" x="2.5" y="10.5" width="195" height="120" rx="12"/>
+  <text class="num" x="22" y="42">01</text>
+  <text class="title" x="22" y="74">Discover</text>
+  <text class="body" x="22" y="100">ARP sweep, twice</text>
+  <text class="body" x="22" y="118">IP, MAC, hostname</text>
+
+  <rect class="box" x="252.5" y="10.5" width="195" height="120" rx="12"/>
+  <text class="num" x="272" y="42">02</text>
+  <text class="title" x="272" y="74">Probe</text>
+  <text class="body" x="272" y="100">TCP connect scan</text>
+  <text class="body" x="272" y="118">50 threads, retries</text>
+
+  <rect class="box" x="502.5" y="10.5" width="195" height="120" rx="12"/>
+  <text class="num" x="522" y="42">03</text>
+  <text class="title" x="522" y="74">Identify</text>
+  <text class="body" x="522" y="100">Banners and probes</text>
+  <text class="body" x="522" y="118">15 signatures</text>
+
+  <rect class="box" x="752.5" y="10.5" width="195" height="120" rx="12"/>
+  <text class="num" x="772" y="42">04</text>
+  <text class="title" x="772" y="74">Rate</text>
+  <text class="body" x="772" y="100">Port risk level,</text>
+  <text class="body" x="772" y="118">raised by the banner</text>
+
+  <rect class="box" x="1002.5" y="10.5" width="195" height="120" rx="12" stroke="#ff4d4d" stroke-opacity="0.7"/>
+  <text class="num" x="1022" y="42">05</text>
+  <text class="title" x="1022" y="74">Compare</text>
+  <text class="body" x="1022" y="100">Diff against the last</text>
+  <text class="body" x="1022" y="118">scan, record changes</text>
+
+  <!-- arrows between stages -->
+  <g stroke="#8b9097" stroke-width="1.5" marker-end="url(#arrow)">
+    <line x1="198" y1="70" x2="250" y2="70"/>
+    <line x1="448" y1="70" x2="500" y2="70"/>
+    <line x1="698" y1="70" x2="750" y2="70"/>
+    <line x1="948" y1="70" x2="1000" y2="70"/>
+  </g>
+
+  <!-- stages to database -->
+  <g stroke="#8b9097" stroke-opacity="0.6" stroke-width="1.3" stroke-dasharray="4 5" marker-end="url(#arrow)">
+    <line x1="100" y1="131" x2="100" y2="228"/>
+    <line x1="350" y1="131" x2="350" y2="228"/>
+    <line x1="600" y1="131" x2="600" y2="228"/>
+    <line x1="850" y1="131" x2="850" y2="228"/>
+  </g>
+  <line x1="1100" y1="131" x2="1100" y2="228" stroke="#ff4d4d" stroke-width="1.5" marker-end="url(#arrowRed)"/>
+  <line x1="1130" y1="228" x2="1130" y2="131" stroke="#ff4d4d" stroke-width="1.5" stroke-opacity="0.6" stroke-dasharray="4 5" marker-end="url(#arrowRed)"/>
+  <text class="mono" x="1086" y="184" text-anchor="end" style="fill:#ff4d4d">saves changes</text>
+  <text class="mono" x="1086" y="204" text-anchor="end" style="fill:#ff4d4d">reads last scan</text>
+
+  <!-- database -->
+  <rect class="box" x="2.5" y="230.5" width="1195" height="66" rx="12"/>
+  <text class="title" x="22" y="270">SQLite database</text>
+  <text class="mono" x="300" y="268">scan_runs</text>
+  <text class="mono" x="420" y="268">hosts</text>
+  <text class="mono" x="500" y="268">ports</text>
+  <text class="mono" x="580" y="268">changes</text>
+
+  <!-- database to grafana -->
+  <line x1="600" y1="297" x2="600" y2="352" stroke="#8b9097" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <text class="mono" x="616" y="330">read-only</text>
+
+  <rect class="box" x="402.5" y="354.5" width="395" height="64" rx="12"/>
+  <text class="title" x="422" y="393">Grafana dashboard</text>
+  <text class="mono" x="650" y="390">127.0.0.1:3000</text>
+</svg>
