@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="286" viewBox="0 0 1200 286" role="img" aria-label="Configuration keys: subnet, ports, interval and database">
+  <rect width="1200" height="286" rx="14" fill="#0a0e17"/>
+  <rect x="0.5" y="0.5" width="1199" height="285" rx="13.5" fill="none" stroke="#4da3ff" stroke-opacity="0.2"/>
+  <g font-family="Menlo, Consolas, monospace" font-size="12" letter-spacing="2" fill="#8b98ab"><text x="40" y="36">KEY</text><text x="200" y="36">MEANING</text></g>
+  <line x1="24" y1="56" x2="1176" y2="56" stroke="#4da3ff" stroke-opacity="0.12"/>
+  <text x="40" y="84" font-family="Menlo, Consolas, monospace" font-size="16" fill="#4da3ff">subnet</text>
+  <text x="200" y="84" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="16" fill="#8b98ab">auto detects your network, or give a CIDR such as 192.168.1.0/24</text>
+  <line x1="24" y1="100" x2="1176" y2="100" stroke="#4da3ff" stroke-opacity="0.12"/>
+  <text x="40" y="128" font-family="Menlo, Consolas, monospace" font-size="16" fill="#4da3ff">ports</text>
+  <text x="200" y="128" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="16" fill="#8b98ab">TCP ports to check, each between 1 and 65535</text>
+  <line x1="24" y1="144" x2="1176" y2="144" stroke="#4da3ff" stroke-opacity="0.12"/>
+  <text x="40" y="172" font-family="Menlo, Consolas, monospace" font-size="16" fill="#4da3ff">interval</text>
+  <text x="200" y="172" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="16" fill="#8b98ab">Seconds between scans when looping (a positive whole number)</text>
+  <line x1="24" y1="188" x2="1176" y2="188" stroke="#4da3ff" stroke-opacity="0.12"/>
+  <text x="40" y="216" font-family="Menlo, Consolas, monospace" font-size="16" fill="#4da3ff">database</text>
+  <text x="200" y="216" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="16" fill="#8b98ab">sqlite:///file.db is relative to where you run it. sqlite:////full/path.db is absolute.</text>
+  <line x1="24" y1="232" x2="1176" y2="232" stroke="#4da3ff" stroke-opacity="0.12"/>
+  <text x="40" y="260" font-family="Menlo, Consolas, monospace" font-size="16" fill="#4da3ff">precedence</text>
+  <text x="200" y="260" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="16" fill="#8b98ab">A command-line flag beats config.yaml, and config.yaml beats the built-in default.</text>
+</svg>
