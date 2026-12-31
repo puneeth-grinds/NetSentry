@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="242" viewBox="0 0 1200 242" role="img" aria-label="Limitations: lossy ARP, no TLS banners, heuristic only, IPv4 and TCP only">
+  <rect width="1200" height="242" rx="14" fill="#0a0e17"/>
+  <rect x="0.5" y="0.5" width="1199" height="241" rx="13.5" fill="none" stroke="#4da3ff" stroke-opacity="0.2"/>
+  <g font-family="Menlo, Consolas, monospace" font-size="12" letter-spacing="2" fill="#8b98ab"><text x="40" y="36">LIMIT</text><text x="200" y="36">DETAIL</text></g>
+  <line x1="24" y1="56" x2="1176" y2="56" stroke="#4da3ff" stroke-opacity="0.12"/>
+  <text x="40" y="84" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="16" fill="#e6edf7">ARP is lossy</text>
+  <text x="200" y="84" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="16" fill="#8b98ab">A sleeping phone can miss a sweep: host_gone, then new_host on the next scan.</text>
+  <line x1="24" y1="100" x2="1176" y2="100" stroke="#4da3ff" stroke-opacity="0.12"/>
+  <text x="40" y="128" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="16" fill="#e6edf7">No TLS banners</text>
+  <text x="200" y="128" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="16" fill="#8b98ab">Port 443 expects TLS, so the service shows as unknown.</text>
+  <line x1="24" y1="144" x2="1176" y2="144" stroke="#4da3ff" stroke-opacity="0.12"/>
+  <text x="40" y="172" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="16" fill="#e6edf7">Heuristic</text>
+  <text x="200" y="172" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="16" fill="#8b98ab">Risk comes from port and banner. Versions aren't checked against CVE databases.</text>
+  <line x1="24" y1="188" x2="1176" y2="188" stroke="#4da3ff" stroke-opacity="0.12"/>
+  <text x="40" y="216" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="16" fill="#e6edf7">Scope</text>
+  <text x="200" y="216" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="16" fill="#8b98ab">IPv4 and TCP only, on the local subnet.</text>
+</svg>
