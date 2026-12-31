@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="242" viewBox="0 0 1200 242" role="img" aria-label="Quick start notes: platform, sudo, flags and rules">
+  <rect width="1200" height="242" rx="14" fill="#0a0e17"/>
+  <rect x="0.5" y="0.5" width="1199" height="241" rx="13.5" fill="none" stroke="#4da3ff" stroke-opacity="0.2"/>
+  <g font-family="Menlo, Consolas, monospace" font-size="12" letter-spacing="2" fill="#8b98ab"><text x="40" y="36">NOTE</text><text x="180" y="36">DETAIL</text></g>
+  <line x1="24" y1="56" x2="1176" y2="56" stroke="#4da3ff" stroke-opacity="0.12"/>
+  <text x="40" y="84" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="16" fill="#e6edf7">Platform</text>
+  <text x="180" y="84" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="16" fill="#8b98ab">Developed and tested on macOS. Linux should work. Windows needs Npcap and is untested.</text>
+  <line x1="24" y1="100" x2="1176" y2="100" stroke="#4da3ff" stroke-opacity="0.12"/>
+  <text x="40" y="128" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="16" fill="#e6edf7">Use sudo</text>
+  <text x="180" y="128" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="16" fill="#8b98ab">Run sudo .venv/bin/python, not plain python, so sudo uses your virtual environment.</text>
+  <line x1="24" y1="144" x2="1176" y2="144" stroke="#4da3ff" stroke-opacity="0.12"/>
+  <text x="40" y="172" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="16" fill="#e6edf7">Flags</text>
+  <text x="180" y="172" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="16" fill="#8b98ab">--once   --interval 60   --subnet 10.0.0.0/24   --ports 22 80 443   --config other.yaml</text>
+  <line x1="24" y1="188" x2="1176" y2="188" stroke="#4da3ff" stroke-opacity="0.12"/>
+  <text x="40" y="216" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="16" fill="#e6edf7">Rules</text>
+  <text x="180" y="216" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="16" fill="#8b98ab">--once and --interval can't be combined. Press Ctrl+C to stop the loop.</text>
+</svg>
