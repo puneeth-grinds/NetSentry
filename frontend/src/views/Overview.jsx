@@ -53,10 +53,6 @@ export default function Overview({ devices, scans, status, onSelect, go }) {
         {shown.length ? <NetworkMap devices={shown} scanning={status.state === 'scanning'} onSelect={onSelect} /> : <Empty>No devices found yet.</Empty>}
       </Card>
 
-      <Card title="Devices at risk" className="at-risk">
-        <Gauge value={atRisk} total={up.length} color={atRisk ? COLORS.critical : COLORS.low} caption="online devices have a critical or high-risk port" />
-      </Card>
-
       <Card title="Fix first" className="fix" onOpen={() => go('risks')}>
         {urgent.length === 0 && <Empty>No critical or high-risk ports.</Empty>}
         <ul className="rows">
@@ -72,6 +68,10 @@ export default function Overview({ devices, scans, status, onSelect, go }) {
             </li>
           ))}
         </ul>
+      </Card>
+
+      <Card title="Devices at risk" className="at-risk">
+        <Gauge value={atRisk} total={up.length} color={atRisk ? COLORS.critical : COLORS.low} caption="online devices have a critical or high-risk port" />
       </Card>
     </div>
   );

@@ -1,10 +1,9 @@
 import { useCallback, useEffect, useState } from 'react';
-import { ClockCounterClockwiseIcon, DevicesIcon, GitDiffIcon, ShieldCheckeredIcon, ShieldWarningIcon, SidebarSimpleIcon, SquaresFourIcon } from '@phosphor-icons/react';
+import { ClockCounterClockwiseIcon, DevicesIcon, ShieldCheckeredIcon, ShieldWarningIcon, SidebarSimpleIcon, SquaresFourIcon } from '@phosphor-icons/react';
 import { IS_DEMO, getSnapshot, subscribeStatus } from './api/client';
 import LetterGlitch from './components/reactbits/LetterGlitch';
 import DeviceCard from './components/DeviceCard';
 import ScanControl from './components/ScanControl';
-import Changes from './views/Changes';
 import Devices from './views/Devices';
 import Map from './views/Map';
 import Overview from './views/Overview';
@@ -17,7 +16,6 @@ const PAGES = {
   map: { label: 'Network map', parent: 'overview', View: Map },
   devices: { label: 'Devices', Icon: DevicesIcon, View: Devices },
   risks: { label: 'Risks', Icon: ShieldWarningIcon, View: Risks },
-  changes: { label: 'Changes', Icon: GitDiffIcon, View: Changes },
   scans: { label: 'Scans', Icon: ClockCounterClockwiseIcon, View: Scans },
 };
 
@@ -94,14 +92,14 @@ export default function App() {
           <ShieldCheckeredIcon size={28} weight="duotone" />
           <span>NetSentry</span>
           <button className="toggle" onClick={toggleMenu} aria-expanded={menuOpen} aria-label={menuOpen ? 'Close menu' : 'Open menu'} title={menuOpen ? 'Close menu' : 'Open menu'}>
-            <SidebarSimpleIcon size={20} weight="duotone" />
+            <SidebarSimpleIcon size={18} />
           </button>
         </div>
         {Object.entries(PAGES)
           .filter(([, p]) => !p.parent)
           .map(([key, { label: text, Icon }]) => (
             <button key={key} className="item" aria-label={text} title={menuOpen ? undefined : text} aria-current={(parent ?? page) === key ? 'page' : undefined} onClick={() => go(key)}>
-              <Icon size={21} weight="duotone" />
+              <Icon size={18} />
               <span>{text}</span>
             </button>
           ))}

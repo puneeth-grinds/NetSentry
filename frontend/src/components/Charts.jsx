@@ -21,7 +21,7 @@ function Ticks({ cx, cy, inner, outer, start, sweep, count, share, color }) {
     const degrees = start + (sweep * i) / (sweep === 360 ? count : count - 1);
     const [x1, y1] = polar(cx, cy, inner, degrees);
     const [x2, y2] = polar(cx, cy, outer, degrees);
-    return <line key={i} x1={x1} y1={y1} x2={x2} y2={y2} stroke={i < lit ? color : '#333336'} strokeWidth="2.6" strokeLinecap="round" />;
+    return <line key={i} x1={x1} y1={y1} x2={x2} y2={y2} stroke={i < lit ? color : '#333336'} strokeWidth="1.7" strokeLinecap="round" />;
   });
 }
 
@@ -31,10 +31,10 @@ export function Gauge({ value, total, color, caption }) {
   const [x, y] = polar(110, 108, 58, 180 + share * 180);
   return (
     <figure className="gauge">
-      <svg viewBox="0 0 220 122" role="img" aria-label={`${value} of ${total} ${caption}`}>
-        <Ticks cx={110} cy={108} inner={76} outer={98} start={180} sweep={180} count={41} share={share} color={color} />
-        <line x1="110" y1="108" x2={x} y2={y} stroke="#f5f5f7" strokeWidth="3.5" strokeLinecap="round" />
-        <circle cx="110" cy="108" r="7" fill="#f5f5f7" />
+      <svg viewBox="0 0 220 116" role="img" aria-label={`${value} of ${total} ${caption}`}>
+        <Ticks cx={110} cy={108} inner={82} outer={98} start={180} sweep={180} count={41} share={share} color={color} />
+        <line x1="110" y1="108" x2={x} y2={y} stroke="#f5f5f7" strokeWidth="2" strokeLinecap="round" />
+        <circle cx="110" cy="108" r="4" fill="#f5f5f7" />
       </svg>
       <figcaption>
         <strong>
@@ -51,8 +51,8 @@ export function Ring({ value, total, color, label, onClick }) {
   return (
     <button className="ring" onClick={onClick} aria-label={`${label}: ${value} of ${total} open ports`}>
       <svg viewBox="0 0 100 100" aria-hidden="true">
-        <Ticks cx={50} cy={50} inner={37} outer={46} start={-90} sweep={360} count={40} share={total ? value / total : 0} color={color} />
-        <text x="50" y="59">
+        <Ticks cx={50} cy={50} inner={39} outer={46} start={-90} sweep={360} count={40} share={total ? value / total : 0} color={color} />
+        <text x="50" y="58">
           {value}
         </text>
       </svg>
@@ -69,7 +69,7 @@ export function Donut({ data, unit }) {
       <div>
         <ResponsiveContainer width="100%" height="100%">
           <PieChart>
-            <Pie data={data} dataKey="value" nameKey="name" innerRadius="68%" outerRadius="98%" paddingAngle={3} cornerRadius={3} stroke="none" isAnimationActive={false}>
+            <Pie data={data} dataKey="value" nameKey="name" innerRadius="80%" outerRadius="98%" paddingAngle={2} cornerRadius={2} stroke="none" isAnimationActive={false}>
               {data.map((d, i) => (
                 <Cell key={d.name} fill={GREYS[i % GREYS.length]} />
               ))}
@@ -127,7 +127,7 @@ export function Trend({ scans }) {
         <AreaChart data={trendData(scans)} margin={{ top: 6, right: 16, left: -28, bottom: 0 }}>
           <defs>
             <linearGradient id="trend-fill" x1="0" y1="0" x2="0" y2="1">
-              <stop offset="0" stopColor="#f5f5f7" stopOpacity="0.32" />
+              <stop offset="0" stopColor="#f5f5f7" stopOpacity="0.18" />
               <stop offset="1" stopColor="#f5f5f7" stopOpacity="0" />
             </linearGradient>
           </defs>
@@ -135,8 +135,8 @@ export function Trend({ scans }) {
           <XAxis dataKey="run" {...AXIS} minTickGap={16} />
           <YAxis allowDecimals={false} {...AXIS} />
           <Tooltip {...TOOLTIP} />
-          <Area type="monotone" dataKey="Open ports" stroke="#f5f5f7" strokeWidth={2} fill="url(#trend-fill)" isAnimationActive={false} />
-          <Area type="monotone" dataKey="Devices" stroke="#8e8e93" strokeWidth={2} strokeDasharray="4 4" fill="none" isAnimationActive={false} />
+          <Area type="monotone" dataKey="Open ports" stroke="#f5f5f7" strokeWidth={1.5} fill="url(#trend-fill)" isAnimationActive={false} />
+          <Area type="monotone" dataKey="Devices" stroke="#8e8e93" strokeWidth={1.5} strokeDasharray="4 4" fill="none" isAnimationActive={false} />
         </AreaChart>
       </ResponsiveContainer>
     </div>

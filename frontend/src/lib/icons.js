@@ -27,7 +27,7 @@ export const deviceIcon = (type) => DEVICE_ICONS[type] ?? QuestionIcon;
 
 export const typeLabel = (type) => (type === 'tv' ? 'TV' : type);
 
-export const CHANGES = {
+const CHANGES = {
   new_host: { label: 'New device', Icon: PlusCircleIcon },
   host_gone: { label: 'Device gone', Icon: MinusCircleIcon },
   port_opened: { label: 'Port opened', Icon: LockKeyOpenIcon },
