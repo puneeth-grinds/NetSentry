@@ -9,8 +9,8 @@
     "preview": "vite preview"
   },
   "dependencies": {
-    "@fontsource-variable/geist": "^6.0.2",
     "@fontsource-variable/geist-mono": "^6.0.2",
+    "@fontsource-variable/stix-two-text": "^6.0.2",
     "@phosphor-icons/react": "^2.1.10",
     "react": "^19.3.1",
     "react-dom": "^19.3.1",

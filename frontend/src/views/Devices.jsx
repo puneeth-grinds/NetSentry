@@ -1,16 +1,53 @@
 import { useState } from 'react';
-import { MagnifyingGlassIcon } from '@phosphor-icons/react';
+import { CaretDownIcon, CaretUpIcon, MagnifyingGlassIcon } from '@phosphor-icons/react';
 import { Card, Empty, Level } from '../components/Card';
 import Filters from '../components/Filters';
-import { countBy, nameOf, timeAgo, worstLevel } from '../lib/data';
+import { COLORS, LEVELS, countBy, levelOf, nameOf, timeAgo, worstLevel } from '../lib/data';
 import { deviceIcon, typeLabel } from '../lib/icons';
+
+const PORT_LIMIT = 5;
+
+const ipNumber = (ip) => (ip ?? '').split('.').reduce((sum, part) => sum * 256 + (Number(part) || 0), 0);
+const severity = (d) => (d.ports.length ? LEVELS.length - LEVELS.indexOf(worstLevel(d)) : 0);
+
+/** `value` is what a column sorts by; `down` columns start with the largest first. */
+const COLUMNS = [
+  { key: 'device', label: 'Device', value: (d) => nameOf(d).toLowerCase() },
+  { key: 'address', label: 'Address', value: (d) => ipNumber(d.ip) },
+  { key: 'maker', label: 'Maker', value: (d) => (d.manufacturer ?? 'Unknown').toLowerCase() },
+  { key: 'ports', label: 'Open ports', value: (d) => d.ports.length, down: true },
+  { key: 'risk', label: 'Risk', value: severity, down: true },
+  { key: 'seen', label: 'Last seen', value: (d) => new Date(d.lastSeen ?? 0).getTime(), down: true },
+];
+
+function sortDevices(devices, { key, down }) {
+  const { value } = COLUMNS.find((c) => c.key === key);
+  const compare = (a, b) => (value(a) < value(b) ? -1 : value(a) > value(b) ? 1 : 0);
+  return [...devices].sort((a, b) => (down ? compare(b, a) : compare(a, b)));
+}
+
+function Ports({ ports }) {
+  if (ports.length === 0) return <span className="quiet">none</span>;
+  return (
+    <span className="port-chips">
+      {ports.slice(0, PORT_LIMIT).map((p) => (
+        <i key={`${p.port}/${p.protocol}`} style={{ '--c': COLORS[levelOf(p)] }} title={`${p.service ?? 'unknown service'}, ${levelOf(p)}`}>
+          {p.port}
+        </i>
+      ))}
+      {ports.length > PORT_LIMIT && <span className="quiet">+{ports.length - PORT_LIMIT}</span>}
+    </span>
+  );
+}
 
 export default function Devices({ devices, filter, setFilter, onSelect }) {
   const [query, setQuery] = useState('');
+  const [sort, setSort] = useState({ key: 'address', down: false });
   const text = query.trim().toLowerCase();
-  const shown = devices.filter(
+  const matches = devices.filter(
     (d) => (filter === 'all' || d.type === filter) && [d.ip, d.mac, nameOf(d), d.manufacturer].some((v) => v?.toLowerCase().includes(text)),
   );
+  const shown = sortDevices(matches, sort);
   const types = countBy(devices, (d) => d.type).map(({ name, value }) => [name, typeLabel(name), value]);
 
   return (
@@ -26,13 +63,17 @@ export default function Devices({ devices, filter, setFilter, onSelect }) {
         <table>
           <thead>
             <tr>
-              <th>Device</th>
-              <th>IP</th>
-              <th>MAC</th>
-              <th>Maker</th>
-              <th>Open ports</th>
-              <th>Highest risk</th>
-              <th>Last seen</th>
+              {COLUMNS.map(({ key, label, down = false }) => {
+                const active = sort.key === key;
+                const Caret = sort.down ? CaretDownIcon : CaretUpIcon;
+                return (
+                  <th key={key} aria-sort={active ? (sort.down ? 'descending' : 'ascending') : undefined}>
+                    <button onClick={() => setSort({ key, down: active ? !sort.down : down })}>
+                      {label} {active && <Caret size={12} weight="bold" />}
+                    </button>
+                  </th>
+                );
+              })}
             </tr>
           </thead>
           <tbody>
@@ -47,18 +88,22 @@ export default function Devices({ devices, filter, setFilter, onSelect }) {
                         <Icon size={22} weight="duotone" />
                       </span>
                       <span>
-                        {nameOf(d)}
-                        <small>
-                          {typeLabel(d.type)}, {d.status === 'up' ? 'online' : 'offline'}
+                        <b>{nameOf(d)}</b>
+                        <small className={`presence ${d.status}`}>
+                          <i /> {typeLabel(d.type)}, {d.status === 'up' ? 'online' : 'offline'}
                         </small>
                       </span>
                     </button>
                   </td>
-                  <td className="mono">{d.ip}</td>
-                  <td className="mono">{d.mac ?? '-'}</td>
-                  <td>{d.manufacturer ?? 'Unknown'}</td>
-                  <td className="mono">{d.ports.map((p) => p.port).join(', ') || 'none'}</td>
-                  <td>{level ? <Level level={level} /> : 'none'}</td>
+                  <td className="mono">
+                    {d.ip}
+                    <small>{d.mac ?? 'no MAC'}</small>
+                  </td>
+                  <td>{d.manufacturer ?? <span className="quiet">Unknown</span>}</td>
+                  <td>
+                    <Ports ports={d.ports} />
+                  </td>
+                  <td>{level ? <Level level={level} /> : <span className="quiet">none</span>}</td>
                   <td>{timeAgo(d.lastSeen)}</td>
                 </tr>
               );

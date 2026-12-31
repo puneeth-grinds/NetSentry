@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useState } from 'react';
-import { ClockCounterClockwiseIcon, DevicesIcon, GitDiffIcon, GraphIcon, ShieldCheckeredIcon, ShieldWarningIcon, SquaresFourIcon } from '@phosphor-icons/react';
+import { ClockCounterClockwiseIcon, DevicesIcon, GitDiffIcon, ShieldCheckeredIcon, ShieldWarningIcon, SidebarSimpleIcon, SquaresFourIcon } from '@phosphor-icons/react';
 import { IS_DEMO, getSnapshot, subscribeStatus } from './api/client';
 import LetterGlitch from './components/reactbits/LetterGlitch';
 import DeviceCard from './components/DeviceCard';
@@ -11,14 +11,20 @@ import Overview from './views/Overview';
 import Risks from './views/Risks';
 import Scans from './views/Scans';
 
+/** A page with a `parent` is not in the menu; it opens from that parent page. */
 const PAGES = {
   overview: { label: 'Overview', Icon: SquaresFourIcon, View: Overview },
-  map: { label: 'Network map', Icon: GraphIcon, View: Map },
+  map: { label: 'Network map', parent: 'overview', View: Map },
   devices: { label: 'Devices', Icon: DevicesIcon, View: Devices },
   risks: { label: 'Risks', Icon: ShieldWarningIcon, View: Risks },
   changes: { label: 'Changes', Icon: GitDiffIcon, View: Changes },
   scans: { label: 'Scans', Icon: ClockCounterClockwiseIcon, View: Scans },
 };
+
+const MENU_KEY = 'netsentry-menu';
+
+/** The last choice, or closed on a phone and open elsewhere. */
+const menuStartsOpen = () => (localStorage.getItem(MENU_KEY) ?? (window.innerWidth > 760 ? 'open' : 'closed')) === 'open';
 
 const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
@@ -40,6 +46,7 @@ function Intro({ onDone }) {
 
 export default function App() {
   const [intro, setIntro] = useState(!reducedMotion);
+  const [menuOpen, setMenuOpen] = useState(menuStartsOpen);
   const [page, setPage] = useState('overview');
   const [filter, setFilter] = useState('all');
   const [data, setData] = useState(null);
@@ -64,6 +71,11 @@ export default function App() {
       .catch(showError);
   }, [scanning, showError]);
 
+  const toggleMenu = () => {
+    localStorage.setItem(MENU_KEY, menuOpen ? 'closed' : 'open');
+    setMenuOpen(!menuOpen);
+  };
+
   const go = (nextPage, nextFilter = 'all') => {
     setPage(nextPage);
     setFilter(nextFilter);
@@ -72,21 +84,27 @@ export default function App() {
 
   if (intro) return <Intro onDone={endIntro} />;
 
-  const { label, View } = PAGES[page];
+  const { label, View, parent } = PAGES[page];
   const selected = data?.devices.find((d) => d.id === selectedId);
 
   return (
-    <div className="shell">
+    <div className={`shell ${menuOpen ? '' : 'closed'}`}>
       <nav aria-label="Main">
-        <p className="brand">
-          <ShieldCheckeredIcon size={28} weight="duotone" /> NetSentry
-        </p>
-        {Object.entries(PAGES).map(([key, { label: text, Icon }]) => (
-          <button key={key} aria-current={page === key ? 'page' : undefined} onClick={() => go(key)}>
-            <Icon size={21} weight="duotone" />
-            {text}
+        <div className="brand">
+          <ShieldCheckeredIcon size={28} weight="duotone" />
+          <span>NetSentry</span>
+          <button className="toggle" onClick={toggleMenu} aria-expanded={menuOpen} aria-label={menuOpen ? 'Close menu' : 'Open menu'} title={menuOpen ? 'Close menu' : 'Open menu'}>
+            <SidebarSimpleIcon size={20} weight="duotone" />
           </button>
-        ))}
+        </div>
+        {Object.entries(PAGES)
+          .filter(([, p]) => !p.parent)
+          .map(([key, { label: text, Icon }]) => (
+            <button key={key} className="item" aria-label={text} title={menuOpen ? undefined : text} aria-current={(parent ?? page) === key ? 'page' : undefined} onClick={() => go(key)}>
+              <Icon size={21} weight="duotone" />
+              <span>{text}</span>
+            </button>
+          ))}
         <p className="notice">Scan only networks you own or have written permission to scan.</p>
       </nav>
       <main>

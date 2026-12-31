@@ -1,5 +1,5 @@
 // Chart animation is off on purpose: a running scan re-renders often, which would keep restarting it.
-import { Area, AreaChart, Bar, BarChart, CartesianGrid, Cell, Pie, PieChart, ResponsiveContainer, Tooltip, XAxis, YAxis } from 'recharts';
+import { Area, AreaChart, CartesianGrid, Cell, Pie, PieChart, ResponsiveContainer, Tooltip, XAxis, YAxis } from 'recharts';
 
 const GREYS = ['#f5f5f7', '#c7c7cc', '#98989d', '#747478', '#58585c', '#434346', '#333336', '#28282a'];
 const AXIS = { tick: { fill: '#98989d', fontSize: 11 }, tickLine: false, axisLine: false };
@@ -148,22 +148,5 @@ export function TrendLegend() {
     <p className="trend-legend">
       <i /> Open ports <i /> Devices
     </p>
-  );
-}
-
-/** How many changes of each type were recorded. data = [{ name, value }]. */
-export function ChangeBars({ data }) {
-  return (
-    <div className="chart">
-      <ResponsiveContainer width="100%" height="100%">
-        <BarChart data={data} margin={{ top: 6, right: 6, left: -28, bottom: 0 }}>
-          <CartesianGrid stroke="#262628" vertical={false} />
-          <XAxis dataKey="name" {...AXIS} />
-          <YAxis allowDecimals={false} {...AXIS} />
-          <Tooltip {...TOOLTIP} cursor={{ fill: '#ffffff0a' }} />
-          <Bar dataKey="value" name="Changes" fill="#c7c7cc" radius={[5, 5, 0, 0]} maxBarSize={46} isAnimationActive={false} />
-        </BarChart>
-      </ResponsiveContainer>
-    </div>
   );
 }
