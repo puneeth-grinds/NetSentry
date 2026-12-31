@@ -13,50 +13,39 @@
 <p align="center">
   <a href="#quick-start">Quick start</a> ·
   <a href="#how-it-works">How it works</a> ·
-  <a href="#grafana-dashboard">Dashboard</a> ·
+  <a href="#grafana">Grafana</a> ·
   <a href="#configuration">Configuration</a> ·
   <a href="#risk-levels">Risk levels</a> ·
-  <a href="#troubleshooting">Troubleshooting</a>
+  <a href="#more">More</a>
 </p>
 
 <p align="center">
   <img alt="15 service signatures, 4 change types, 5 risk levels, 50 tests passing" src="docs/stats.svg" width="100%">
 </p>
 
-> **Use it only on networks you own.**
-> NetSentry sends ARP requests and opens TCP connections to every device it finds.
-> Only scan networks you own or have explicit written permission to scan.
-> Scanning other people's networks can be illegal and can get you into trouble with
-> your employer, your school or your ISP. You are responsible for how you use this tool.
+<p align="center">
+  <img alt="Use it only on networks you own. NetSentry sends ARP requests and opens TCP connections to every device it finds. Only scan networks you own or have explicit written permission to scan. Scanning other people's networks can be illegal. You are responsible for how you use this tool." src="docs/warning.svg" width="100%">
+</p>
 
-## What it does
+<a name="what-it-does"></a>
+<p align="center">
+  <img alt="What it does" src="docs/h-what.svg" width="100%">
+</p>
 
 <p align="center">
   <img alt="Eight features: discover devices, scan ports, identify services, rate the risk, track changes, run on a schedule, see it in Grafana, stay local" src="docs/features.svg" width="100%">
 </p>
 
-## How it works
+<a name="how-it-works"></a>
+<p align="center">
+  <img alt="How it works" src="docs/h-how.svg" width="100%">
+</p>
 
 <p align="center">
   <img alt="Pipeline: discover, probe, identify, rate and compare. Results are saved to SQLite and read by Grafana." src="docs/pipeline.svg" width="100%">
 </p>
 
-Every scan runs the same five steps. Results are written to SQLite as they are found, and Grafana only ever reads that file, so the scanner and the dashboard never get in each other's way.
-
-<details>
-<summary><b>Show what each step does</b></summary>
-
-<br>
-
-| Step | What happens | Where |
-|---|---|---|
-| **1. Discover** | Broadcasts ARP requests across the subnet, twice, so a device that misses one round is still caught. Collects IP, MAC and hostname. | [`discovery.py`](scanner/discovery.py) |
-| **2. Probe** | Opens a TCP connection to each configured port on each device, 50 at a time. A timeout is retried, so a slow reply isn't mistaken for a closed port. | [`portscan.py`](scanner/portscan.py) |
-| **3. Identify** | Reads the banner the service sends, or sends a small probe to HTTP and Redis ports, then matches it against known signatures. | [`fingerprint.py`](scanner/fingerprint.py) |
-| **4. Rate** | Looks up the port's risk level, and raises it if the banner shows something worse (for example Redis answering with no password). | [`risk_rules.py`](scanner/risk_rules.py) |
-| **5. Compare** | Checks this scan against the previous finished one for the same subnet and records every difference. | [`diff.py`](scanner/diff.py) |
-
-What step 5 records:
+Each scan is compared with the previous finished scan of the same subnet, and every difference is saved as one of four changes:
 
 ```
 new_host      192.168.1.12          a device joined
@@ -65,12 +54,12 @@ port_opened   192.168.1.4:8080      something started listening
 port_closed   192.168.1.2:80        something stopped listening
 ```
 
-</details>
+The code for each step: [`discovery.py`](scanner/discovery.py), [`portscan.py`](scanner/portscan.py), [`fingerprint.py`](scanner/fingerprint.py), [`risk_rules.py`](scanner/risk_rules.py), [`diff.py`](scanner/diff.py).
 
-## Quick start
-
-**You need:** Python 3.9+, and `sudo` (ARP needs raw network access). Developed and tested on macOS; Linux should work too.
-Windows needs [Npcap](https://npcap.com) and is untested.
+<a name="quick-start"></a>
+<p align="center">
+  <img alt="Quick start" src="docs/h-start.svg" width="100%">
+</p>
 
 ```bash
 git clone https://github.com/puneeth-grinds/NetSentry.git
@@ -80,19 +69,13 @@ python3 -m venv .venv
 .venv/bin/pip install -r requirements.txt
 
 sudo .venv/bin/python main.py --once      # one scan, then exit
+sudo .venv/bin/python main.py             # keep scanning every `interval` seconds
 ```
 
-You'll see a log like this, and everything is saved to a SQLite database:
+Developed and tested on macOS; Linux should work too. Windows needs [Npcap](https://npcap.com) and is untested.
+Use `sudo .venv/bin/python` (not plain `python`) so `sudo` uses your virtual environment.
 
-```
-scan started (run 1, subnet 192.168.1.0/24)
-found 8 host(s)
-192.168.1.4: 2 open port(s) [80, 443]
-first scan of this subnet; nothing to compare
-scan finished (run 1)
-```
-
-Run it again and the second scan reports what changed:
+The second scan prints what changed:
 
 ```
 change detected: new_host 192.168.1.12
@@ -100,101 +83,74 @@ change detected: port_opened 192.168.1.4:8080
 2 change(s) since run 1
 ```
 
-> Use `sudo .venv/bin/python` (not plain `python`) so `sudo` uses your virtual environment.
+Flags: `--once`, `--interval 60`, `--subnet 10.0.0.0/24`, `--ports 22 80 443`, `--config other.yaml`. `--once` and `--interval` can't be combined. Press **Ctrl+C** to stop the loop.
 
-## Command line
+<a name="configuration"></a>
+<p align="center">
+  <img alt="Configuration" src="docs/h-config.svg" width="100%">
+</p>
 
-```bash
-sudo .venv/bin/python main.py                       # keep scanning, every `interval` seconds from config.yaml
-sudo .venv/bin/python main.py --once                # scan once and exit (good for cron)
-sudo .venv/bin/python main.py --interval 60         # keep scanning, every 60 seconds
-sudo .venv/bin/python main.py --subnet 10.0.0.0/24  # scan a specific subnet
-sudo .venv/bin/python main.py --ports 22 80 443     # scan only these ports
-sudo .venv/bin/python main.py --config other.yaml   # use another config file
-```
-
-`--once` and `--interval` can't be combined. Press **Ctrl+C** to stop the loop.
-
-## Configuration
-
-Settings live in [`config.yaml`](config.yaml). A command-line flag always wins over the file, and the file wins over the built-in default.
+[`config.yaml`](config.yaml) holds the defaults. A command-line flag beats the file, and the file beats the built-in default.
 
 ```yaml
 subnet: auto                          # "auto" detects your network, or use 192.168.1.0/24
 ports: [21, 22, 23, 25, 80, 443, 445, 3306, 3389, 6379]
 interval: 360                         # seconds between scans when looping
-database: sqlite:///netsentry.db      # created in the folder you run from
+database: sqlite:///netsentry.db      # sqlite:////full/path.db (four slashes) is absolute
 ```
 
-| Key | Meaning |
-|---|---|
-| `subnet` | `auto`, or a CIDR such as `192.168.1.0/24` |
-| `ports` | TCP ports to check, each between 1 and 65535 |
-| `interval` | Seconds between scans (a positive whole number) |
-| `database` | `sqlite:///file.db` is relative to where you run it. `sqlite:////full/path/file.db` (four slashes) is an absolute path. |
+> **Keep the database out of cloud-synced folders** (OneDrive, Dropbox, iCloud). Syncing can lock the file mid-scan and cause `disk I/O error`. Use an absolute path elsewhere, like `sqlite:////Users/you/netsentry.db`.
 
-> **Don't keep the database in a cloud-synced folder** (OneDrive, Dropbox, iCloud). Syncing can lock the file while a scan is writing and you'll get `disk I/O error`. Use an absolute path outside it, like `sqlite:////Users/you/netsentry.db`.
+<a name="grafana"></a>
+<p align="center">
+  <img alt="Grafana" src="docs/h-grafana.svg" width="100%">
+</p>
 
-## Grafana dashboard
-
-The dashboard and its data source are provisioned from files, so there is nothing to click through.
-You need [Podman](https://podman.io) or Docker.
+The data source and dashboard are provisioned from files, so there is nothing to click through. You need [Podman](https://podman.io) or Docker.
 
 ```bash
 cp .env.example .env
-# edit .env: choose a password and set NETSENTRY_DB to the full path of your database file
+# edit .env: choose a password and set NETSENTRY_DB to the full path of your database
 
 podman compose up -d        # or: docker compose up -d
 ```
 
-Open **http://localhost:3000**, sign in as `admin` with the password from `.env`, and open the **NetSentry** dashboard.
+Open **http://localhost:3000**, sign in as `admin`, and open the **NetSentry** dashboard. It shows hosts up, critical and high-risk ports, the last scan time, every open port with its risk, trends over time, and recent changes.
 
-| Panel | Shows |
-|---|---|
-| Hosts up | Devices found in the latest scan |
-| Critical and high-risk ports | The number you want to be 0 |
-| Last scan | When the scanner last finished |
-| Open ports | Every open port with its service, risk level and reason |
-| Hosts and open ports over time | How the network changes across scans |
-| Ports by risk level | Where the risk is concentrated |
-| Recent changes | New and missing devices, opened and closed ports |
+Grafana listens on 127.0.0.1 only and opens the database read-only. Panels use finished scans only, so an interrupted scan never shows up half-complete.
+
+<a name="risk-levels"></a>
+<p align="center">
+  <img alt="Risk levels" src="docs/h-risk.svg" width="100%">
+</p>
+
+<p align="center">
+  <img alt="Risk levels by port: 23, 21 and 445 critical; 25, 3306, 3389 and 6379 high; 80, 443 and 22 medium; everything else info" src="docs/risk.svg" width="100%">
+</p>
+
+The rules are a plain dictionary in [`scanner/risk_rules.py`](scanner/risk_rules.py), so adding your own takes one line.
+
+<a name="more"></a>
+<p align="center">
+  <img alt="More" src="docs/h-more.svg" width="100%">
+</p>
 
 <details>
-<summary><b>Good to know about the dashboard</b></summary>
+<summary><b>Tests</b></summary>
 
 <br>
 
-- Grafana listens on **127.0.0.1 only**, so it isn't reachable from your Wi-Fi.
-- It opens the database **read-only**. Only the scanner writes to it.
-- Panels use only **finished** scans, so an interrupted scan never shows up half-complete.
-- Edits you make in the browser are not saved to the files. To keep them: **Export, Export as code, Classic**, and paste the result into `grafana/dashboards/netsentry.json`.
+```bash
+.venv/bin/pip install -r requirements-dev.txt
+.venv/bin/python -m pytest
+```
+
+50 tests cover diffing, risk rules, fingerprinting, port scanning, storage and config. They use local sockets and a temporary database, so they need no `sudo` and don't touch your network.
 
 </details>
 
-## Risk levels
-
-| Port | Service | Level | Why |
-|---|---|---|---|
-| 23 | Telnet | **critical** | Sends passwords in plain text |
-| 21 | FTP | **critical** | Sends credentials and files in plain text |
-| 445 | SMB | **critical** | A primary target for ransomware and lateral movement |
-| 25 | SMTP | **high** | Can be abused as an open relay |
-| 3306 | MySQL | **high** | A database exposed to the network |
-| 3389 | RDP | **high** | Constant brute-force target |
-| 6379 | Redis | **high** | Often runs with no password. Raised to **critical** if it answers a `PING` without one |
-| 80 | HTTP | medium | Traffic isn't encrypted |
-| 443 | HTTPS | medium | Encrypted, but the web app may still be vulnerable |
-| 22 | SSH | medium | Secure when configured well, but brute-forced often |
-| anything else | | info | No known risk |
-
-The rules are a simple dictionary in [`scanner/risk_rules.py`](scanner/risk_rules.py), so adding your own takes one line.
-
-## What gets stored
-
-Four tables in SQLite. The layout is plain SQL, so moving to Postgres later is straightforward.
-
 <details>
-<summary><b>Show the schema</b></summary>
+<summary><b>Database schema</b></summary>
 
 <br>
 
@@ -205,67 +161,35 @@ Four tables in SQLite. The layout is plain SQL, so moving to Postgres later is s
 | `ports` | `id`, `host_id`, `port`, `protocol`, `state`, `service`, `banner`, `risk_level`, `risk_reason` |
 | `changes` | `id`, `scan_run_id`, `change_type`, `details` |
 
-`change_type` is one of `new_host`, `host_gone`, `port_opened`, `port_closed`.
-Timestamps are UTC, in ISO 8601 form.
+Timestamps are UTC, ISO 8601. The SQL is plain, so moving to Postgres later is straightforward.
 
 </details>
 
-## Tests
-
-```bash
-.venv/bin/pip install -r requirements-dev.txt
-.venv/bin/python -m pytest
-```
-
-50 tests cover the diff logic, risk rules, fingerprinting, port scanning, storage and config checks. They use local sockets and a temporary database, so they don't touch your network or need `sudo`.
-
-## Project layout
-
 <details>
-<summary><b>Show the folder structure</b></summary>
-
-```
-NetSentry/
-├── main.py                 # command line, config, scan loop
-├── config.yaml             # defaults you can edit
-├── scanner/
-│   ├── discovery.py        # subnet detection and ARP sweep
-│   ├── portscan.py         # threaded TCP connect scan
-│   ├── fingerprint.py      # banner grabbing and service signatures
-│   ├── risk_rules.py       # risk levels and reasons
-│   ├── diff.py             # what changed between two scans
-│   └── storage.py          # SQLite schema and queries
-├── grafana/                # provisioned data source and dashboard
-├── docker-compose.yaml     # Grafana (works with Podman too)
-└── tests/
-```
-
-</details>
-
-## Troubleshooting
-
-<details>
-<summary><b>Show common problems and fixes</b></summary>
+<summary><b>Troubleshooting</b></summary>
 
 <br>
 
 | Problem | Fix |
 |---|---|
 | `ARP discovery needs root` | Run with `sudo .venv/bin/python main.py` |
-| `disk I/O error` while saving | The database is in a synced folder. Move it, see the Configuration note. |
-| Grafana panels say "data source not found" | Check that `NETSENTRY_DB` in `.env` points at your real database file, then `podman compose up -d` |
-| `podman compose` can't connect | Start the VM with `podman machine start` |
-| Grafana can't download its plugin (`x509: certificate signed by unknown authority`) | A corporate proxy is intercepting HTTPS. Ask IT for the proxy certificate, or try another network. |
+| `disk I/O error` while saving | The database is in a synced folder. Move it, see Configuration. |
+| Grafana says "data source not found" | Check `NETSENTRY_DB` in `.env` points at your real database, then `podman compose up -d` |
+| `podman compose` can't connect | Run `podman machine start` |
+| Plugin download fails with `x509: certificate signed by unknown authority` | A corporate proxy is intercepting HTTPS. Ask IT for the certificate, or try another network. |
 
 </details>
 
-## Limitations
+<details>
+<summary><b>Limitations</b></summary>
 
-- **ARP is lossy.** A phone or smart device that is asleep can miss a sweep and show up as `host_gone`, then `new_host` on the next scan.
+<br>
+
+- **ARP is lossy.** A sleeping phone can miss a sweep and show up as `host_gone`, then `new_host` on the next scan.
 - **HTTPS ports get no banner.** Port 443 expects TLS, so the service shows as `unknown`.
-- **It's a heuristic, not a vulnerability scanner.** Risk levels come from the port and the banner. NetSentry doesn't check versions against CVE databases.
+- **A heuristic, not a vulnerability scanner.** Risk comes from the port and banner. It doesn't check versions against CVE databases.
 - IPv4 and TCP only, on the local subnet.
 
-## License
+</details>
 
-[MIT](LICENSE) © 2026 puneeth-grinds
+<p align="center"><sub><a href="LICENSE">MIT License</a> · 2026 puneeth-grinds</sub></p>
