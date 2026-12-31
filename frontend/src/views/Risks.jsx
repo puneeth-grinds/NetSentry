@@ -1,8 +1,18 @@
 import { Card, Empty, Level } from '../components/Card';
-import { Ring } from '../components/Charts';
+import { Bars, Ring } from '../components/Charts';
 import Filters from '../components/Filters';
-import { COLORS, LEVELS, exposures, nameOf } from '../lib/data';
+import { COLORS, LEVELS, countBy, exposures, nameOf } from '../lib/data';
 import { deviceIcon } from '../lib/icons';
+
+/** The most common open ports, coloured by their worst risk level. */
+function commonPorts(risks) {
+  return countBy(risks, (r) => r.port)
+    .slice(0, 6)
+    .map(({ name, value }) => {
+      const worst = risks.find((r) => r.port === name);
+      return { name: String(name), value, color: COLORS[worst.riskLevel] };
+    });
+}
 
 export default function Risks({ devices, filter, setFilter, onSelect }) {
   const risks = exposures(devices);
@@ -11,13 +21,16 @@ export default function Risks({ devices, filter, setFilter, onSelect }) {
 
   return (
     <>
-      <Card className="severity">
-        <div className="rings">
-          {LEVELS.map((level) => (
-            <Ring key={level} label={level} value={count(level)} total={risks.length} color={COLORS[level]} onClick={() => setFilter(level)} />
-          ))}
-        </div>
-      </Card>
+      <div className="split">
+        <Card title="Open ports by risk">
+          <div className="rings">
+            {LEVELS.map((level) => (
+              <Ring key={level} label={level} value={count(level)} total={risks.length} color={COLORS[level]} onClick={() => setFilter(level)} />
+            ))}
+          </div>
+        </Card>
+        <Card title="Most common open ports">{risks.length ? <Bars data={commonPorts(risks)} unit="devices" /> : <Empty>No open ports.</Empty>}</Card>
+      </div>
       <div className="toolbar">
         <Filters label="Risk level" options={[['all', 'all', risks.length], ...LEVELS.map((l) => [l, l, count(l)])]} value={filter} onChange={setFilter} />
       </div>
