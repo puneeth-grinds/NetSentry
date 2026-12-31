@@ -1,5 +1,10 @@
 apiVersion: 1
 
-deleteDatasources:
+datasources:
   - name: NetSentry
-    orgId: 1
+    uid: netsentry
+    type: frser-sqlite-datasource
+    access: proxy # for grafana servers to make queries and not our browsers
+    isDefault: true
+    jsonData:
+      path: /data/netsentry.db
