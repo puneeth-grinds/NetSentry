@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="134" viewBox="0 0 1200 134" role="img" aria-label="Run the tests: pip install -r requirements-dev.txt, then python -m pytest">
+  <rect width="1200" height="134" rx="14" fill="#0a0e17"/>
+  <rect x="0.5" y="0.5" width="1199" height="133" rx="13.5" fill="none" stroke="#4da3ff" stroke-opacity="0.2"/>
+  <line x1="40" y1="34" x2="64" y2="34" stroke="#4da3ff" stroke-width="2"/>
+  <text x="76" y="39" font-family="Menlo, Consolas, monospace" font-size="14" letter-spacing="3" fill="#4da3ff">TERMINAL</text>
+  <text x="40" y="78" font-family="Menlo, Consolas, monospace" font-size="16" fill="#4da3ff">$</text>
+  <text x="62" y="78" font-family="Menlo, Consolas, monospace" font-size="16" fill="#e6edf7" xml:space="preserve">.venv/bin/pip install -r requirements-dev.txt</text>
+  <text x="40" y="104" font-family="Menlo, Consolas, monospace" font-size="16" fill="#4da3ff">$</text>
+  <text x="62" y="104" font-family="Menlo, Consolas, monospace" font-size="16" fill="#e6edf7" xml:space="preserve">.venv/bin/python -m pytest</text>
+</svg>
