@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="352" viewBox="0 0 1200 352" role="img" aria-label="What NetSentry does: discover devices, scan ports, identify services, rate risk, track changes, run on a schedule, show it in Grafana, stay local">
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="352" viewBox="0 0 1200 352" role="img" aria-label="What NetSentry does: discover devices, scan ports, identify services, rate risk, track changes, run on a schedule, keep a history, stay local">
   <style>
     .card { fill: #0a0e17; stroke: #4da3ff; stroke-opacity: 0.22; }
     .num { font: 13px Menlo, Consolas, monospace; letter-spacing: 2px; fill: #4da3ff; }
@@ -51,15 +51,15 @@
 
   <rect class="card" x="616.5" y="186.5" width="275" height="165" rx="12"/>
   <text class="num" x="640" y="220">07</text>
-  <text class="title" x="640" y="254">See it in Grafana</text>
-  <text class="body" x="640" y="286">A ready-made dashboard that</text>
-  <text class="body" x="640" y="308">loads by itself from</text>
-  <text class="body" x="640" y="330">provisioned files.</text>
+  <text class="title" x="640" y="254">Keep a history</text>
+  <text class="body" x="640" y="286">Every scan is saved to</text>
+  <text class="body" x="640" y="308">SQLite, so you can look back</text>
+  <text class="body" x="640" y="330">at any earlier run.</text>
 
   <rect class="card" x="924.5" y="186.5" width="275" height="165" rx="12"/>
   <text class="num" x="948" y="220">08</text>
   <text class="title" x="948" y="254">Stay local</text>
-  <text class="body" x="948" y="286">Grafana listens on 127.0.0.1</text>
-  <text class="body" x="948" y="308">and opens the database</text>
-  <text class="body" x="948" y="330">read-only.</text>
+  <text class="body" x="948" y="286">Results are stored in a file</text>
+  <text class="body" x="948" y="308">on your own machine, not in</text>
+  <text class="body" x="948" y="330">a cloud service.</text>
 </svg>
