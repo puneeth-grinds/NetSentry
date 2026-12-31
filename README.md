@@ -3,11 +3,11 @@
 </p>
 
 <p align="center">
-  <img alt="Python" src="https://img.shields.io/badge/python-3.9%2B-3776AB?logo=python&logoColor=white">
-  <img alt="SQLite" src="https://img.shields.io/badge/storage-SQLite-003B57?logo=sqlite&logoColor=white">
-  <img alt="Grafana" src="https://img.shields.io/badge/dashboard-Grafana-F46800?logo=grafana&logoColor=white">
-  <img alt="Tests" src="https://img.shields.io/badge/tests-50%20passing-brightgreen">
-  <img alt="License" src="https://img.shields.io/badge/license-MIT-blue">
+  <img alt="Python" src="https://img.shields.io/badge/python-3.9%2B-4da3ff?logo=python&logoColor=white&labelColor=0a0e17">
+  <img alt="SQLite" src="https://img.shields.io/badge/storage-SQLite-4da3ff?logo=sqlite&logoColor=white&labelColor=0a0e17">
+  <img alt="Grafana" src="https://img.shields.io/badge/dashboard-Grafana-4da3ff?logo=grafana&logoColor=white&labelColor=0a0e17">
+  <img alt="Tests" src="https://img.shields.io/badge/tests-50%20passing-4da3ff?labelColor=0a0e17">
+  <img alt="License" src="https://img.shields.io/badge/license-MIT-4da3ff?labelColor=0a0e17">
 </p>
 
 <p align="center">
@@ -45,14 +45,9 @@
   <img alt="Pipeline: discover, probe, identify, rate and compare. Results are saved to SQLite and read by Grafana." src="docs/pipeline.svg" width="100%">
 </p>
 
-Each scan is compared with the previous finished scan of the same subnet, and every difference is saved as one of four changes:
-
-```
-new_host      192.168.1.12          a device joined
-host_gone     192.168.1.8           a device disappeared
-port_opened   192.168.1.4:8080      something started listening
-port_closed   192.168.1.2:80        something stopped listening
-```
+<p align="center">
+  <img alt="What step 5 records: new_host, host_gone, port_opened and port_closed" src="docs/changes.svg" width="100%">
+</p>
 
 The code for each step: [`discovery.py`](scanner/discovery.py), [`portscan.py`](scanner/portscan.py), [`fingerprint.py`](scanner/fingerprint.py), [`risk_rules.py`](scanner/risk_rules.py), [`diff.py`](scanner/diff.py).
 
@@ -72,8 +67,9 @@ sudo .venv/bin/python main.py --once      # one scan, then exit
 sudo .venv/bin/python main.py             # keep scanning every `interval` seconds
 ```
 
-Developed and tested on macOS; Linux should work too. Windows needs [Npcap](https://npcap.com) and is untested.
-Use `sudo .venv/bin/python` (not plain `python`) so `sudo` uses your virtual environment.
+<p align="center">
+  <img alt="Quick start notes: platform, sudo, flags and rules" src="docs/notes-start.svg" width="100%">
+</p>
 
 The second scan prints what changed:
 
@@ -83,30 +79,33 @@ change detected: port_opened 192.168.1.4:8080
 2 change(s) since run 1
 ```
 
-Flags: `--once`, `--interval 60`, `--subnet 10.0.0.0/24`, `--ports 22 80 443`, `--config other.yaml`. `--once` and `--interval` can't be combined. Press **Ctrl+C** to stop the loop.
-
 <a name="configuration"></a>
 <p align="center">
   <img alt="Configuration" src="docs/h-config.svg" width="100%">
 </p>
 
-[`config.yaml`](config.yaml) holds the defaults. A command-line flag beats the file, and the file beats the built-in default.
-
 ```yaml
-subnet: auto                          # "auto" detects your network, or use 192.168.1.0/24
+# config.yaml
+subnet: auto
 ports: [21, 22, 23, 25, 80, 443, 445, 3306, 3389, 6379]
-interval: 360                         # seconds between scans when looping
-database: sqlite:///netsentry.db      # sqlite:////full/path.db (four slashes) is absolute
+interval: 360
+database: sqlite:///netsentry.db
 ```
 
-> **Keep the database out of cloud-synced folders** (OneDrive, Dropbox, iCloud). Syncing can lock the file mid-scan and cause `disk I/O error`. Use an absolute path elsewhere, like `sqlite:////Users/you/netsentry.db`.
+<p align="center">
+  <img alt="Configuration keys: subnet, ports, interval and database" src="docs/config-keys.svg" width="100%">
+</p>
+
+<p align="center">
+  <img alt="Keep the database out of synced folders. OneDrive, Dropbox and iCloud can lock the file while a scan is writing, which causes disk I/O error. Use an absolute path elsewhere, like sqlite:////Users/you/netsentry.db." src="docs/sync-warning.svg" width="100%">
+</p>
 
 <a name="grafana"></a>
 <p align="center">
   <img alt="Grafana" src="docs/h-grafana.svg" width="100%">
 </p>
 
-The data source and dashboard are provisioned from files, so there is nothing to click through. You need [Podman](https://podman.io) or Docker.
+You need [Podman](https://podman.io) or Docker. The data source and dashboard load from files, so there is nothing to click through.
 
 ```bash
 cp .env.example .env
@@ -115,9 +114,9 @@ cp .env.example .env
 podman compose up -d        # or: docker compose up -d
 ```
 
-Open **http://localhost:3000**, sign in as `admin`, and open the **NetSentry** dashboard. It shows hosts up, critical and high-risk ports, the last scan time, every open port with its risk, trends over time, and recent changes.
-
-Grafana listens on 127.0.0.1 only and opens the database read-only. Panels use finished scans only, so an interrupted scan never shows up half-complete.
+<p align="center">
+  <img alt="Grafana: panels, access, network, database and scans" src="docs/grafana-facts.svg" width="100%">
+</p>
 
 <a name="risk-levels"></a>
 <p align="center">
@@ -128,7 +127,7 @@ Grafana listens on 127.0.0.1 only and opens the database read-only. Panels use f
   <img alt="Risk levels by port: 23, 21 and 445 critical; 25, 3306, 3389 and 6379 high; 80, 443 and 22 medium; everything else info" src="docs/risk.svg" width="100%">
 </p>
 
-The rules are a plain dictionary in [`scanner/risk_rules.py`](scanner/risk_rules.py), so adding your own takes one line.
+Add your own rules with one line in [`scanner/risk_rules.py`](scanner/risk_rules.py).
 
 <a name="more"></a>
 <p align="center">
@@ -145,7 +144,7 @@ The rules are a plain dictionary in [`scanner/risk_rules.py`](scanner/risk_rules
 .venv/bin/python -m pytest
 ```
 
-50 tests cover diffing, risk rules, fingerprinting, port scanning, storage and config. They use local sockets and a temporary database, so they need no `sudo` and don't touch your network.
+50 tests use local sockets and a temporary database, so they need no `sudo` and don't touch your network.
 
 </details>
 
@@ -154,14 +153,9 @@ The rules are a plain dictionary in [`scanner/risk_rules.py`](scanner/risk_rules
 
 <br>
 
-| Table | Columns |
-|---|---|
-| `scan_runs` | `id`, `started_at`, `finished_at`, `subnet` |
-| `hosts` | `id`, `scan_run_id`, `ip`, `mac`, `hostname`, `status` |
-| `ports` | `id`, `host_id`, `port`, `protocol`, `state`, `service`, `banner`, `risk_level`, `risk_reason` |
-| `changes` | `id`, `scan_run_id`, `change_type`, `details` |
-
-Timestamps are UTC, ISO 8601. The SQL is plain, so moving to Postgres later is straightforward.
+<p align="center">
+  <img alt="Database schema: scan_runs, hosts, ports and changes" src="docs/schema.svg" width="100%">
+</p>
 
 </details>
 
@@ -170,13 +164,9 @@ Timestamps are UTC, ISO 8601. The SQL is plain, so moving to Postgres later is s
 
 <br>
 
-| Problem | Fix |
-|---|---|
-| `ARP discovery needs root` | Run with `sudo .venv/bin/python main.py` |
-| `disk I/O error` while saving | The database is in a synced folder. Move it, see Configuration. |
-| Grafana says "data source not found" | Check `NETSENTRY_DB` in `.env` points at your real database, then `podman compose up -d` |
-| `podman compose` can't connect | Run `podman machine start` |
-| Plugin download fails with `x509: certificate signed by unknown authority` | A corporate proxy is intercepting HTTPS. Ask IT for the certificate, or try another network. |
+<p align="center">
+  <img alt="Troubleshooting: common problems and fixes" src="docs/troubleshooting.svg" width="100%">
+</p>
 
 </details>
 
@@ -185,10 +175,9 @@ Timestamps are UTC, ISO 8601. The SQL is plain, so moving to Postgres later is s
 
 <br>
 
-- **ARP is lossy.** A sleeping phone can miss a sweep and show up as `host_gone`, then `new_host` on the next scan.
-- **HTTPS ports get no banner.** Port 443 expects TLS, so the service shows as `unknown`.
-- **A heuristic, not a vulnerability scanner.** Risk comes from the port and banner. It doesn't check versions against CVE databases.
-- IPv4 and TCP only, on the local subnet.
+<p align="center">
+  <img alt="Limitations: lossy ARP, no TLS banners, heuristic only, IPv4 and TCP only" src="docs/limits.svg" width="100%">
+</p>
 
 </details>
 
