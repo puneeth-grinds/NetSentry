@@ -1,18 +1,18 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="1200" height="430" viewBox="0 0 1200 430" role="img" aria-label="Pipeline: discover, probe, identify, rate and compare, all saved to SQLite and read by Grafana">
   <defs>
     <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
-      <path d="M0,0 L10,5 L0,10 z" fill="#8b9097"/>
+      <path d="M0,0 L10,5 L0,10 z" fill="#8b98ab"/>
     </marker>
     <marker id="arrowRed" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
-      <path d="M0,0 L10,5 L0,10 z" fill="#ff4d4d"/>
+      <path d="M0,0 L10,5 L0,10 z" fill="#4da3ff"/>
     </marker>
   </defs>
   <style>
-    .box { fill: #0b0d10; stroke: #ffffff; stroke-opacity: 0.14; }
-    .num { font: 13px Menlo, Consolas, monospace; letter-spacing: 2px; fill: #ff4d4d; }
-    .title { font: 600 22px 'Helvetica Neue', Helvetica, Arial, sans-serif; fill: #f4f1ea; }
-    .body { font: 14px 'Helvetica Neue', Helvetica, Arial, sans-serif; fill: #8b9097; }
-    .mono { font: 13px Menlo, Consolas, monospace; fill: #8b9097; }
+    .box { fill: #0a0e17; stroke: #4da3ff; stroke-opacity: 0.22; }
+    .num { font: 13px Menlo, Consolas, monospace; letter-spacing: 2px; fill: #4da3ff; }
+    .title { font: 600 22px 'Helvetica Neue', Helvetica, Arial, sans-serif; fill: #e6edf7; }
+    .body { font: 14px 'Helvetica Neue', Helvetica, Arial, sans-serif; fill: #8b98ab; }
+    .mono { font: 13px Menlo, Consolas, monospace; fill: #8b98ab; }
   </style>
 
   <!-- stages -->
@@ -40,14 +40,14 @@
   <text class="body" x="772" y="100">Port risk level,</text>
   <text class="body" x="772" y="118">raised by the banner</text>
 
-  <rect class="box" x="1002.5" y="10.5" width="195" height="120" rx="12" stroke="#ff4d4d" stroke-opacity="0.7"/>
+  <rect class="box" x="1002.5" y="10.5" width="195" height="120" rx="12" stroke="#4da3ff" stroke-opacity="0.7"/>
   <text class="num" x="1022" y="42">05</text>
   <text class="title" x="1022" y="74">Compare</text>
   <text class="body" x="1022" y="100">Diff against the last</text>
   <text class="body" x="1022" y="118">scan, record changes</text>
 
   <!-- arrows between stages -->
-  <g stroke="#8b9097" stroke-width="1.5" marker-end="url(#arrow)">
+  <g stroke="#8b98ab" stroke-width="1.5" marker-end="url(#arrow)">
     <line x1="198" y1="70" x2="250" y2="70"/>
     <line x1="448" y1="70" x2="500" y2="70"/>
     <line x1="698" y1="70" x2="750" y2="70"/>
@@ -55,16 +55,16 @@
   </g>
 
   <!-- stages to database -->
-  <g stroke="#8b9097" stroke-opacity="0.6" stroke-width="1.3" stroke-dasharray="4 5" marker-end="url(#arrow)">
+  <g stroke="#8b98ab" stroke-opacity="0.6" stroke-width="1.3" stroke-dasharray="4 5" marker-end="url(#arrow)">
     <line x1="100" y1="131" x2="100" y2="228"/>
     <line x1="350" y1="131" x2="350" y2="228"/>
     <line x1="600" y1="131" x2="600" y2="228"/>
     <line x1="850" y1="131" x2="850" y2="228"/>
   </g>
-  <line x1="1100" y1="131" x2="1100" y2="228" stroke="#ff4d4d" stroke-width="1.5" marker-end="url(#arrowRed)"/>
-  <line x1="1130" y1="228" x2="1130" y2="131" stroke="#ff4d4d" stroke-width="1.5" stroke-opacity="0.6" stroke-dasharray="4 5" marker-end="url(#arrowRed)"/>
-  <text class="mono" x="1086" y="184" text-anchor="end" style="fill:#ff4d4d">saves changes</text>
-  <text class="mono" x="1086" y="204" text-anchor="end" style="fill:#ff4d4d">reads last scan</text>
+  <line x1="1100" y1="131" x2="1100" y2="228" stroke="#4da3ff" stroke-width="1.5" marker-end="url(#arrowRed)"/>
+  <line x1="1130" y1="228" x2="1130" y2="131" stroke="#4da3ff" stroke-width="1.5" stroke-opacity="0.6" stroke-dasharray="4 5" marker-end="url(#arrowRed)"/>
+  <text class="mono" x="1086" y="184" text-anchor="end" style="fill:#4da3ff">saves changes</text>
+  <text class="mono" x="1086" y="204" text-anchor="end" style="fill:#4da3ff">reads last scan</text>
 
   <!-- database -->
   <rect class="box" x="2.5" y="230.5" width="1195" height="66" rx="12"/>
@@ -75,7 +75,7 @@
   <text class="mono" x="580" y="268">changes</text>
 
   <!-- database to grafana -->
-  <line x1="600" y1="297" x2="600" y2="352" stroke="#8b9097" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <line x1="600" y1="297" x2="600" y2="352" stroke="#8b98ab" stroke-width="1.5" marker-end="url(#arrow)"/>
   <text class="mono" x="616" y="330">read-only</text>
 
   <rect class="box" x="402.5" y="354.5" width="395" height="64" rx="12"/>
